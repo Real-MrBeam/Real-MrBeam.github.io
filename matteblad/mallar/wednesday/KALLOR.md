@@ -8,3 +8,5 @@ Korparna är gamla konstverk vars upphovsrätt har gått ut (public domain). De 
 | `pris/korp-nevermore.jpg` | Kawanabe Kyōsai, "Crow and the Moon" (korp och måne), cirka 1887 | [The Metropolitan Museum of Art, 54631](https://www.metmuseum.org/art/collection/search/54631) | Public domain, Met Open Access (CC0) |
 
 Spindelnäten, dahliorna, blodstänken och manusomslaget är ritade själva som SVG.
+
+**Priserna är pokaler sedan 2026-11-22** (Peter): Poe-pokalen, Guldpokalen, Silverpokalen och Bronspokalen (`pris/pokal-*.svg`) är ritade själva som SVG, med ett graverat spindelnät, en svart dahlia på locket och POE på foten. Korparna i guld, silver och brons och Kyōsais korp (`pris/korp-*`) används inte längre som pris. Manets korphuvud (`korphuvud.png`) sitter kvar som dekoration på bladet.

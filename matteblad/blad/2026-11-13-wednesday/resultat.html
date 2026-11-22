@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resultat: Wednesdays manus, blad 7</title>
+<base href="../../">
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f6fa; color: #1d1d1f; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  .back { color: #5b2a86; font-weight: 600; text-decoration: none; }
+  h1 { margin: 12px 0 4px; color: #5b2a86; font-size: 28px; }
+  .sub { margin: 0 0 20px; color: #666; }
+  .summary { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+             background: #fff; border-radius: 16px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+             border-top: 6px solid #1b1b22; }
+  .score { font-size: 40px; font-weight: 800; margin: 0; }
+  .score small { font-size: 20px; font-weight: 600; color: #666; }
+  .message { margin: 6px 0 0; font-size: 18px; }  h2 { margin: 28px 0 12px; font-size: 20px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .error { background: #fff; border-radius: 14px; padding: 16px 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+           border-left: 6px solid #5b2a86; }
+  .task { font-weight: 700; color: #5b2a86; }
+  .q { font-size: 18px; margin: 4px 0 8px; }
+  .answers { display: flex; gap: 24px; flex-wrap: wrap; font-size: 18px; }
+  .answers s { color: #b3261e; }
+  .answers .right b { color: #2e7d32; font-size: 22px; }
+  .tip { margin: 10px 0 0; color: #333; }
+  .allright { background: #fff; border-radius: 14px; padding: 16px 20px; font-size: 18px; }
+  .facit { display: inline-block; margin-top: 24px; padding: 12px 20px; border-radius: 999px; background: #5b2a86;
+           color: #fff; text-decoration: none; font-weight: 600; }
+  
+  .prize { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px;
+           border-radius: 14px; text-decoration: none; color: #1d1d1f;
+           border: 5px solid transparent;
+           background: linear-gradient(#fff, #fff) padding-box,
+                       linear-gradient(135deg, var(--ram-ljus) 0%, var(--prize) 25%, var(--ram-ljus) 50%, var(--ram-mork) 75%, var(--ram-halv) 100%) border-box;
+           box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--prize), 0 2px 10px var(--ram-skugga); }
+  .prize .level { background: var(--prize); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 10px;
+                  border-radius: 999px; text-transform: uppercase; letter-spacing: .5px; }
+  /* Fixed slots for picture and name, so the box keeps its size when the ball is opened. */
+  .prize .art { display: flex; align-items: center; justify-content: center; }
+  .prize.small .art { width: 80px; height: 68px; }
+  .prize.large .art { width: 110px; height: 100px; }
+  .prize img { image-rendering: pixelated; }
+  .prize.small .ballimg { width: 56px; height: 56px; }
+  .prize.large .ballimg { width: 96px; height: 96px; }
+  .prize .pokeimg { display: none; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+  .prize .pokeimg[src$=".svg"] { image-rendering: pixelated; }
+  .prize .name { font-weight: 700; height: 20px; line-height: 20px; white-space: nowrap; }
+  .prize.large .name { font-size: 20px; height: 26px; line-height: 26px; }
+  .prize.secret .name { visibility: hidden; }
+  .prize.secret.opened .name { visibility: visible; }
+  .prize.secret.opened .ballimg { display: none; }
+  .prize.secret.opened .pokeimg { display: block; }
+  /* Unopened prize: a light band travels around the frame and the glow pulses. */
+  .prize.secret:not(.opened) { background: linear-gradient(#fff, #fff) padding-box,
+                       linear-gradient(110deg, var(--ram-mork) 0%, var(--prize) 30%, var(--ram-ljus) 43%, #ffffff 50%, var(--ram-ljus) 57%, var(--prize) 70%, var(--ram-mork) 100%) border-box;
+           background-size: 100% 100%, 300% 100%;
+           animation: frameshine 2.2s linear infinite, frameglow 2.2s ease-in-out infinite; }
+  @keyframes frameshine { from { background-position: 0 0, 100% 0; } to { background-position: 0 0, 0% 0; } }
+  @keyframes frameglow {
+    50% { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--prize), 0 0 18px 2px var(--ram-glod); }
+  }
+  
+  .reveal { font: inherit; color: #1d1d1f; cursor: pointer; width: 220px; padding: 10px 10px 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            border-radius: 14px; border: 5px solid transparent;
+           background: linear-gradient(#fff, #fff) padding-box,
+                       linear-gradient(135deg, var(--ram-ljus) 0%, var(--prize) 25%, var(--ram-ljus) 50%, var(--ram-mork) 75%, var(--ram-halv) 100%) border-box;
+           box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--prize), 0 2px 10px var(--ram-skugga); }
+  .reveal .level { background: var(--prize); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 10px;
+                   border-radius: 999px; text-transform: uppercase; letter-spacing: .5px; }
+  .reveal .stage { position: relative; width: 190px; height: 170px; }
+  .reveal .ball { position: absolute; left: 45px; top: 35px; width: 100px; height: 100px; transform-origin: 50% 100%;
+                  transition: transform .2s; }
+  .reveal .ball svg { width: 100%; height: 100%; overflow: visible; }
+  .reveal .lid { transform-box: view-box; transform-origin: 6px 50px; }
+  .reveal[data-typ="kista"] .lid { transform-origin: 1px 7px; }
+  .reveal[data-typ="kista"] .poke { image-rendering: pixelated; }
+  .reveal[data-typ="dagbok"] .lid { transform-origin: 14px 50px; }
+  .reveal[data-typ="dagbok"].open .lid { animation-name: coverflip; }
+  /* Halfway through the flip the front of the cover is hidden and its light inside shows. */
+  .reveal[data-typ="dagbok"].open .lid .front { animation: coverfront .2s linear 1.25s forwards; }
+  .reveal[data-typ="dagbok"].open .lid .inside { animation: coverinside .2s linear 1.25s forwards; }
+  @keyframes coverflip { to { transform: scaleX(-1); } }
+  @keyframes coverfront { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes coverinside { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+  .reveal .poke { position: absolute; left: 20px; top: 0; width: 150px; height: 150px; opacity: 0; transform: scale(0); }
+  .reveal .flash { position: absolute; left: 75px; top: 65px; width: 40px; height: 40px; border-radius: 50%; opacity: 0;
+                   background: radial-gradient(circle, #fff 0%, #fff8c8 40%, rgba(255,255,255,0) 70%); }
+  /* Stars start at the centre of the ball. Size, colour, angle and distance come from --s, --c, --a and --d. */
+  .reveal .spark { position: absolute; z-index: 2; left: 95px; top: 85px; width: var(--s); height: var(--s);
+                   margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); font-size: var(--s); line-height: var(--s);
+                   text-align: center; color: var(--c); opacity: 0; pointer-events: none;
+                   text-shadow: 0 0 4px #d4a72c, 0 0 12px #ffd23f; }
+  .reveal .caption { height: 32px; display: flex; align-items: center; justify-content: center; }
+  .reveal .hint { font-weight: 700; color: var(--prize); animation: pulse 1.2s ease-in-out infinite; }
+  .reveal .name { display: none; font-weight: 700; font-size: 22px; line-height: 32px; }
+  .reveal:hover .ball { transform: rotate(-6deg); }
+
+  .reveal.open .hint { display: none; }
+  .reveal.open .name { display: block; animation: fadein .4s ease-out 1.8s both; }
+  .reveal.open .ball { animation: shake 1.2s ease-in-out, away .4s ease-in 1.55s forwards; }
+  .reveal.open .lid { animation: lidopen .2s cubic-bezier(.2, .9, .3, 1.2) 1.25s forwards; }
+  .reveal.open .flash { animation: flash .5s ease-out 1.3s forwards; }
+  .reveal.open .spark { animation: spark .6s cubic-bezier(.1, .9, .2, 1) 1.3s forwards; }
+  .reveal.open .poke { animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) 1.35s forwards; }
+  .reveal.noimg .poke { display: none; }
+  .reveal.shown * { animation-duration: 0s !important; animation-delay: 0s !important; }
+
+  /* Closed and while the ball shakes (.charging): the frame shines. At the bang (.bang, set by the
+     script 1.3 s after the click) the frame shakes once and then stands still. */
+  .reveal:not(.open), .reveal.charging { background: linear-gradient(#fff, #fff) padding-box,
+                       linear-gradient(110deg, var(--ram-mork) 0%, var(--prize) 30%, var(--ram-ljus) 43%, #ffffff 50%, var(--ram-ljus) 57%, var(--prize) 70%, var(--ram-mork) 100%) border-box;
+           background-size: 100% 100%, 300% 100%;
+           animation: frameshine 2.2s linear infinite, frameglow 2.2s ease-in-out infinite; }
+  .reveal.bang { animation: frameshake .45s ease-in-out; }
+  @keyframes frameshake {
+    0%, 100% { transform: none; }
+    15% { transform: translateX(-5px) rotate(-2.5deg); }
+    35% { transform: translateX(5px) rotate(2.5deg); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--prize), 0 0 26px 4px var(--ram-glod); }
+    55% { transform: translateX(-3px) rotate(-1.5deg); }
+    75% { transform: translateX(2px) rotate(1deg); }
+  }
+
+  @keyframes pulse { 50% { opacity: .55; } }
+  @keyframes fadein { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes shake {
+    0%, 30%, 65%, 100% { transform: rotate(0); }
+    10%, 45%, 80% { transform: rotate(-16deg); }
+    20%, 55%, 90% { transform: rotate(16deg); }
+  }
+  @keyframes away { to { transform: translate(-64px, 30px) scale(.35); } }
+  @keyframes lidopen { to { transform: rotate(-65deg); } }
+  @keyframes flash { 0% { opacity: 0; transform: scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(6); } }
+  @keyframes spark {
+    0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.3); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1); }
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(50px) scale(0); } to { opacity: 1; transform: translateY(-6px) scale(1); } }
+  @media (max-width: 560px) { .summary { grid-template-columns: 1fr; justify-items: start; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Alla blad</a>
+  <h1>Resultat: Wednesdays manus, blad 7</h1>
+  <p class="sub">Blad 7: Gånger med tvåsiffriga tal</p>
+
+  <div class="las" data-enc="v1.6d2327a95a836d5c.IdM3ptBnqluaO/1i7PYiI3N7Fb9R36FYEq5VTlDGvMNOpOVOp2OZAzygbfwzbqX+9ZC3u7QRQ7Gyz8+oMJl4b7EpJCUUwRfqjwjnmwoKJ3LyMeN+HLS1j9ma/oiByCFVOpNUEXzaFk0Id0NUaEGozpUYEhizb4FybeALnrOs5x2MDUxaLEAZRlvl39/obkmeMZ2rSDTl52gnIfkhrUfYEMCj+w9b2DhhbmwkyQZBpyHI/ulg1IOkFKuaeeGsUTRckwJGSyDuOp/TacQEBKobTuz6sgPFqfWb6WVWzZC76oXtHCX4ZNMFIP2IJWONga/Bw9iqEcakxWlqF2FH/EK07h0CLY2nYv/dsXtsPtqDXCe/dey8qWtTMFCFzOdJ0VnaUFB0xaFAD/VSDvAolin2p8ylxejnYGhCezdRiIaoDEjx7SgFHJOXz3M9UezzlTMbj3z6yjYYGVaCxJySv50xgYVWtKgodt1996MkzEcKn1DYAuqvyUXfcPxUj7dfgr483qvYNxENUAVll+Oz7KkhPMC4BfLVYMfwUqNfj8H0eAJiviPfuj+bOkZ9S1aJHEa98FBxDNfuKbL3bCnaOq2+ve38WjaTG57mZh68JrecAlwl+RIh5Vic37bfDFS10W7uBnrh6n+BrcAi+MNdH/07TC83pqOg+hcA3ADpeqT1zW8=.GF0ojaHFkToIU6pi.DDTl2s+/R0TU/JkMf28lKgJ6LzFB0kIV1Q0naN70Tj/7HV524IArXywpVcRo7y0TN75A9rvpvjgmftEWKkINr05xZvwJloSsD6xTMSzd2+S/vcstkG8F3gHEbSqIN+Ddsn+O7/sOjsnZd2D5EQaU2ukYU5gG42oyJ3uvAqzBjQFSmU32kZHADoR0+EejDJ7zF1HikF+k1xG7couxwSh7KB2U4voF+adub5qHlY+F1UFqTq5G3xH2iIl5Wi82aiwSc0ljQmD6VHBV8+Qu0QYzBOwNCgEmvyg4qkuR863Rsl4DkG7aFJMu2l1fZNyKTAAHr7p8adkCdYJd9Qfi0mNIxsaHs2/8JuTs4mTzcqHrShLJiLA+E3emX2z6qGtQegsgAxxy67VZvzUaJiDIpSH+OUoxmdqBhw43skzB1YNvJ7pkXSqzthLM/AC8a/3APZTbRX6Wher60DjffTLLnHOCbXmP5G/XW4d49fnNghGyPjD1BsdTUSYnf+Y2RyVBCXAgKXCcYphWG3L4U0X/7pk6/pUqRZJpQmKaXEWUIGTVyJctem8C9zPmOOaG96iJrMi2Z3iaZPcdnjA6fqG4HMuzTLSTps2ugj4oQrWIG0GVhcOurT7GgOQ20/edmq5z+1ndJfmL1SvAxU/FraLPaxu9tG5QYDCWz3V9500e3LGQDI/TXa+zcy8HjjKTZ8aHjV0wXfvsp+t5lkQmjpOpqbATbuZLq4qW9yvILOJbo0kDxTeczq9y9uIma/L8BII99HryokZm2NDzz1/FbvGbG0HkYo1QCdaDjVIB3LL8KTqEqTQPTEbKnwqmaRZJ4Sy/82a8kv9LbkYeY+jpShZ5yn7IPdnQzUm2Gkfv8HX6JwSmfafkJk+zbTjofY070LlWvl/6X8AB6zfQ1OsOk0Dj1Ej3H/3GmF0IqLghdyAcqxBWK6NNMg4iLMfqfzzKum0krRGHf0MV/MX0TQK/NjD9bm0axARY+pqqi88SHATIxKeofJiPziVdd3vhoojh+bqBHlUrn4MtQHoYw8gEZF9a6f7JlWjB7eR5HwYiY94sfVtecxbVZ4pF+2U4WXrTVc37t+cGwYBSq1Ub+sVMjFznH1mfACWl/KjLZHPn+dIoy/NvLX/ahacOE6qIN7V/t4b68ml39Au1W4orqxs300wnO0zTdKDgiaDpLVHVwoKnN3DTp+Qai0sONzWDpi2jnsdtyo15BkAYEe4zaC9xL/Fvi/BHqnr9hxQSnv1Z8hg1O1mTL8bu9NPdXxiitVEE5Kwib+/lTMdMRomVqtvi/SNEd/xkj6k1hf3RFU51BhT4gJ+WdvwaKtYA+8fEG0Su+ikyReHt1R9Mu1sy6A1+Oup6MbdugoiiWd0g1Nv2RCuxdFCu0Cp7gc3kbHFbBSdk1o7YmQ9/Iw7X6f0FmJuPvHDu03X8M/VVjsXDQS9IyX5iTospLnCkHW/kV8GN9BrQl1RlhqEORFZQE2xBZqy434BI6/Ee6gDaMHSJYNtlDv0BROQ9X1HKp4zQt3Lb93X4ytOCjhWwqBfS0ZT4golSBffXinGsvavZBl0PNzz12FnXtMkPwhObaRck/xhYQj8JxRCdGxUC+XGBWlJgU0AvbS9dQaPetd339e7U9aVu3A9AnqJNFciBrKcySe593QVfhkV+SdQUzWAzGgmvu8MV4xo+g/WPc88475Dz6o/+FFutY2mOF3JYZPpOD40wfgPzm1CoFy9soR9pFjw+JMgp7Z5HjjJIdidmkT5pDSSHahWX8LmlxMVlB5Tsj7kQjgS+5vtDhBXXdPL91SbHzyJd7XM16v0s9gofA3LNEIpD1Hs/JmkxbCg3ueLFiWcX4mrUer9tVVDMiFdn4qkiiRdLmXB1XIYXvDMWobWPZMBNOwlC/Dz5s4b9Nyx2eeaGlu1zlONLyb8SuMkQcgkqXuGv38iA9h2TzrAo3lDQCC+qFI9aFZYgF7q8j0cYsPyTjhf7o/PbkgMhyN3fl8p6H/Bna+HxlCltUwYquLb0bGQUq8rM7tLMbalf+jMPHti6b5n6YQY92UPLbpTdS2wCt7N4Rqaq9Kh+sU3lEQrzUkIznwxVYWB6+KMZ1aQDXO5Sn4hqOd5fZnSZ1ngugPzxQrbcjpmJNzh5PfQHxXQnhj6oGtNS3VKnW4um9S3fpTXFJNWN4oCo4tIDVgUU9dBUzVxhcGNkBdOva9Y8VKGiSjLY40lJ3BYAyYBjY/YpUJiuxmqUQA+A3gG/b0SpiZM6b16JCelLVh7W9S/QVyy7NHRW0FWGxt0C4DBt/mj7oMaOis3ASwVmTr0kE5SfVY6r3WRz+vjAAJxqiLbIeaTNRoNSO/YHR8636RON9mVSd01/Hmy9qR4+IXeutxhIRc01/1aki/r9iCPujMHdaxCBVOKoiOlmAP2TgO3q0GYCdLJ7XkyjSsq+QcgqlvkXmIgdwiCxCo2n7MdlE94Uw18/k7br4HflZved2Fhj9LWqqFV2D+EoQQhIP2cNklQTuD0mYxf8tgbQsq5qVHNnTQpGsW5jJ5wl0c0GpmqcMtEGOE/zggLOytB4IS6n1x3xwIfPqS65lHbs/HUHwuvwTK/7pBBhX0KFUwRyCglDlGCQvDFa/Q2dojg2rX+jurHsfZZFHG3dBpxwpCzNikHmPQgGgR5IbciTuu4ijNz0cWkzXpeDVOiGZ+tRjJlqI2BnqUZbeOYX6tcU9hAGaFbTYjzHFF3cFk4nvBqMnfNrrhjb/572UsHBCufEHaBVxFBJXnaVy8BgFl/IL+V9ggeGOeViLyW6TYUUd0i4l5VPLe02s2FKv0V97B7jyctYtvfocPavlx8WB3bfQDR6fSG5NUMd74NkumXlETrBbqJKCINTQ/umuI3wO5n6b+j5uaTXWqy2U9rmqec8/3we2PTo6s6VYCG2DYB3cQHiX8ReNe/kwYmakZ8rzxHTFJX0sh/iUgHvYFRCuZhum2iOQ2Lo2qVcznrynIJ93NkWdRCACc1UaQ2mYaL+hlZ7bAeLDmtSo0/MTTuy0uMx1qgwtErrKJca7LEUW176kLC7cThLuJ1x1jAYr1KbGGdrlj8+DvF1fQMVkZdnIGyLo0paik7mOwXwBdkAFrQ6vj1dOYHgoMyA7LO/TpFOtEaQDUE0wuziNcFU1pRaXACrLvrCBe+hbe5ESRe7fhZDGViJk16QYILeknxWUDZ6GgfqdnRWDRg2kMJKLeeTb88/dS9gQB88PFySWC8N++gpkDLDV97wYbqbevyhD3kMZjchO9QYu/+VZzVgHh8YIGvP6JhyCqLs13Ql4Mg1aKPWsmflQi1iO45DE5XDj8ibFC8xIGNsEx+xzmYxuPF3YAl553rk6/E4nWk6YeQKtM1A3SZPTybmU+NkFTnOEHDayHz8zIlvDbeqHxaqw1F9W5DbNaxRQASqcmuMF2yYsF/xzojgYAY0Ha66qTiYpQWOkl/4Ix3ApNUp5YR4O8sCK7kzCOgTnYnNgc9f0ZXS9P5+ySvH6pa2T+5IAjLGbto8m4ttXT32q+aDAwqgU1o7g8AcjlNDG1YM5JBpQEG7qC9+hg0p21ILq8mOjZ+Jo/Z5PwmiDoSKQLKwbw8YbZkNMaOarxSZs2mpKLTBiQ9Y2rdJiG9J17ecU3DR3UqycTLoGjgIp/ftBUxfosJD37QDloRs4URrpHdvCDpin5IwbHa2Q5F81VMppYTkrHX4vH0hf+vBDRkxtGkceHIR+DH9XE9iwUClHMgSk55hRIj0cDjMB3e+cECEbS9NntgAr/dyvTjHcOaiN0bDfDsx5STQbVgq33UDkwbgbFmukvV9dateSEKbfKJpH2vnRN1aMp2nkDVL7+UM3kVj19vwgnf2e2LlWGT0U3nVD1FyNKPrrra0VTSuTQlAQHRR/AmWcblTgfR+IA8QkipRE9vPKWkns3lfMgniFUQCQc79MM6ZClkhCruJiHap9+agpeRq0Un1Iju6DgeuFsEe+i4Pp8k37dsLfqRW6sKOn/A8R8/zlUBcLn+g/ah2SmY5nKyC7gEqYbeR1d3Xbl6HXzxn0ASM6l10x9PrrXN6nNO0hzlImQ8Uti+cCtNK/KR/lH+WTH9hdExpDfY9UpwYBEgkV7eox36SUZUSfZRYjV3Oje9XLCtxHx4SOOkzs6rX5nZjVITGSA+gtMw8jej0N0aQCHvdV8vNoKrus2X7M7ZLThCi+UOXF0sxcXVY368db76Z5270NEkKKauZdeNvXx6tRl6ENxQ8+5uJoo8xa0+PeHI3M6iVAokeATPYaw0fG7YazSzAn+UcFIiFx5gRoOguD6qHPjAQe53z1OYVZCDA967xOgAvdaL4XgwQ6vPQ1+ey6/9zoxiWQuXtR7wzH7mEyuTCIG8S/oXb510mX+mObpOJNZgalV8RWuUCegSw1jV4Lk9nahrxYG2l6SMxfGZRO+UwVWaSmypvMlF536MdmdSwHl1OYPIFsKVMY1e6C1r3cWDdgLWOeLUYEDR/JCYQY5hGw4APPp/BzJF+r15JEIR7TDlYjIXG0Mmj7i0wNTrcp/a8bqF7+TRuIdi8WNw9H+CP8CZAjpVQo7DtP7v+rEQP6Wai2TJPqaXS0dP/vFCLpban76rspFZbpkLezVPIhl4wyBNLeXoN9pNDs9+RPyGcRRcLhfzI5NfYf3Ejb1LBnJMxDx+hZ6DRwa352Ux0Ncxwgzg8fPAAhLEY86ENu3bhPIXzGpOGPhlo53B0UFATuys13tMQsrrpesYewqf2RpsZbdRa7tqlEYFhNYlYixAl2noeTkAJyFxU+C6dXaVIdwHLY9D2ippojK5ftA2Umh4yGG7TIztFsxNk5tQGr2/TAUKxEqlB0xCEG08ckVjpGtOIsMe8nzF7/bNdxGadAntinBbLPNNKW+aPWs/5jIICTKvrcpZIY8318mHwHcwLwOMpDyYYDhT5I3wqIVxYprFj2H3joQBWqaewXiiFdClqeNPfWR8WLRwZjNhQR2381YfX1qIjJRYsl1VBKrwXoltG8tyeaXdjVwtTHlkk9RfYts7ZO1iFOQbAauRGWXA8L/WaFJBeknkFeJgAiSOWRQpUB4F/EGcC+/laA9OblTgIkRBP50fxrubz3i1CotjnaijGP9fq02jLELDTCb4kUgLDDbtfnD3wqzFsw3k91+G+C5dKnMat6AxqLM8DgSRizta3n5rfGS2TcDEEbcwZY3P+PwSPYEKrJxUQFXydY145ZrTNlWnmtRjfsuZyChUmEgCLVy0eC2KJy4HmR4n9YKa0JsPFOq1BFBMsbgpCDm8rT4zivJhw6J5qEp/tpP2GdrTglkbLFq0X6bjpvOuUiPKoWjP3E2oKQXQC/vjthbjNiJU1r2z61Lzdl1VqQgIz6PXJt8p534iUDLcLwgWTL9LTfPcVvx0aXGQ8b7KOi2z23z7lcTkV4aiAMG49hGrLhfRiokRbXnJSb/+giOiOSZfsEdoGrHDRk2tVwCUuQcrjzESJw6kHKtAZ1Wqt7Ni2RREsHnkHecNsnDcOpKdXEi9Xic5ed9XkjUidm804WPtHjE9TxjyDr6AiuDPWRC0ywkGLTzeep1G4hQQU89KYFghd/1LnqlOWe7kuV3d08anHqN3qT9SJEcUsFLxxm1GC9/tLlfPpGC9jy4sDG4tmVCaSb8AdtBKFVTdlMJiVBDFninHwptAOsQELwJPbrtNO8Hkd4miFqC85MzMBWEZDw84EwxHz/gy06d0Vaqclg2pvQCAZHprBWrJDiRrHGJaOuAZWUiRMnct1eKNLG7qO1MKpyfVk7bhcNQyx0CV25FyXj+/cczDb4xfVA42BtXkS4syCw5tGcKsOG7up9nuZ6xmZXM7XxA5MedBXihdrxusmii0j92SVp10o4CNgf0rTpOfj3TsxQbQb2fey70TLzl+sUVVOJPkApLpFrm2uolJ/KMe1MEpFhDBTwJGMhPi1JBWDwMSR4DFejvrD2I3FxfHoT1D+kstijHG9Ep7m+kGd1GwCw/PHbFiLoscdWdQoGeQ3yElDsNGSVvWwX5XK3InSFdWxIo9rwjP27NVvy7OHgWrLi+vOc5TXyN5Aha2at6nWooBpLTV6PDNFyG/HXflUTJVkVvYcs+kzqK6FKXOjc1YPlFa9ssC9P7MBKRpINhsj3igvJNQiBjFgyv68J8Jm/n6H3H5ayN+TvpQBSV2gokKde/lcbbrMLlvir7bvaLtWu8hR2hKfEyofbX8CKBiOssXtP7P5x6tXfKS4llls6XvVP9IeVqMSFbNMBXQl0Ye1lXlfXjI5pWn1fXSOF678OquuT3PS9Gc6JjjdnheUHFz8MIdqfSmib+VtOGL6v/doBSXjpe9Kc+odwV6+17R984O/EHAR3tZJ+Rsq6bDkxTiWTTZgK/3dP1Jaa1f7S1FAdJ0izW5gDYj8S4KnTTbR2tGFTu/Vtjrs3oiXV1qp6Mq1p1372c73ILLFQNSdz96aTqYppsV6nUusa2sAv6jSQwBaw49GDFFoTC78SQvrM7DZimOvTIIb1gDoW4I9FEmE8dyuB8bcfgxcC7p5mf2uRci25i87xlbzJvMrwjQfp7PclNFssGzuB+t93eLpEgMcp4d3ckSywHWInk7jgnPh8m0e4FHq34ZbpATJi3YZKWAotPowvxIcKBnejZcxvISbVMW2yypiZ2RT+fGcXGgSliLP+6Yj2b7JcTChG2+3PlwN763nHl00viwxVjA8AinwaQ7jalTnnAIvNAAq//T9nhXQhzugPJ6r0CWc4FGjk9rDOVnoe4TVsXTo0717+lELDT22LEFzxsX6Az2Pd5vWGI7/nFRiwuTfIdr69ZIMPmrQpde4hRamUWR23yS8zpv6mwRxYNs1SYIyERP5QbRCUgjnv3R3woQNnPrAHRBt7GuG2Hbb3nzeJcSlhtGv9W6UvNoZ8Db/WJ4Em1hYt9jjaSsO5M4Ks2+0RYDxFIM0KyysATfM4q+OuT9GS9Vi4P3bj3J4Y3As3tHxKSoc+V/MdyFR4QyBGcOPwBLuBW3GyGOJtc8arJpU5/EelzBAATUn4zPjqwkbZdIl3vOu5viXSBoHG+qfBVmVkjEgOoyzqAY+F1hJhrsepvU52XsMiSsYFoSzUz1rLJCRidayXovCbtJHVnHi1dcd2l22sXBmute2CxxRiuUa84qPGeQdaf1EK2TVJi6UFjKFxdtMk3D3kZzHBioqWWLfUvHOHN0eGUvlsE200WNlmKG/7MrJSuNiFgnAHOA+dBvXpVM4lgwdO6nh2V0qe8xhBq19MYT4tPGMXDNuv9RnDLnO0DeZsAAKtTTIbHgq1Q+NIhlHKVo2r1JVkYW2Y+0YJhBWs13wNnmZEu57JE/Ui093hFjo0UIx2DAsnGckG2umFiUTh8dld+mKHyZPEOaY71muG2RH6qsDQL//aB1ScB35gS48Y00Ha/UzAZZ2NYtEpgRE9EUDuZEYXXRh1CghmGCQe5eiukMDglzEnH8m09kDdKwSqhppf8uK6NZYztKJ+q+afmUEtiSFa2tOvWpg9Xy4QjZIRkREbk2sC/b+DqsKtf+76vLSRU4N4paxhHiEjkrOVjUO2+WlKxJSvydvGzGBMcy3qZ9nsxrduNyakNIrXA763zLM1RIaHED5R/38/49NmFzbIIwEyF/3UFDm5MtP8n9vljOwhiPvSuy2XzO77LmLqT7n27NhnqEFJzFmnrSFSIhIyeaZGoeLsADwmcpa/eLO32Zwg0AmV/FEbpLI4HtrVHhKK5QtrBawoBOFQ6nSofec4KcTwVGlZjU9Hwgms33SwQObrXK/">
+    <section class="las-locked">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <p><b>Resultatet är låst</b></p>
+      <p>Skriv lösenordet för att se hur det gick.</p>
+      <button type="button" data-las-open>Skriv lösenord</button>
+    </section>
+  </div>
+  <noscript><p>Resultatet kräver JavaScript för att låsas upp.</p></noscript>
+</main>
+<script src="mallar/las.js" data-las="las/las.json" defer></script>
+<script>
+  // Click opens the ball, a second click closes it. The state is remembered in this browser,
+  // so an opened ball is shown open (without the animation) next time. #oppen plays it without saving.
+  // While the ball shakes the frame keeps shining (.charging); at the bang, 1.3 s in, it shakes once (.bang).
+  // The ball only exists after the locked content has been opened, so this runs on "las:unlocked".
+  const BANG_MS = 1300;
+  function initReveal() {
+  document.querySelectorAll(".reveal:not([data-init])").forEach(el => {
+    el.dataset.init = "1";
+    const key = el.dataset.key;
+    let timer;
+    const open = () => {
+      el.classList.add("open", "charging");
+      timer = setTimeout(() => el.classList.replace("charging", "bang"), BANG_MS);
+    };
+    const close = () => el.classList.remove("open", "shown", "charging", "bang");
+
+    let stored = false;
+    try { stored = localStorage.getItem(key) === "open"; } catch {}
+    if (location.hash === "#oppen") open();
+    else if (stored) el.classList.add("open", "shown");
+
+    el.addEventListener("click", () => {
+      clearTimeout(timer);
+      const opening = !el.classList.contains("open");
+      close();
+      if (opening) open();
+      try { opening ? localStorage.setItem(key, "open") : localStorage.removeItem(key); } catch {}
+    });
+  });
+  }
+  document.addEventListener("las:unlocked", initReveal);
+  // The facit is locked too (Peter 2026-11-18): once the page is open, the PDF is opened here and the link points to it
+  async function openFacit() {
+    for (const a of document.querySelectorAll("a[data-facit]:not([data-ready])")) {
+      a.dataset.ready = "0";
+      a.addEventListener("click", e => { if (a.dataset.ready !== "1") e.preventDefault(); });
+      try {
+        const text = await Las.decrypt((await (await fetch(a.getAttribute("href"), { cache: "no-cache" })).text()).trim());
+        a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(text), c => c.charCodeAt(0))], { type: "application/pdf" }));
+        a.dataset.ready = "1";
+      } catch { a.textContent = "Facit gick inte att öppna"; }
+    }
+  }
+  document.addEventListener("las:unlocked", openFacit);
+</script>
+</body>
+</html>
