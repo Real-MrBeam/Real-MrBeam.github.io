@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Being Preemptive With UDIM Atlases"
+bluesky_post: "https://bsky.app/profile/peterstrahle.dev/post/3n3c2jbqyqk2d"
 ---
 
 ### Opening Notes
