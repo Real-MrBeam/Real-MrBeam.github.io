@@ -46,7 +46,7 @@ Nanite shades in two stages, and each stage sorts work into bins.
 
 We will focus on shading bins in this post, but with that said, keeping as much as possible in the fixed-function pass is something we strove for early too. You do this by disabling WPO, tessellation, etc., based on camera distance. The closer you can set it the better.
 
-Each shading bin gets its own indirect compute dispatch, running that material's shader graph over only the pixels it covers. Triangle density stops multiplying shading cost, which is why Nanite handles geometric density so well. Material count is a different story.
+Each shading bin gets its own indirect compute dispatch, running that material's shader graph over only the pixels it covers.
 
 If you want the full picture of how this works, Graham Wihlidal's GDC 2024 talk [Nanite GPU Driven Materials](https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf) is the primary source, and [Scthe's notes](https://www.sctheblog.com/blog/nanite-materials-notes/) on it are an excellent condensed read.
 
