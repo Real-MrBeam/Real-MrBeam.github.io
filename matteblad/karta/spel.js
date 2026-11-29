@@ -2357,7 +2357,9 @@ function rewardText(till){
   const main = rewardMain(till);
   const letter = till.brev && BREV[till.brev] ? ` ${BREV[till.brev].titel} ligger nu under Brev.` : '';
   const path = till.stig && STIGAR[till.stig] ? ` ${STIGAR[till.stig].hittade}` : '';
-  return (till.extra ? `${main} ${itemFound(till.extra)}` : main) + letter + path;
+  // an ending can give a thing and a secret place at once (Bärsnåret: Vassen is found on every ending, Peter 2026-11-29)
+  const place = till.fiskeplats && (till.djur || till.agn || till.fynd) ? ` En hemlig fiskeplats syns nu på kartan: ${NODES[till.fiskeplats].name}.` : '';
+  return (till.extra ? `${main} ${itemFound(till.extra)}` : main) + place + letter + path;
 }
 function rewardMain(till){
   if (till.djur) return `${berattelse.djur[till.djur].art} skrevs in i djurboken.`;
@@ -2406,11 +2408,12 @@ function doBuild(p, v){
 }
 // Each person thanks him for the building with a gift (one of one, or one of two), once. Torvald and Hulda also trade for a fish.
 // With gavaAlla he gets both things with one button (Siri's lighthouse: the sailor's cap and the compass, Peter 2026-11-18).
+// Only a choice between two things explains them on the button. Otherwise the button is short, since the card shows what he got (Peter 2026-11-29).
 function giftButtons(p, v){
-  if (v.gavaAlla) return [{ label: `${esc(v.gavaKnapp)}<small>${esc(v.gava.map(id => SAKER[id].text).join(' '))}</small>`, run: () => takeGift(p, v.gava[0]) }];
+  if (v.gavaAlla) return [{ label: esc(v.gavaKnapp), run: () => takeGift(p, v.gava[0]) }];
   return v.gava.map(id => {
     const it = SAKER[id];
-    return { label: v.gava.length === 1 ? `${esc(berattelse.dialog.gavaTa.replace('{namn}', it.namn.toLowerCase()))}<small>${esc(it.text)}</small>` : `${esc(it.namn)}<small>${esc(it.text)}</small>`, run: () => takeGift(p, id) };
+    return { label: v.gava.length === 1 ? esc(berattelse.dialog.gavaTa.replace('{namn}', it.namn.toLowerCase())) : `${esc(it.namn)}<small>${esc(it.text)}</small>`, run: () => takeGift(p, id) };
   });
 }
 function startShop(p, seen){

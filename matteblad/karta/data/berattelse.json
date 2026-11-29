@@ -806,7 +806,7 @@
       "text": "En bit av Stjärnsvalans förtöjningsrep. Ena änden är svart och bränd.",
       "typ": "fynd",
       "varde": 1,
-      "rykte": "Stjärnsvalan slet sig aldrig. Gråskuggan brände av repet och rodde ut till skeppet.",
+      "rykte": "Repet slets aldrig av. Gråskuggan brände av det och rodde ut till skeppet.",
       "bestamd": "Den brända repbiten"
     },
     "grodkrona": {
@@ -1235,7 +1235,7 @@
                 "label": "Fråga vad hon tittar efter",
                 "kostnad": 0,
                 "p": "siri",
-                "text": "Efter mitt skepp, Stjärnsvalan. Natten då stjärnorna föll slet hon sig och seglade ut av sig själv. Nu syns hon bara när det är mörkt.",
+                "text": "Efter mitt skepp, Stjärnsvalan. Natten då stjärnorna föll var hon borta. Någon har tagit henne, det är jag säker på.",
                 "till": "b"
               },
               {
@@ -1248,7 +1248,7 @@
           },
           "b": {
             "p": "siri",
-            "t": "Jag heter Siri. Varje natt seglar mitt skepp förbi, men hon hittar inte in i viken. Hon behöver ett ljus att styra mot, en fyr. Men badvakten där borta vill bygga en brygga på samma plats.",
+            "t": "Jag heter Siri. Jag har seglat i hela mitt liv, men utan Stjärnsvalan vill jag inte ut på sjön igen. Nu vill jag bli fyrvaktare och visa andra båtar vägen hem i mörkret. Men badvakten där borta vill bygga en brygga på samma plats.",
             "val": [
               {
                 "label": "Gå bort till badvakten",
@@ -1260,7 +1260,7 @@
                 "label": "Fråga om repet",
                 "kostnad": 0,
                 "p": "siri",
-                "text": "Det var mitt skepp som slet sig. Hon heter Stjärnsvalan, och hon har seglat själv ända sedan stjärnorna föll.",
+                "text": "Ser du? Det är avbränt, inte avslitet. Någon brände av det och tog mitt skepp.",
                 "till": "c"
               }
             ]
@@ -1304,7 +1304,7 @@
           ],
           "gavaHej": "Ta snorkeln som tack, och min gamla randiga badtröja också. Snorkeln kan visa dig saker under ytan.",
           "gavaAlla": true,
-          "gavaKnapp": "Ta emot snorkeln och badtröjan"
+          "gavaKnapp": "Ta emot gåvorna"
         },
         {
           "id": "fyr",
@@ -1313,14 +1313,14 @@
           "byggs": "En vit fyr med röda ränder",
           "kostnad": 20,
           "byggnad": "fyr",
-          "tack": "Tack. I natt lyser det över Sjöviken för första gången. Nu hittar Stjärnsvalan hem, det känner jag på mig.",
+          "tack": "Tack. I natt lyser det över Sjöviken för första gången. Ingen båt ska behöva gå vilse här i mörkret.",
           "gava": [
             "seglarmossa",
             "kompass"
           ],
-          "gavaHej": "Ta min gamla seglarmössa som tack, och kompassen också. Den pekar alltid mot Stjärnsvalan, var hon än seglar.",
+          "gavaHej": "Ta min gamla seglarmössa och kompassen som tack. Jag behöver dem inte längre. Kompassen pekar alltid mot Stjärnsvalan. Kanske hittar du henne, nu när jag har slutat leta.",
           "gavaAlla": true,
-          "gavaKnapp": "Ta emot seglarmössan och kompassen"
+          "gavaKnapp": "Ta emot gåvorna"
         }
       ]
     },
@@ -1596,7 +1596,7 @@
       "namn": "Lova",
       "art": "Storlom",
       "text": "En svart och vit fågel med röda ögon och vita rutor på ryggen. Den ropar långt och ensamt om nätterna, men inte när du är med.",
-      "hur": "Simmade bredvid det lysande skeppet i Sjöviken en natt."
+      "hur": "Kom simmande från det blå ljuset på sjön en natt."
     },
     "get": {
       "namn": "Bjällra",
@@ -1810,9 +1810,10 @@
               {
                 "label": "Plocka de lysande bären",
                 "kostnad": 0,
-                "text": "Du fyller en korg av näver. Det sägs att sjödjur inte kan motstå sådana bär.",
+                "text": "Du fyller en korg av näver. Det sägs att sjödjur inte kan motstå sådana bär. Bakom busken öppnar sig vassen, och där ligger en gömd brygga.",
                 "till": {
-                  "agn": "blabar"
+                  "agn": "blabar",
+                  "fiskeplats": "vassen"
                 }
               },
               {
@@ -1835,9 +1836,10 @@
               {
                 "label": "Kasta stjärnstoft på vattnet",
                 "kostnad": 2,
-                "text": "Vattnet blänker till, och det stora under ytan dyker mot djupet. Där det försvann flyter en blank pärla in mot stranden.",
+                "text": "Vattnet blänker till, och det stora under ytan dyker mot djupet. Där det försvann flyter en blank pärla in mot en gömd brygga i vassen.",
                 "till": {
-                  "fynd": "sjoparla"
+                  "fynd": "sjoparla",
+                  "fiskeplats": "vassen"
                 }
               }
             ]
@@ -3586,30 +3588,30 @@
       }
     },
     "sjo": {
-      "rubrik": "Ett blått ljus närmar sig över vattnet",
+      "rubrik": "Ett blått ljus långt ute på sjön",
       "knapp": "Gå ner till vattnet",
       "aventyr": {
         "start": "a",
         "steg": {
           "a": {
-            "t": "Ute på sjön glider skeppet som lyser blått. I natt kommer det närmare land än det brukar. Från fören hörs ett långt, sorgset rop.",
+            "t": "Långt ute på sjön lyser ett blått ljus. Det är skeppet. Det kommer aldrig närmare land än så, och ingen vet vem som seglar det. Över vattnet hörs ett långt, sorgset rop.",
             "val": [
               {
                 "label": "Ropa tillbaka",
                 "kostnad": 0,
-                "text": "Du ropar så högt du kan. Ropet ute på sjön svarar.",
+                "text": "Du ropar så högt du kan. Någonstans i mörkret svarar ropet.",
                 "till": "b"
               },
               {
                 "label": "Vänta vid strandkanten",
                 "kostnad": 0,
-                "text": "Du står alldeles stilla. Skeppet glider närmare.",
+                "text": "Du står alldeles stilla. Det blå ljuset glider sakta längs andra stranden utan att komma närmare.",
                 "till": "c"
               }
             ]
           },
           "b": {
-            "t": "Bredvid skeppet dyker en svart och vit fågel upp ur vattnet. Den har röda ögon och vita rutor på ryggen, och den simmar rakt mot dig.",
+            "t": "Ur mörkret simmar en svart och vit fågel mot dig. Den har röda ögon och vita rutor på ryggen, och den kommer från samma håll som ljuset.",
             "val": [
               {
                 "label": "Sätt dig på huk vid vattnet",
@@ -3622,43 +3624,43 @@
               {
                 "label": "Vada ut och möt den",
                 "kostnad": 0,
-                "text": "Vattnet är kallt. Fågeln simmar ett varv runt dig och sedan ut mot skeppet, som om den vill visa dig något.",
+                "text": "Vattnet är kallt. Fågeln simmar ett varv runt dig och sedan en bit ut, mot det blå ljuset, som om den vill visa dig något.",
                 "till": "d"
               }
             ]
           },
           "c": {
-            "t": "Skeppet glider förbi så nära att du ser däcket. Där finns ingen. Repet som hänger från fören är bränt i änden.",
+            "t": "Skeppet är bara en mörk skugga under det blå ljuset. Vid rodret står någon, men det är för långt bort för att se vem. Sedan slocknar ljuset, och skuggan är borta.",
             "val": [
               {
-                "label": "Ta tag i repet",
+                "label": "Spana ut över sjön",
                 "kostnad": 0,
-                "text": "Repet är varmt, men det bränns inte. Skeppet stannar.",
-                "till": "d"
+                "text": "Du kisar ut i mörkret. Till slut tänds ljuset igen, ännu längre bort. Närmare stranden plaskar det till i vattnet.",
+                "till": "b"
               },
               {
                 "label": "Titta efter vad det var som ropade",
                 "kostnad": 0,
-                "text": "Ropet kommer från vattnet bredvid skeppet.",
+                "text": "Ropet kommer från vattnet, mycket närmare än skeppet.",
                 "till": "b"
               }
             ]
           },
           "d": {
-            "t": "Skeppet ligger stilla en armlängd bort. På relingen sitter den svart och vita fågeln och tittar på dig. Ombord lyser en lanterna som ingen har tänt.",
+            "t": "Fågeln flyter stilla en bit ut och tittar på dig. Längst bort på sjön glimmar det blå ljuset. Vid dina fötter blänker något i strandkanten.",
             "val": [
               {
-                "label": "Räck upp handen mot fågeln",
+                "label": "Räck ut handen mot fågeln",
                 "kostnad": 0,
-                "text": "Fågeln hoppar ner i dina händer. Den är blöt och varm och ropar lågt. Den får heta Lova.",
+                "text": "Fågeln simmar fram och hoppar upp i dina händer. Den är blöt och varm och ropar lågt. Den får heta Lova.",
                 "till": {
                   "djur": "lom"
                 }
               },
               {
-                "label": "Kliv upp på relingen och titta in",
+                "label": "Plocka upp det som blänker",
                 "kostnad": 0,
-                "text": "På däcket ligger en guldring och blänker i lanternans sken. Du tar den, och när du kliver ner flyger fågeln ut över sjön mot skeppet.",
+                "text": "Det är en guldring, kall av sjövattnet. När du reser dig har fågeln simmat ut i mörkret, mot det blå ljuset.",
                 "till": {
                   "fynd": "guldring"
                 }
@@ -3667,7 +3669,7 @@
             "fyndVal": {
               "fynd": "kompass",
               "label": "Håll fram kompassen",
-              "text": "Nålen snurrar och pekar rakt på skeppet. På fören står namnet, nästan bortnött: Stjärnsvalan. Det är Siris skepp. I vattnet under det ligger en sjöpärla, och fågeln flyger ner och sätter sig på din axel. Den får heta Lova.",
+              "text": "Nålen snurrar och stannar. Den pekar rakt ut mot det blå ljuset. Det är Stjärnsvalan, Siris skepp, och någon seglar henne om nätterna. Fågeln simmar fram och lämnar en sjöpärla vid dina fötter. Sedan kliver den upp på stranden och sätter sig bredvid dig. Den får heta Lova.",
               "till": {
                 "djur": "lom",
                 "extra": "sjoparla"
@@ -3826,7 +3828,7 @@
               {
                 "label": "Ta repbiten",
                 "kostnad": 0,
-                "text": "Under repbiten ligger en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Stjärnsvalan slet sig aldrig. Gråskuggan brände av repet och tog henne.",
+                "text": "Under repbiten ligger en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Repet slets aldrig av. Gråskuggan brände av det och tog Stjärnsvalan.",
                 "till": {
                   "fynd": "brantrep",
                   "brev": "lapp_graskuggan"
@@ -3835,7 +3837,7 @@
               {
                 "label": "Följ stövelspåren",
                 "kostnad": 0,
-                "text": "Spåren går upp mot gruvan och tar slut vid berget. Där ligger repbiten, en blå glaskula som har fallit ur den grå kappan och en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Stjärnsvalan slet sig aldrig. Gråskuggan tog henne.",
+                "text": "Spåren går upp mot gruvan och tar slut vid berget. Där ligger repbiten, en blå glaskula som har fallit ur den grå kappan och en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Repet slets aldrig av. Gråskuggan brände av det och tog Stjärnsvalan.",
                 "till": {
                   "fynd": "brantrep",
                   "extra": "glaskula",
@@ -3856,7 +3858,7 @@
               {
                 "label": "Ropa efter skeppet",
                 "kostnad": 0,
-                "text": "Ropet ekar över vattnet, men ingen svarar. När du vänder dig om ligger en repbit i sanden, bränd i ena änden, och under den en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Stjärnsvalan slet sig aldrig. Gråskuggan tog henne.",
+                "text": "Ropet ekar över vattnet, men ingen svarar. När du vänder dig om ligger en repbit i sanden, bränd i ena änden, och under den en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Repet slets aldrig av. Gråskuggan brände av det och tog Stjärnsvalan.",
                 "till": {
                   "fynd": "brantrep",
                   "brev": "lapp_graskuggan"
@@ -3988,7 +3990,6 @@
     "graskuggan": "Vira säger att Gråskuggan smyger genom gruvan under berget om nätterna, ner till vattnet på andra sidan.",
     "skeppet": "Nattfiskaren säger att konstiga nya fiskar har dykt upp i sjön sedan det lysande skeppet började segla där om nätterna. Den största, Månkungen, hugger bara på det som blänker.",
     "flojt": "Nattfiskaren skar vassen till flöjten vid Forsstranden. Där spelar någon fiol om nätterna, samma melodi varje gång.",
-    "stjarnsvalan": "Siri säger att det lysande skeppet är hennes Stjärnsvalan. Om nätterna kommer det närmast land vid Sjöviken.",
     "gammelgaddan": "Nattfiskaren säger att Gammelgäddan vid Udden bara hugger på det som blänker.",
     "mansik": "Vira säger att månsiken i Vassen bara nappar på hennes månbete.",
     "sjoodjur": "Bertil säger att något stort simmar runt i sjön och gömmer sig i Vassen.",
@@ -4003,9 +4004,6 @@
     "vira": [
       "rykte:graskuggan",
       "rykte:mansik"
-    ],
-    "siri": [
-      "rykte:stjarnsvalan"
     ],
     "bertil": [
       "rykte:sjoodjur"
@@ -4212,13 +4210,6 @@
     },
     "sak:gratyg": {
       "pekar": "berget"
-    },
-    "rykte:stjarnsvalan": {
-      "pekar": "sjo",
-      "natt": true,
-      "klar": [
-        "stopp:natt:sjo"
-      ]
     },
     "sak:brantrep": {
       "pekar": "sjo"
