@@ -6,7 +6,7 @@ bluesky_post: "https://bsky.app/profile/peterstrahle.dev/post/3n3c2jbqyqk2d"
 
 ### Opening Notes
 
-Most of what I've written here has been about digging out of a hole. The [HWRT post](/2026/01/20/Managing-HWRT-in-Instance-Heavy-Scenes.html) and the [Nanite cluster post](/2026/09/12/Nanite-Cluster-Memory.html) were both firefights, performance imploded and we went hunting.
+Most of what I've written here has been about digging out of a hole. The [HWRT post](/2026/01/20/Managing-HWRT-in-Instance-Heavy-Scenes.html) and the [Nanite cluster post](/2026/09/12/Nanite-Cluster-Memory.html) were both firefights, performance exploded and we went hunting.
 
 This one is the opposite. It's about a decision we made *before* it would become a problem.
 
@@ -48,7 +48,7 @@ We will focus on shading bins in this post, but with that said, keeping as much 
 
 Each shading bin gets its own indirect compute dispatch, running that material's shader graph over only the pixels it covers.
 
-If you want the full picture of how this works, Graham Wihlidal's GDC 2024 talk [Nanite GPU Driven Materials](https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf) is the primary source, and [Scthe's notes](https://www.sctheblog.com/blog/nanite-materials-notes/) on it are an excellent condensed read.
+If you want the full picture of how this works, Graham Wihlidal's GDC 2024 talk [Nanite GPU Driven Materials](https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf) is a good source, and [Scthe's notes](https://www.sctheblog.com/blog/nanite-materials-notes/) on it are an excellent condensed read.
 
 ### Why Bin Count Is The Thing To Watch
 
@@ -65,8 +65,6 @@ Think about what a forest looks like from a bin perspective. Hundreds of foliage
 And on top of this we have bins behind the camera, bins occluded by a hill, bins that are sub-pixel in the distance. They all still cost something.
 
 **Every unique material in your scene is another bin, another dispatch, and another piece of per-frame overhead that exists whether or not it covers any pixels.**
-
-### Interactive Foliage Makes It Worse
 
 Foliage is the worst case for shading bins, because variation is the whole point of it, and a single asset rarely stops at one material. Most of them have different parts that require different material types. Leaves use two-sided materials, other parts like berries require another type with subsurface scattering and the list goes on.
 
@@ -117,7 +115,7 @@ So let's look at the before pictures again and compare it against a new one with
 
 ![](/assets/UnrealEditor_QkwwWbu198.png)
 
-*The same view after.*
+*A section of the forest after the atlas fix. Notice that the foliage and trees are now drawn in one bin each.*
 
 As you can see, all actors using the same material got their shading bin count reduced to one.
 
