@@ -420,7 +420,7 @@ const START = () => ({
   stars: REAL ? REAL.stars : startData.stjarnor, coins: REAL ? REAL.stoft : startData.stjarnstoft, node: startData.plats,
   built: Object.fromEntries(startData.byggt.map(id => [id, true])),
   valda: {}, saker: [], steg: {}, handlat: {}, djur: [], fram: [], stopp: {}, hittat: [], spent: 0, kistor: [], agnAnvant: [], agnLager: {}, fiskbok: {}, rekord: {}, namn: {}, bytt: {}, salt: {}, pa: {}, rykten: [],
-  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null,
+  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, hackat: [],
   log: REAL ? REAL.handelser.slice() : startData.logg.map(r => ({ typ: 'runa', amne: r.amne, procent: Math.round(r.poang / r.max * 100), stjarnor: r.stjarnor, bonus: r.bonus })),
   testIdx: 0,
 });
@@ -930,6 +930,7 @@ const levelAt = id => Object.entries(BANOR).find(([, d]) => d.ingang === id || d
 const levelStops = lid => Object.keys(BANOR[lid].aventyr || {}).map(ch => `bana:${lid}:${ch}`);
 // something is left in a level while a thing lies there, an adventure is not played or a fish there is not in the book
 const levelLeft = lid => { const d = BANOR[lid]; return Object.values(d.saker || {}).some(id => !S.saker.includes(id)) || levelStops(lid).some(k => !S.stopp[k]) || (!!d.fiske && newFishAt(d.fiske))
+  || (!!d.hacka && S.saker.includes(d.hacka.verktyg) && d.hacka.kristaller.some(c => !S.hackat.includes(`${lid}:${c.x},${c.y}`) && crystalHolds(c)))
   || (!!d.brunn && !S.brunnen && Object.keys(d.portar || {}).every(ch => portOpen(d, ch)) && d.brunn.stjarnfynd.some(id => S.saker.includes(id))); };
 let LEVEL = null;   // { id, def, w, h, door, seen, held, path, move, spot, img, lamps, glints, pos }
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -949,7 +950,10 @@ function blockRef(L, ch, x, y){
   const m = /^(\w+):(\d+),(\d+)$/.exec(ref), [x0, y0] = L.pos[ch];
   return `${m[1]}:${+m[2] + x - x0},${+m[3] + y - y0}`;
 }
-const lvCell = (x, y) => { if (!LEVEL || y < 0 || y >= LEVEL.h || x < 0 || x >= LEVEL.w) return '#'; const ch = LEVEL.def.rutor[y][x]; return portOpen(LEVEL.def, ch) ? '.' : ch; };
+// A blue crystal he has hacked apart is a heap of shards that shines a little, and he can walk over it (hacka in banor.json,
+// Peter 2026-11-30). S.hackat holds "level:x,y".
+const lvHacked = (x, y) => !!(LEVEL.def.hacka && S.hackat.includes(`${LEVEL.id}:${x},${y}`));
+const lvCell = (x, y) => { if (!LEVEL || y < 0 || y >= LEVEL.h || x < 0 || x >= LEVEL.w) return '#'; const ch = LEVEL.def.rutor[y][x]; return portOpen(LEVEL.def, ch) ? '.' : lvHacked(x, y) ? LEVEL.def.hacka.skarvor : ch; };
 const lvFree = (x, y) => { const c = lvCell(x, y); return c !== '#' && c !== '~' && !(LEVEL.def.hinder || '').includes(c); };
 const lvTile = () => [Math.round(boy.x / TS), Math.round(boy.y / TS)];
 // without a lit light: only near an opening (L.near) or where he has seen with his light
@@ -1007,19 +1011,23 @@ function enterLevel(lid, side){
   boy.dir = sy < oy ? 'up' : sy > oy ? 'down' : sx < ox ? 'left' : 'right';
   trail.length = 0; trail.push({ x: ox * TS, y: oy * TS }, { x: boy.x, y: boy.y }); petState.clear();
   LEVEL.img = levelPicture();
-  LEVEL.lamps = []; LEVEL.glints = [];
-  const r = rng(31);
-  d.rutor.forEach((row, y) => [...row].forEach((ch, x) => {
-    // a big picture (stora) shines once, from its middle
-    const l = d.ljus && d.ljus[ch], big = d.stora && d.stora[ch] ? blockAt(LEVEL, ch) : null;
-    if (l && !portOpen(d, ch) && (!big || (x === big.x0 && y === big.y0))) LEVEL.lamps.push({ x: big ? big.cx : x * TS + 8, y: big ? big.cy : y * TS + 8, r: l[0] * TS, a: l[1], c: l[2], k: l[3], ch });
-    if ((ch === '~' || (d.brunn && ch === d.brunn.bokstav)) && r() < .5) LEVEL.glints.push({ x: x * TS + 2 + Math.floor(r() * 12), y: y * TS + 4 + Math.floor(r() * 10), ph: r() * 6.3, sp: 400 + r() * 700 });
-  }));
+  levelLights();
   markLevelSeen();
   cam.follow = true; cam.focus = null; centerOn(boy.x + 8, boy.y + 8, true);
   // the panel first, so he can walk at once even if something after it fails
   $('#dpad').hidden = false; showNode();
   toast(litLight() ? d.in : d.texter.inMorkt); musicSync();
+}
+// What shines by itself in the level (ljus), and the glints on the water. Built again when a crystal is hacked apart.
+function levelLights(){
+  const L = LEVEL, d = L.def, r = rng(31);
+  L.lamps = []; L.glints = [];
+  d.rutor.forEach((row, y) => [...row].forEach((_, x) => {
+    // a big picture (stora) shines once, from its middle; an open port is floor and a hacked crystal its shards (lvCell)
+    const ch = lvCell(x, y), l = d.ljus && d.ljus[ch], big = d.stora && d.stora[ch] ? blockAt(L, ch) : null;
+    if (l && (!big || (x === big.x0 && y === big.y0))) L.lamps.push({ x: big ? big.cx : x * TS + 8, y: big ? big.cy : y * TS + 8, r: l[0] * TS, a: l[1], c: l[2], k: l[3], ch });
+    if ((ch === '~' || (d.brunn && ch === d.brunn.bokstav)) && r() < .5) L.glints.push({ x: x * TS + 2 + Math.floor(r() * 12), y: y * TS + 4 + Math.floor(r() * 10), ph: r() * 6.3, sp: 400 + r() * 700 });
+  }));
 }
 function leaveLevel(door){
   const d = LEVEL.def, node = door === 'X' ? d.utgang : d.ingang;
@@ -1116,6 +1124,42 @@ const lvNear = (ch, r) => { const [x, y] = lvTile(); for (let dy = -r; dy <= r; 
 // a letter in a level (brev in banor.json, a letter in berattelse.brev without a place) waits at its letter until he has read it,
 // like the miner's letter with the skeleton in Gruvgången (Peter 2026-11-30)
 const levelLetters = () => Object.entries(LEVEL.def.brev || {}).filter(([ch, k]) => BREV[k] && !S.brevTagna.includes(k) && lvNear(ch, 1)).map(([, k]) => k);
+// The pickaxe (Peter 2026-11-30): next to a blue crystal in Gruvgången (hacka.kristaller in banor.json) he can hack it apart.
+// Two of them hold a find, and the panel tells that something dark shows inside even before he has the pickaxe. The pink
+// crystals in the gate are too hard (hackPink).
+const hasPick = () => !!LEVEL.def.hacka && S.saker.includes(LEVEL.def.hacka.verktyg);
+const crystalHolds = c => !!c.fynd && !fyndUppe(c.fynd);
+const hackNear = () => {
+  const H = LEVEL.def.hacka, [x, y] = lvTile();
+  return H ? H.kristaller.filter(c => Math.abs(c.x - x) <= 1 && Math.abs(c.y - y) <= 1 && !lvHacked(c.x, c.y) && (hasPick() || crystalHolds(c))) : [];
+};
+function hackBlocks(T){
+  const [x, y] = lvTile();
+  return hackNear().map(c => {
+    const dx = c.x - x, dy = c.y - y, v = T.var[Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 'v' : 'h') : (dy < 0 ? 'u' : 'n')];
+    return `<div class="plot"><div><b>${esc(T.kristall.replace('{var}', v))}</b>${crystalHolds(c) ? `<span>${esc(T.kristallGomt)}</span>` : ''}</div>${hasPick() ? `<button class="btn" type="button" data-hacka="${c.x},${c.y}">${esc(T.hackaKnapp)}</button>` : ''}</div>`;
+  }).join('');
+}
+function hackCrystal(at){
+  const L = LEVEL, T = L.def.texter, [x, y] = at.split(',').map(Number), c = L.def.hacka && L.def.hacka.kristaller.find(k => k.x === x && k.y === y);
+  if (!c || lvHacked(x, y) || !hasPick() || levelBusy()) return;
+  const fynd = crystalHolds(c) ? c.fynd : null;
+  S.hackat.push(`${L.id}:${x},${y}`);
+  L.img = levelPicture(); levelLights(); L.spot = null;
+  sparkle(x * TS + 8, y * TS + 6, 34, '#9fd8ff'); sparkle(x * TS + 8, y * TS + 12, 14, '#ffffff');
+  buzz([40, 30, 80, 30, 160]);
+  if (fynd){ S.saker.push(fynd); renderPack(); }
+  saveSoon(); showNode();
+  toast(fynd ? T.hackatFynd : T.hackatTom);
+  if (fynd) setTimeout(() => itemModal(fynd), 700);
+}
+function hackPink(){
+  const L = LEVEL, ch = Object.keys(L.def.portar || {}).find(c => L.pos[c] && !portOpen(L.def, c));
+  if (!ch || !hasPick()) return;
+  const B = blockAt(L, ch);
+  sparkle(B.cx, B.cy, 16, '#f4d4ff'); buzz([30, 20, 30, 20, 30]);
+  toast(L.def.texter.rosa);
+}
 function levelSpot(){
   const [x, y] = lvTile(), near = lvNear;
   let sp = Object.keys(LEVEL.def.aventyr || {}).filter(ch => near(ch, 1)).join('');
@@ -1124,6 +1168,7 @@ function levelSpot(){
   // close to a port that is still shut (Peter 2026-11-30: the three crystals across the passage)
   if (Object.keys(LEVEL.def.portar || {}).some(ch => !portOpen(LEVEL.def, ch) && near(ch, 2))) sp += '^';
   if (levelLetters().length) sp += '@';
+  if (hackNear().length) sp += 'H';
   if (near('E', 2)) sp += 'E';
   if (near('X', 2)) sp += 'X';
   return sp + (litLight() ? '' : '!');
@@ -1921,6 +1966,7 @@ const PLACE_PARTS = [
   { on: id => !!levelAt(id), block: id => levelEntryBlock(id), active: id => (guardHere(id) && !S.natt) || (Object.keys(LIGHTS).some(x => S.saker.includes(x)) && levelLeft(levelAt(id)[0])) },
   { on: id => !!viraHere() && id === VIRA.plats, block: () => viraBlock(), active: () => true },                       // a shop
   { on: id => !!neighbour() && id === GRANNE.plats, block: () => neighbourBlock(), active: () => !S.saker.includes(GRANNE.ger) },
+  { on: id => !!shaftMaker() && id === shaftMaker().plats, block: () => shaftBlock(), active: () => true },   // a shaft for the pickaxe head
   { on: id => id === 'hem', block: () => sleepBlock(), active: () => true },   // he can always sleep at home (Peter 2026-10-23)
   // a letter waiting to be picked up (brev: true) also floats over the plate as an envelope (Peter 2026-11-15)
   { brev: true, on: id => id === 'hem' && letterWaiting(), block: () => letterBlock(), active: () => true },
@@ -2150,6 +2196,30 @@ function talkNeighbour(){
   });
 }
 
+// Whoever built in Höstskogen fits a new shaft on the rusty pickaxe head from the mine's lake, and it becomes a pickaxe that
+// breaks the blue crystals in Gruvgången (berattelse skaft, Peter 2026-11-30): Kalle at the sawmill, or Astrid in the orchard.
+// Only by day, and only while he carries the head. The head is then gone and counts as found (S.salt), so it never bites again.
+const SKAFT = berattelse.skaft;
+const shaftMaker = () => {
+  if (!SKAFT || S.natt || !S.built[SKAFT.tomt] || !S.saker.includes(SKAFT.har) || S.saker.includes(SKAFT.ger)) return null;
+  const p = PLOTS.find(q => q.id === SKAFT.tomt), v = p && valOf(p);
+  return v && SKAFT.val[v.id] ? { ...SKAFT.val[v.id], person: v.person, namn: PERS[v.person].namn, plats: p.node } : null;
+};
+function shaftBlock(){
+  const n = shaftMaker(), here = S.node === n.plats && !boy.route;
+  return `<div class="plot"><div><b>${esc(n.rubrik)}</b></div>${here ? `<button class="btn" type="button" data-skaft="1">${esc(SKAFT.knapp.replace('{namn}', n.namn))}</button>` : ''}</div>`;
+}
+function fitShaft(){
+  const n = shaftMaker(); if (!n) return;
+  startDialog(n.rader.map(r => ({ p: r.p, t: r.t })), () => {
+    if (S.saker.includes(SKAFT.har) && !S.saker.includes(SKAFT.ger)){
+      S.saker = S.saker.filter(x => x !== SKAFT.har); S.salt['fynd:' + SKAFT.har] = true;
+      S.saker.push(SKAFT.ger); renderPack(); saveSoon(); itemModal(SKAFT.ger);
+    }
+    return [{ label: 'Tillbaka till kartan', alt: true, run: toNode }];
+  });
+}
+
 /* ---------- panel ---------- */
 const panel = $('#panel');
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])); }
@@ -2197,6 +2267,8 @@ function renderPanel(view){
     if (sp.includes('*') && !sp.includes('!')) h += `<div class="plot"><div><b>${esc(d.brunn.rubrik)}</b></div>${BRUNN_SCENE || S.brunnen ? '' : `<button class="btn" type="button" data-brunn="1">${esc(d.brunn.knapp)}</button>`}</div>`;
     if (sp.includes('~')) h += fishBlock(d.fiske);
     if (sp.includes('@') && !sp.includes('!')) h += levelLetters().map(k => `<div class="plot"><div><b>${esc(BREV[k].rubrik)}</b></div><button class="btn" type="button" data-mbrev="${k}">${esc(BREV[k].knapp)}</button></div>`).join('');
+    if (sp.includes('H') && !sp.includes('!')) h += hackBlocks(T);
+    if (sp.includes('^') && !sp.includes('!') && hasPick()) h += `<div><button class="btn" type="button" data-hackarosa="1">${esc(T.rosaKnapp)}</button></div>`;
     h += `<div class="roads"><button class="btn alt" type="button" data-banaut="1">${esc(T.tillbaka)}</button></div><p class="sub" style="text-transform:none;letter-spacing:0">${esc(T.styr)}</p></div>`;
   } else if (view.type === 'gate'){
     const g = view.gate, e = g.edge, open = gateOpen(g);
@@ -2261,6 +2333,9 @@ panel.addEventListener('click', ev => {
   else if (b.dataset.handel) startTrade();
   else if (b.dataset.vira) startVira();
   else if (b.dataset.granne) talkNeighbour();
+  else if (b.dataset.skaft) fitShaft();
+  else if (b.dataset.hacka && LEVEL) hackCrystal(b.dataset.hacka);
+  else if (b.dataset.hackarosa && LEVEL) hackPink();
   else if (b.dataset.lan) talkFisher(b.dataset.lan);
   else if (b.dataset.locka) lure(b.dataset.locka);
   else if (b.dataset.ejhar) toast(FISKE.texter.ingenFlugfiske);   // the fly rod, greyed out in the pond and the cave
@@ -2750,7 +2825,7 @@ function tellNews(){
 // encrypted in the page (#lasNyckel) and opens with the password, like the portraits. Without the key nothing is saved.
 // Stars and stardust are never saved: they are counted from the runes and scrolls. Only what he has spent is saved.
 const SAVE = { repo: '', file: '', key: '', sha: null, timer: 0, off: false, loaded: false };
-const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen'];
+const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'hackat'];
 const b64 = text => { const bytes = new TextEncoder().encode(text); let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
 const unb64 = data => new TextDecoder().decode(Uint8Array.from(atob(data.replace(/\s/g, '')), c => c.charCodeAt(0)));
 function spend(n){ S.coins -= n; S.spent += n; }

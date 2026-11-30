@@ -21,7 +21,7 @@
       "#######..R.r######....###########...####",
       "####.....R..s.##.k...q.k#########...####",
       "####.s...R............~~#########PPP####",
-      "###r.....RRRRRRRRRRRRRK~#########PPP####",
+      "###r.....RRRRRRRRRRRRR.~#########PPP####",
       "###.b....R....##q.q....................#",
       "####.....R.s.r####....########.s.....q.#",
       "########.R.####################.....r.##",
@@ -53,7 +53,8 @@
       "ralsLodrat": "d:24,4",
       "ralsVagrat": "d:26,3",
       "P": "o:5,19",
-      "f": "o:0,19"
+      "f": "o:0,19",
+      "h": "o:8,19"
     },
     "ljus": {
       "k": [
@@ -97,10 +98,15 @@
         0.6,
         "120,190,255",
         "kristall"
+      ],
+      "h": [
+        0.8,
+        0.3,
+        "90,170,255",
+        "kristall"
       ]
     },
     "saker": {
-      "K": "grottparla",
       "G": "gratyg",
       "b": "aventyrshatt"
     },
@@ -190,7 +196,20 @@
       "hittade": "Du har hittat en dold strand bakom berget.",
       "inMorkt": "Du går in i gruvan. Längre in är det becksvart.",
       "morkt": "Det är för mörkt för att gå längre.",
-      "port": "Tre kristaller står så tätt att inte ens en råtta skulle slinka förbi, och bakom dem leder gången uppåt in i berget. Då och då, när droppandet tystnar, klingar de några ljusa toner. Samma toner som vinden visslar i Ihåliga eken."
+      "port": "Tre kristaller står så tätt att inte ens en råtta skulle slinka förbi, och bakom dem leder gången uppåt in i berget. Då och då, när droppandet tystnar, klingar de några ljusa toner. Samma toner som vinden visslar i Ihåliga eken.",
+      "kristall": "En blå kristall {var}",
+      "var": {
+        "v": "till vänster",
+        "h": "till höger",
+        "u": "ovanför dig",
+        "n": "nedanför dig"
+      },
+      "kristallGomt": "Inne i kristallen skymtar något mörkt, som en skugga under isen.",
+      "hackaKnapp": "Hacka sönder kristallen",
+      "hackatTom": "Kristallen spricker med en ljus smäll, och skärvorna regnar ner på stengolvet. Inuti fanns bara mer kristall.",
+      "hackatFynd": "Kristallen spricker med en ljus smäll. Bland skärvorna på golvet ligger något som har suttit inneslutet i den.",
+      "rosaKnapp": "Hacka i de rosa kristallerna",
+      "rosa": "Hackan studsar så att det sjunger i armarna. Inte en skråma. De rosa kristallerna är för hårda."
     },
     "hinder": "kqsrtPfm",
     "rals": "R",
@@ -242,6 +261,38 @@
     },
     "brev": {
       "b": "gruvbrevet"
+    },
+    "hacka": {
+      "verktyg": "hacka",
+      "skarvor": "h",
+      "kristaller": [
+        {
+          "x": 17,
+          "y": 10
+        },
+        {
+          "x": 21,
+          "y": 10
+        },
+        {
+          "x": 23,
+          "y": 10,
+          "fynd": "grottparla"
+        },
+        {
+          "x": 16,
+          "y": 13,
+          "fynd": "forstenad"
+        },
+        {
+          "x": 18,
+          "y": 13
+        },
+        {
+          "x": 37,
+          "y": 14
+        }
+      ]
     }
   }
 }

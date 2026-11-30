@@ -789,10 +789,17 @@
     },
     "grottparla": {
       "namn": "Grottpärla",
-      "text": "En vit, rund sten som har vuxit droppe för droppe i gruvans vatten.",
+      "text": "En vit, rund sten som har vuxit droppe för droppe i gruvans vatten. Sedan växte en kristall runt den.",
       "typ": "fynd",
       "varde": 4,
       "bestamd": "Grottpärlan"
+    },
+    "forstenad": {
+      "namn": "Förstenad snäcka",
+      "text": "En snäcka som blev sten för tusentals år sedan. Kristallen hade vuxit runt den som is runt ett löv.",
+      "typ": "fynd",
+      "varde": 4,
+      "bestamd": "Den förstenade snäckan"
     },
     "kompass": {
       "namn": "Kompass",
@@ -843,7 +850,13 @@
       "text": "Ett gammalt hackhuvud, brunt av rost, från tiden då man bröt malm i gruvan.",
       "typ": "fynd",
       "varde": 2,
-      "bestamd": "Det rostiga hackhuvudet"
+      "bestamd": "Det rostiga hackhuvudet",
+      "rykte": "Ett hackhuvud utan skaft gör ingen nytta. Den som arbetar med trä har säkert ett skaft över."
+    },
+    "hacka": {
+      "namn": "Hacka",
+      "text": "En gammal hacka med ett nytt skaft av ljust trä. Huvudet är brunt av rost, men eggen biter fortfarande.",
+      "typ": "verktyg"
     },
     "avbrutenara": {
       "namn": "Avbruten åra",
@@ -3333,8 +3346,8 @@
         "Mellan skelettets fingrar sitter ett hopvikt brev, gulnat och styvt som näver. Bläcket har bleknat till brunt, men bokstäverna är noggranna, som hos någon som inte skrev ofta och därför gjorde sig mödan:",
         "Till den som finner detta. Mitt namn är Anders Persson, gruvdräng i Gamla gruvan. Sedan raset i östra orten har de andra gått härifrån och svurit på att aldrig komma tillbaka. De säger att berget är förhäxat. Jag har stannat, ty någon måste skriva ner vad som finns här innan det glöms.",
         "I det svarta vattnet bor ett djur, vitt som nyfallen snö och blint som en mullvad. Första gången det rörde vid min hand trodde jag att hjärtat skulle stanna. Men det har aldrig gjort mig något ont. Det simmar där i mörkret och lyssnar, precis som jag.",
-        "Kristallerna här nere lyser av sig själva, kallt och blått, fast ingen sol når så djupt. Lägger man örat mot dem surrar de som ett bistock en sommardag. Ingen hacka biter på dem. Jag har försökt, och fick inget för besväret utom gnistor och värkande armar.",
-        "Längst bort i gången står tre kristaller, rosa som gryningen och så tätt att inte ens en råtta kan slinka förbi. När droppandet tystnar sjunger de. Alltid samma få toner, om och om igen, som om de väntade på att någon skulle svara. Bakom dem skymtar ett vitt sken, likt en stjärna som har gått vilse i berget.",
+        "Kristallerna här nere lyser av sig själva, kallt och blått, fast ingen sol når så djupt. Lägger man örat mot dem surrar de som ett bistock en sommardag. De är hårda som flinta, och det tog mig en hel förmiddag att hacka sönder en enda. Inuti satt en vit pärla, inkapslad som en fluga i kåda. Vem vet vad de andra gömmer.",
+        "Längst bort i gången står tre kristaller, rosa som gryningen och så tätt att inte ens en råtta kan slinka förbi. Jag högg i dem en gång. Hackan studsade så att det sjöng i armarna, skaftet brast och huvudet flög ut i det svarta vattnet. Kristallerna fick inte en skråma. När droppandet tystnar sjunger de. Alltid samma få toner, om och om igen, som om de väntade på att någon skulle svara. Bakom dem skymtar ett vitt sken, likt en stjärna som har gått vilse i berget.",
         "Jag stannar en natt till och lyssnar. Kanske förstår jag dem till sist. Min hatt får den ha som finner detta och vågar gå längre än jag. Hälsa Sjöviken från mig, om jag inte kommer hem. Anders Persson."
       ],
       "rykte": "rykte:gruvbrevet"
@@ -4318,6 +4331,12 @@
       "klar": [
         "hittat:kristallporten"
       ]
+    },
+    "sak:hackhuvud": {
+      "pekar": "host",
+      "klar": [
+        "sak:hacka"
+      ]
     }
   },
   "vakt": {
@@ -4412,5 +4431,47 @@
     "stopp": "bakom",
     "x": 26,
     "y": 21.3
+  },
+  "skaft": {
+    "tomt": "host",
+    "har": "hackhuvud",
+    "ger": "hacka",
+    "knapp": "Visa hackhuvudet för {namn}",
+    "val": {
+      "sagverk": {
+        "rubrik": "Kalle hyvlar plank vid sågverket",
+        "rader": [
+          {
+            "p": "kalle",
+            "t": "Vad har du där? Ett hackhuvud, och gammalt dessutom. Smitt för hand, ser du hur eggen är slagen? Sånt gör ingen längre."
+          },
+          {
+            "p": null,
+            "t": "Kalle letar fram en bit ask ur virkeshögen. Han hugger till den, hyvlar och provar, hyvlar lite till. Spånen ringlar sig runt hans stövlar. Till sist slår han fast huvudet med en träkil."
+          },
+          {
+            "p": "kalle",
+            "t": "Så. Det skaftet håller längre än du. Var rädd om den, det är fint järn."
+          }
+        ]
+      },
+      "fruktlund": {
+        "rubrik": "Astrid plockar äpplen i lunden",
+        "rader": [
+          {
+            "p": "astrid",
+            "t": "Ett hackhuvud? Det där behöver ett skaft. Vänta, jag har en gren av äppelträ som har torkat i tre år. Den är hård som ben."
+          },
+          {
+            "p": null,
+            "t": "Astrid sätter sig på en upp och nedvänd korg och täljer. Hon provar, täljer lite till och provar igen, tills huvudet sitter som det ska."
+          },
+          {
+            "p": "astrid",
+            "t": "Så. Äppelträ spricker inte i första taget. Det gör däremot äpplen, om man tappar dem."
+          }
+        ]
+      }
+    }
   }
 }
