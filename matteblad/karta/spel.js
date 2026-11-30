@@ -1760,7 +1760,7 @@ function levelFlute(dur){
     times.forEach((t, i) => setTimeout(() => {
       if (LEVEL !== L) return;
       if (lamp){ lamp.glow = i + 1; lamp.ring = performance.now() + 300; }
-      sparkle(B.cx, B.cy - 2, 4 + i * 2, '#ffb3e6');   // the gate's crystals are pink (Peter 2026-11-30)
+      sparkle(B.cx, B.cy - 2, 4 + i * 2, '#f0c8ff');   // the gate's crystals are a touch pink (Peter 2026-11-30)
       if (i === times.length - 1) setTimeout(() => openPort(L, ch, p), 500);
     }, t * 1000 + 50));
   }, dur * 1000 + 600);
@@ -1769,7 +1769,7 @@ function openPort(L, ch, p){
   if (LEVEL !== L || S.hittat.includes(p.id)) return;
   S.hittat.push(p.id); saveSoon(); renderRumors();
   const B = blockAt(L, ch);
-  sparkle(B.cx, B.cy, 40 * B.w, '#ffc9ee'); setTimeout(() => sparkle(B.cx, B.cy + 4, 24 * B.w, '#ffffff'), 200);
+  sparkle(B.cx, B.cy, 40 * B.w, '#f4d4ff'); setTimeout(() => sparkle(B.cx, B.cy + 4, 24 * B.w, '#ffffff'), 200);
   buzz([60, 40, 60, 40, 220]);
   L.lamps = L.lamps.filter(l => l.ch !== ch);
   L.img = levelPicture();
@@ -1797,7 +1797,7 @@ setInterval(() => {
 // A port that is still shut hums the beginning of the oak's melody now and then (Peter 2026-11-30: without it nobody guesses that the
 // flute opens it). When he is within six tiles the crystals ring it softly, flicker, and a white note rises from one of the three
 // crystals with each of its notes. The notes are seen even with the sound off.
-const GATE_NOTES = [[.15, .05], [.48, .05], [.81, .05]];   // the tips of the three crystals, as parts of the block
+const GATE_NOTES = [[.26, .48], [.49, .48], [.76, .36]];   // the tips of the three crystals, as parts of the block
 let gateNear = false, gateNext = 0;
 setInterval(() => {
   const L = LEVEL;
