@@ -4335,7 +4335,7 @@
     "sak:hackhuvud": {
       "pekar": "host",
       "klar": [
-        "sak:hacka"
+        "sak:hacka|bygg:fruktlund"
       ]
     }
   },
@@ -4452,23 +4452,6 @@
           {
             "p": "kalle",
             "t": "Så. Det skaftet håller längre än du. Var rädd om den, det är fint järn."
-          }
-        ]
-      },
-      "fruktlund": {
-        "rubrik": "Astrid plockar äpplen i lunden",
-        "rader": [
-          {
-            "p": "astrid",
-            "t": "Ett hackhuvud? Det där behöver ett skaft. Vänta, jag har en gren av äppelträ som har torkat i tre år. Den är hård som ben."
-          },
-          {
-            "p": null,
-            "t": "Astrid sätter sig på en upp och nedvänd korg och täljer. Hon provar, täljer lite till och provar igen, tills huvudet sitter som det ska."
-          },
-          {
-            "p": "astrid",
-            "t": "Så. Äppelträ spricker inte i första taget. Det gör däremot äpplen, om man tappar dem."
           }
         ]
       }

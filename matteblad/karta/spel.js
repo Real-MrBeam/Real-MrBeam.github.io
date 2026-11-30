@@ -2196,9 +2196,10 @@ function talkNeighbour(){
   });
 }
 
-// Whoever built in Höstskogen fits a new shaft on the rusty pickaxe head from the mine's lake, and it becomes a pickaxe that
-// breaks the blue crystals in Gruvgången (berattelse skaft, Peter 2026-11-30): Kalle at the sawmill, or Astrid in the orchard.
-// Only by day, and only while he carries the head. The head is then gone and counts as found (S.salt), so it never bites again.
+// Kalle at the sawmill in Höstskogen fits a new shaft on the rusty pickaxe head from the mine's lake, and it becomes a pickaxe
+// that breaks the blue crystals in Gruvgången (berattelse skaft, Peter 2026-11-30). Only Kalle: the pickaxe is a bonus, so with
+// the orchard there instead there is none (skaft.val has one text per build choice that makes it). Only by day, and only while
+// he carries the head. The head is then gone and counts as found (S.salt), so it never bites again.
 const SKAFT = berattelse.skaft;
 const shaftMaker = () => {
   if (!SKAFT || S.natt || !S.built[SKAFT.tomt] || !S.saker.includes(SKAFT.har) || S.saker.includes(SKAFT.ger)) return null;
@@ -2715,7 +2716,8 @@ const fyndUppe = id => S.saker.includes(id) || !!S.salt['fynd:' + id] || !!(S.br
 function condOk(c){
   return c.split('|').some(x => {
     const i = x.indexOf(':'), k = x.slice(0, i), v = x.slice(i + 1);
-    return k === 'djur' ? S.djur.includes(v) : k === 'fisk' ? S.fiskbok[v] !== undefined : k === 'sak' ? S.saker.includes(v) : k === 'fynd' ? fyndUppe(v) : k === 'gjort' ? GJORT.includes(v) && !!S[v] : k === 'hittat' ? S.hittat.includes(v) : k === 'stopp' ? !!S.stopp[v] : false;
+    return k === 'djur' ? S.djur.includes(v) : k === 'fisk' ? S.fiskbok[v] !== undefined : k === 'sak' ? S.saker.includes(v) : k === 'fynd' ? fyndUppe(v) : k === 'gjort' ? GJORT.includes(v) && !!S[v] : k === 'hittat' ? S.hittat.includes(v) : k === 'stopp' ? !!S.stopp[v]
+      : k === 'bygg' ? PLOTS.some(p => S.built[p.id] && S.valda[p.id] === v) : false;   // bygg: a build choice that stands somewhere
   });
 }
 const rumorInfo = k => (berattelse.ryktesInfo || {})[k] || {};
