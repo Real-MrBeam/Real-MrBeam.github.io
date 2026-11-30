@@ -1112,13 +1112,18 @@ function markLevelSeen(){
   }
 }
 // What is around him decides what the panel shows: an adventure next to its letter, fishing by the water, the openings
+const lvNear = (ch, r) => { const [x, y] = lvTile(); for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (lvCell(x + dx, y + dy) === ch) return true; return false; };
+// a letter in a level (brev in banor.json, a letter in berattelse.brev without a place) waits at its letter until he has read it,
+// like the miner's letter with the skeleton in Gruvgången (Peter 2026-11-30)
+const levelLetters = () => Object.entries(LEVEL.def.brev || {}).filter(([ch, k]) => BREV[k] && !S.brevTagna.includes(k) && lvNear(ch, 1)).map(([, k]) => k);
 function levelSpot(){
-  const [x, y] = lvTile(), near = (ch, r) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (lvCell(x + dx, y + dy) === ch) return true; return false; };
+  const [x, y] = lvTile(), near = lvNear;
   let sp = Object.keys(LEVEL.def.aventyr || {}).filter(ch => near(ch, 1)).join('');
   if (LEVEL.def.fiske && Object.values(DIRS).some(([dx, dy]) => lvCell(x + dx, y + dy) === '~')) sp += '~';
   if (LEVEL.def.brunn && [...LEVEL.def.brunn.bokstav + LEVEL.def.brunn.kristall].some(ch => near(ch, 1))) sp += '*';
   // close to a port that is still shut (Peter 2026-11-30: the three crystals across the passage)
   if (Object.keys(LEVEL.def.portar || {}).some(ch => !portOpen(LEVEL.def, ch) && near(ch, 2))) sp += '^';
+  if (levelLetters().length) sp += '@';
   if (near('E', 2)) sp += 'E';
   if (near('X', 2)) sp += 'X';
   return sp + (litLight() ? '' : '!');
@@ -1213,6 +1218,12 @@ function levelFrame(now, dt){
     const ico = KAT[katOf(id)].ico, [ix, iy] = L.pos[ch], bob = Math.round(Math.sin(now / 300));
     ctx.drawImage(ico, ix * TS + (TS - ico.width) / 2, iy * TS + (TS - ico.height) / 2 - 1 + bob);
     if (Math.random() < dt * 1.5 && Math.hypot(ix * TS - boy.x, iy * TS - boy.y) < 6 * TS) FX.push({ k: 'spark', x: ix * TS + 4 + Math.random() * 8, y: iy * TS + 4, vx: 0, vy: -10, t: 0, life: .5, col: '#ffffff' });
+  }
+  // a letter waiting in the level floats as an envelope over its letter, as on the big map, until he has read it
+  for (const [ch, k] of Object.entries(L.def.brev || {})){
+    if (!BREV[k] || S.brevTagna.includes(k) || !L.pos[ch]) continue;
+    const [ix, iy] = L.pos[ch], bob = Math.round(Math.sin(now / 380) * 1.5);
+    ctx.drawImage(ENVELOPE, ix * TS + 8 - ENVELOPE.width / 2, iy * TS - 12 + bob);
   }
   // the animal of an adventure (syns) swims in the water next to its letter until the adventure is played
   for (const [ch, a] of Object.entries(L.def.aventyr || {})){
@@ -1749,7 +1760,7 @@ function levelFlute(dur){
     times.forEach((t, i) => setTimeout(() => {
       if (LEVEL !== L) return;
       if (lamp){ lamp.glow = i + 1; lamp.ring = performance.now() + 300; }
-      sparkle(B.cx, B.cy - 2, 4 + i * 2, '#9fdcff');
+      sparkle(B.cx, B.cy - 2, 4 + i * 2, '#ffb3e6');   // the gate's crystals are pink (Peter 2026-11-30)
       if (i === times.length - 1) setTimeout(() => openPort(L, ch, p), 500);
     }, t * 1000 + 50));
   }, dur * 1000 + 600);
@@ -1758,7 +1769,7 @@ function openPort(L, ch, p){
   if (LEVEL !== L || S.hittat.includes(p.id)) return;
   S.hittat.push(p.id); saveSoon(); renderRumors();
   const B = blockAt(L, ch);
-  sparkle(B.cx, B.cy, 40 * B.w, '#c0eaff'); setTimeout(() => sparkle(B.cx, B.cy + 4, 24 * B.w, '#ffffff'), 200);
+  sparkle(B.cx, B.cy, 40 * B.w, '#ffc9ee'); setTimeout(() => sparkle(B.cx, B.cy + 4, 24 * B.w, '#ffffff'), 200);
   buzz([60, 40, 60, 40, 220]);
   L.lamps = L.lamps.filter(l => l.ch !== ch);
   L.img = levelPicture();
@@ -1786,7 +1797,7 @@ setInterval(() => {
 // A port that is still shut hums the beginning of the oak's melody now and then (Peter 2026-11-30: without it nobody guesses that the
 // flute opens it). When he is within six tiles the crystals ring it softly, flicker, and a white note rises from one of the three
 // crystals with each of its notes. The notes are seen even with the sound off.
-const GATE_NOTES = [[.19, .3], [.5, .05], [.81, .25]];   // the tips of the three crystals, as parts of the block
+const GATE_NOTES = [[.15, .05], [.48, .05], [.81, .05]];   // the tips of the three crystals, as parts of the block
 let gateNear = false, gateNext = 0;
 setInterval(() => {
   const L = LEVEL;
@@ -1922,7 +1933,7 @@ const PLACE_PARTS = [
   { on: id => !!FISKE.platser[id] && !pondHidden(id), block: id => fishBlock(id), active: id => S.natt ? myTools().length > 0 : FISKE.djur.some(r => r.plats === id && !S.djur.includes(r.djur)) || newFishAt(id) },
   { on: id => isDay() && !!LAN(id), block: id => lanBlock(id), active: id => !S.saker.includes(LAN(id).ger) || !!LAN(id).agn || Object.keys(LAN(id).saljer || {}).some(x => !S.saker.includes(x)) },   // a shop
   { on: id => !isDay() && !!BUTIKER[id], block: id => `<div class="plot"><div><b>${esc(BUTIKER[id].rubrikNatt)}</b><span>${esc(BUTIKER[id].stangt)}</span></div></div>`, active: () => false },
-  { on: id => isDay() && LOCKA.some(r => r.plats === id), block: id => LOCKA.filter(r => r.plats === id).map(lureBlock).join(''), active: id => LOCKA.some(r => r.plats === id && !S.djur.includes(r.djur)) },
+  { on: id => LOCKA.some(r => r.plats === id && lureOn(r)), block: id => LOCKA.filter(r => r.plats === id).map(lureBlock).join(''), active: id => LOCKA.some(r => r.plats === id && lureOn(r) && !S.djur.includes(r.djur)) },
   { on: id => isDay() && id === CHEST_AT.node && pendingTickets().length > 0, block: () => `<div class="plot"><div><b>En guldkista står vid skolan</b></div><button class="btn" type="button" data-kista="1">Öppna kistan</button></div>`, active: () => true },
   // Ihåliga eken is yellow until the whole melody has been played there and the oak has opened, whether or not he has the flute
   // or knows the melody yet; the panel shows no button, he plays the flute from his things (Peter 2026-10-30)
@@ -1988,7 +1999,7 @@ function readMapLetter(k){
   if (!S.brevTagna.includes(k)){ S.brevTagna.push(k); saveSoon(); renderLetters(); }
   if (b.fran === 'stjarnvaktarna') sigilPortrait();
   if (b.fran === 'fiskesallskapet') emblemPortrait('fiskesallskapet', FISH_EMBLEM);
-  startDialog(b.stycken.map(t => ({ p: b.fran, t })), () => { if (b.rykte) hearRumor(b.rykte); return [{ label: 'Tillbaka till kartan', alt: true, run: toNode }]; });
+  startDialog(b.stycken.map(t => ({ p: b.fran, t })), () => { if (b.rykte) hearRumor(b.rykte); return [{ label: LEVEL ? 'Tillbaka' : 'Tillbaka till kartan', alt: true, run: toNode }]; });
 }
 
 /* ---------- tältet och nattfiskaren ---------- */
@@ -2185,6 +2196,7 @@ function renderPanel(view){
     for (const ch of advs) h += stopBlock(`bana:${L.id}:${ch}`);
     if (sp.includes('*') && !sp.includes('!')) h += `<div class="plot"><div><b>${esc(d.brunn.rubrik)}</b></div>${BRUNN_SCENE || S.brunnen ? '' : `<button class="btn" type="button" data-brunn="1">${esc(d.brunn.knapp)}</button>`}</div>`;
     if (sp.includes('~')) h += fishBlock(d.fiske);
+    if (sp.includes('@') && !sp.includes('!')) h += levelLetters().map(k => `<div class="plot"><div><b>${esc(BREV[k].rubrik)}</b></div><button class="btn" type="button" data-mbrev="${k}">${esc(BREV[k].knapp)}</button></div>`).join('');
     h += `<div class="roads"><button class="btn alt" type="button" data-banaut="1">${esc(T.tillbaka)}</button></div><p class="sub" style="text-transform:none;letter-spacing:0">${esc(T.styr)}</p></div>`;
   } else if (view.type === 'gate'){
     const g = view.gate, e = g.edge, open = gateOpen(g);
@@ -3257,16 +3269,22 @@ function renderFishBook(){
 
 /* ---------- locka fram djur ---------- */
 // Some animals come out at a place if he offers them something (berattelse.locka). The offer is used up like a bait.
+// Måna is lured with a light (Peter 2026-11-30): ljus: true takes any of the lights in agn, which he holds up and keeps, and needs
+// no rumour. natt: true is only at night (the others only by day), and villkor works as for letters (Måna after the night
+// adventure on Ängen, so the lure is the second chance when he left without her).
 const LOCKA = berattelse.locka || [];
+const lureOn = r => !!r.natt === !!S.natt && villkorOk(r);
+const lureBait = r => r.ljus ? r.agn.find(id => S.saker.includes(id)) : heard(r.rykten) && r.agn.find(id => myLocks().includes(id));
 function lureBlock(r){
-  if (S.djur.includes(r.djur)) return '';
-  const here = S.node === r.plats && !boy.route, has = r.agn.some(id => myLocks().includes(id)) && heard(r.rykten);
+  if (S.djur.includes(r.djur) || !lureOn(r)) return '';
+  const here = S.node === r.plats && !boy.route, has = !!lureBait(r);
   return `<div class="plot"><div><b>${esc(r.rubrik)}</b>${has ? '' : `<span>${esc(r.saknas)}</span>`}</div>${here && has ? `<button class="btn" type="button" data-locka="${r.djur}">${esc(r.knapp)}</button>` : ''}</div>`;
 }
 function lure(djurId){
-  const r = LOCKA.find(x => x.djur === djurId), bait = r && heard(r.rykten) && r.agn.find(id => myLocks().includes(id));
+  const r = LOCKA.find(x => x.djur === djurId), bait = r && lureOn(r) && lureBait(r);
   if (!bait || S.djur.includes(djurId)) return;
-  S.agnAnvant.push(bait); renderPack();
+  if (!r.ljus) S.agnAnvant.push(bait);
+  renderPack();
   giveAnimal(djurId, r.text, () => showNode());
 }
 

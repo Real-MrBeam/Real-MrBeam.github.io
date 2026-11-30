@@ -3114,6 +3114,26 @@
         "sak:honungsburk",
         "sak:appelpaj"
       ]
+    },
+    {
+      "plats": "angen",
+      "djur": "mana",
+      "natt": true,
+      "ljus": true,
+      "villkor": [
+        "stopp:natt:angen"
+      ],
+      "agn": [
+        "lykta",
+        "flaskat",
+        "eldflugor",
+        "lyskristall"
+      ],
+      "rubrik": "Ett blått sken fladdrar över ängen",
+      "knapp": "Håll upp något som lyser",
+      "saknas": "Den stora nattfjärilen är tillbaka. Den fladdrar runt dig, så nära att du hör vingarna, som om den letar efter något som lyser. Sedan virvlar den bort över gräset igen.",
+      "text": "Du håller upp ljuset. Det stora blå skenet tvekar en stund i luften, alldeles stilla. Sedan dyker det rakt mot dig, så nära att vingarna snuddar vid din kind, och landar mjukt på din hand. Vingarna lyser i blått och silver, som en liten måne. Hon får heta Måna.",
+      "rykten": []
     }
   ],
   "handel": {
@@ -3296,6 +3316,21 @@
         "En hopvikt lapp, fuktig av sjövatten. Någon har skrivit med snabb och sned handstil:",
         "Lita inte på drottningen. Jag är inte fienden."
       ]
+    },
+    "gruvbrevet": {
+      "rubrik": "Ett gulnat brev mellan skelettets fingrar",
+      "knapp": "Läs brevet",
+      "titel": "Brevet i Gamla gruvan",
+      "lista": "Låg hos skelettet i Gruvgången. Skrivet av en gruvdräng som stannade kvar.",
+      "stycken": [
+        "Mellan skelettets fingrar sitter ett hopvikt brev, gulnat och styvt som näver. Bläcket har bleknat till brunt, men bokstäverna är noggranna, som hos någon som inte skrev ofta och därför gjorde sig mödan:",
+        "Till den som finner detta. Mitt namn är Anders Persson, gruvdräng i Gamla gruvan. Sedan raset i östra orten har de andra gått härifrån och svurit på att aldrig komma tillbaka. De säger att berget är förhäxat. Jag har stannat, ty någon måste skriva ner vad som finns här innan det glöms.",
+        "I det svarta vattnet bor ett djur, vitt som nyfallen snö och blint som en mullvad. Första gången det rörde vid min hand trodde jag att hjärtat skulle stanna. Men det har aldrig gjort mig något ont. Det simmar där i mörkret och lyssnar, precis som jag.",
+        "Kristallerna här nere lyser av sig själva, kallt och blått, fast ingen sol når så djupt. Lägger man örat mot dem surrar de som ett bistock en sommardag. Ingen hacka biter på dem. Jag har försökt, och fick inget för besväret utom gnistor och värkande armar.",
+        "Längst bort i gången står tre kristaller, rosa som gryningen och så tätt att inte ens en råtta kan slinka förbi. När droppandet tystnar sjunger de. Alltid samma få toner, om och om igen, som om de väntade på att någon skulle svara. Bakom dem skymtar ett vitt sken, likt en stjärna som har gått vilse i berget.",
+        "Jag stannar en natt till och lyssnar. Kanske förstår jag dem till sist. Min hatt får den ha som finner detta och vågar gå längre än jag. Hälsa Sjöviken från mig, om jag inte kommer hem. Anders Persson."
+      ],
+      "rykte": "rykte:gruvbrevet"
     }
   },
   "nattstopp": {
@@ -3385,10 +3420,9 @@
               {
                 "label": "Räck fram handen utan ljus",
                 "kostnad": 0,
-                "text": "Fjärilen tvekar, men landar till sist på ditt finger. Vingarna skimrar som en liten måne, så hon får heta Måna.",
+                "text": "Du räcker fram handen, sakta, med handflatan uppåt. Fjärilen fladdrar så nära att du känner vinddraget från vingarna mot fingrarna. Men den landar inte. Den letar efter ljus, inte efter en hand, och snart virvlar den bort över gräset. Där den svävade blänker en daggpärla i gräset.",
                 "till": {
-                  "djur": "mana",
-                  "extra": "eldflugor"
+                  "fynd": "daggparla"
                 }
               }
             ]
@@ -4001,7 +4035,8 @@
     "tornet": "Stjärnväktarna vill träffa dig i tornet vid slottet en natt, när vägen dit är öppen.",
     "sjunger": "Holger säger att berget sjunger om nätterna, några toner och sedan tystnar det.",
     "grodkrona": "Ebbe säger att något litet glimmar som guld i vattnet under Södra bron. Han har aldrig fått upp det.",
-    "botten": "Grannen säger att något glimmar på botten av dammen på Ängen. Det föll nog ner med stjärnregnet."
+    "botten": "Grannen säger att något glimmar på botten av dammen på Ängen. Det föll nog ner med stjärnregnet.",
+    "gruvbrevet": "Ett gammalt brev i Gamla gruvan berättar om tre rosa kristaller längst bort i gången. De sjunger samma toner om och om igen, som om de väntade på att någon skulle svara."
   },
   "personRykten": {
     "vira": [
@@ -4269,6 +4304,12 @@
       "pekar": "sodrabron",
       "klar": [
         "sak:grodkrona"
+      ]
+    },
+    "rykte:gruvbrevet": {
+      "pekar": "berget",
+      "klar": [
+        "hittat:kristallporten"
       ]
     }
   },
