@@ -190,14 +190,14 @@
       "hittade": "Du har hittat en dold strand bakom berget.",
       "inMorkt": "Du går in i gruvan. Längre in är det becksvart.",
       "morkt": "Det är för mörkt för att gå längre.",
-      "port": "Tre kristaller står tätt ihop och stänger gången uppåt. Då och då klingar de några toner, samma som vinden visslar i Ihåliga eken."
+      "port": "Tre kristaller står så tätt att inte ens en råtta skulle slinka förbi, och bakom dem leder gången uppåt in i berget. Då och då, när droppandet tystnar, klingar de några ljusa toner. Samma toner som vinden visslar i Ihåliga eken."
     },
     "hinder": "kqsrtPfm",
     "rals": "R",
     "portar": {
       "P": {
         "id": "kristallporten",
-        "oppnad": "På sista tonen brister kristallerna och rasar till glittrande damm. Bakom dem leder en smal gång uppåt i berget."
+        "oppnad": "På sista tonen spricker kristallerna. De rasar ihop till glittrande damm som dalar ner över stenarna, och bakom dem slingrar sig en smal gång uppåt i berget."
       }
     },
     "brunn": {

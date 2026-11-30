@@ -2525,9 +2525,9 @@
           "rubrik": "En fiskare står i strandkanten",
           "knapp": "Prata med fiskaren",
           "ger": "flugspo",
-          "tack": "Fiskaren ler. \"Ta väl hand om det. Forsen är snällare mot den som har tålamod.\"",
+          "tack": "Fiskaren ler. ”Ta väl hand om det. Forsen är snällare mot den som har tålamod.”",
           "klar": "Du har redan ett flugspö.",
-          "hej": "Fiskaren nickar mot forsen. \"Mitt gamla flugspö kan du få, om du hittar nyckeln jag tappade i älven.\"",
+          "hej": "Fiskaren nickar mot forsen. ”Mitt gamla flugspö kan du få, om du hittar nyckeln jag tappade i älven.”",
           "fynd": "nyckel"
         },
         "vanta": [
@@ -3520,7 +3520,7 @@
               {
                 "label": "Locka på rävungen",
                 "kostnad": 0,
-                "text": "Du sätter dig på huk och räcker fram handen. Rävungen tvekar. Sedan smyger han fram och nosar på dina fingrar.",
+                "text": "Du sätter dig på huk och räcker fram handen. Rävungen tvekar. Sedan smyger han fram och nosar på dina fingrar. Bakom dig prasslar löven. En gammal kvinna har lämnat elden och står och ser på er, med en sked av trä i handen. ”Sent ute, du med”, säger hon. ”Jag heter Vira.”",
                 "till": "f"
               }
             ]
@@ -3770,7 +3770,7 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "På stranden ligger en roddbåt som inte låg där på dagen. Någon i en lång kappa med huva skjuter ut den i vattnet, och kölen skrapar mot sanden.",
+            "t": "Vid vattenbrynet, halvt dold i bergets skugga, ligger en roddbåt. Någon i en lång kappa med huva håller på att skjuta ut den. Kölen skrapar mot sanden, ett rått ljud i den stilla natten.",
             "val": [
               {
                 "label": "Göm dig bakom en sten",
@@ -3849,7 +3849,7 @@
             ]
           },
           "e": {
-            "t": "Långt ute når roddbåten skeppet. Den grå gestalten klättrar ombord, och skeppets ljus blir starkare. Sedan glider Stjärnsvalan bort i mörkret.",
+            "t": "Långt ute når roddbåten skeppet. Den grå gestalten klättrar ombord, och det blå ljuset flammar upp, starkare än förut. Sedan glider skeppet ljudlöst bort i mörkret.",
             "val": [
               {
                 "label": "Gå ner till stranden",
