@@ -9,12 +9,12 @@
     },
     "skola": {
       "namn": "Skolan",
-      "text": "Här skrivs proven. Varje prov ger en till tre stjärnor, och stjärnorna öppnar portarna ut i Glimmerdal."
+      "text": "Här skrivs proven, i en tystnad där varje penna hörs. Varje prov ger en till tre stjärnor, och stjärnorna öppnar portarna ut i Glimmerdal."
     },
     "glanta": {
       "namn": "Skogsgläntan",
-      "text": "En solig glänta mitt i granskogen, där stigarna möts.",
-      "natt": "En glänta mitt i granskogen. I mörkret syns bara stammarna runt omkring."
+      "text": "En solig glänta mitt i granskogen, där stigarna möts och det luktar varm kåda.",
+      "natt": "Gläntan ligger tyst mitt i granskogen. Runt omkring står stammarna som svarta pelare i mörkret."
     },
     "hemlig": {
       "namn": "Hemliga gläntan",
@@ -32,11 +32,11 @@
     },
     "fiske": {
       "namn": "Fiskeläget",
-      "text": "Ett litet fiskeläge vid älven, med båtar på land och nät på tork. Här har Fia sin fiskebutik. Härifrån går vägen norrut mot tornet."
+      "text": "Ett litet fiskeläge vid älven, med båtar uppdragna på land och nät på tork. Det luktar tjära och fisk. Här har Fia sin fiskebutik, och härifrån går vägen norrut mot tornet."
     },
     "torn": {
       "namn": "Tornet",
-      "text": "Ett gammalt torn med en trappa som slingrar sig ända upp. Högst upp sitter drottningens astronomer och tittar på stjärnorna med kikare. Från toppen syns slottet.",
+      "text": "Ett gammalt torn där en trappa slingrar sig ända upp. Högst upp spanar drottningens astronomer mot stjärnorna med sina kikare. Från toppen syns slottet.",
       "natt": "Högst upp i tornet lyser ett svagt ljus. Någon är vaken där uppe."
     },
     "slott": {
@@ -45,7 +45,7 @@
     },
     "angen": {
       "namn": "Ängen",
-      "text": "En äng där gräset når till midjan och blommorna står täta. I gräset ligger en liten damm.",
+      "text": "En äng där gräset når till midjan och blommorna står täta och doftar sött i solen. I gräset ligger en liten damm.",
       "natt": "En äng där gräset når till midjan. Över stråna och dammen dansar små ljus.",
       "rykteNatt": "Över Ängen dansar ljus om nätterna, och ett av dem är större än de andra."
     },
@@ -55,14 +55,14 @@
     },
     "eken": {
       "namn": "Ihåliga eken",
-      "text": "En ek så gammal att ingen minns när den var ung. Stammen är ihålig, och när det blåser visslar det en melodi i den.",
-      "rykte": "Vinden visslar i Ihåliga eken, som om den väntar på att någon ska spela färdigt en melodi.",
+      "text": "En ek så gammal att ingen minns när den var ung. Stammen är ihålig, och när det blåser visslar vinden en melodi därinne.",
+      "rykte": "Vinden visslar i Ihåliga eken, som om trädet väntar på att någon ska spela en melodi färdigt.",
       "natt": "Eken står svart mot himlen. Ur stammen glöder det svagt rött, och högt uppe hörs pip.",
       "rykteNatt": "Från Ihåliga eken hörs pip om nätterna."
     },
     "dimmossen": {
       "namn": "Dimmossen",
-      "text": "En mosse där dimman nästan aldrig lättar. Gamla plankor leder ut över den blöta marken."
+      "text": "En mosse där dimman nästan aldrig lättar. Gamla plankor leder ut över den sanka marken och gungar under fötterna."
     },
     "kvarnen": {
       "namn": "Gamla kvarnen",
@@ -77,14 +77,14 @@
       "namn": "Södra bron",
       "text": "En bro över älven där strömmen går lugn. Ett bra ställe att fiska på.",
       "rykte": "Under Södra bron står abborrarna i stim, och längre ner lurar gäddan.",
-      "natt": "Bron står svart mot himlen. Under den lyser det grönt i leran."
+      "natt": "Bron är bara en svart skugga över älven. Under den lyser det grönt i leran."
     },
     "norrabron": {
       "namn": "Forsstranden",
-      "text": "En sandstrand vid älven, nära tornet. Här är strömmen stark och vattnet mörkt och djupt.",
+      "text": "En sandstrand vid älven, nära tornet. Här brusar forsen, och vattnet är mörkt och djupt.",
       "natt": "En sandstrand vid älven, nära tornet. Från det mörka vattnet hörs något som liknar fiol.",
-      "rykteNatt": "På Forsstranden hörs någon spela fiol i älven om nätterna. Om man ändå hade något som kunde ta en ut på vattnet.",
-      "rykte": "I forsen vid Forsstranden hoppar öringen. Ibland syns en lila glans, det är harren."
+      "rykteNatt": "På Forsstranden hörs någon spela fiol i älven om nätterna. Om man bara hade något som kunde bära en ut på vattnet.",
+      "rykte": "I forsen vid Forsstranden hoppar öringen, och ibland skymtar harrens lila glans."
     },
     "vassen": {
       "namn": "Vassen",
@@ -105,12 +105,12 @@
     },
     "berget": {
       "namn": "Gamla gruvan",
-      "text": "Under bergen går en gammal gruva in. Därinne är det becksvart.",
+      "text": "En gammal gruva leder in under bergen. Därinne är det becksvart, och det droppar.",
       "natt": "Bergen står svarta mot himlen, och gruvan är ännu svartare."
     },
     "bakom": {
       "namn": "Bakom berget",
-      "text": "En liten sandstrand mellan berget och vattnet. Uppe i berget klingar en liten bjällra.",
+      "text": "En liten sandstrand mellan berget och vattnet. Någonstans uppe i berget klingar en bjällra.",
       "natt": "Stranden bakom berget ligger tyst, och vattnet blänker."
     }
   },
@@ -357,19 +357,19 @@
   "saker": {
     "geleagg": {
       "namn": "Gelé-ägg",
-      "text": "Kläcks till Gelé, en grön geleklump som studsar efter dig vart du går.",
+      "text": "Ur ägget kläcks Gelé, en grön geleklump som studsar efter dig vart du än går.",
       "typ": "djur",
       "djur": "gele"
     },
     "honungsburk": {
       "namn": "Honungsburk",
-      "text": "Honung från Bosses bin, söt och tjock.",
+      "text": "Söt, seg honung från Bosses bin. Den glänser som bärnsten.",
       "typ": "lock",
       "rykte": "Björnarna i Höstskogen sägs inte kunna motstå honung."
     },
     "humleagg": {
       "namn": "Humleägg",
-      "text": "Kläcks till Bumbus, en tjock humla med vingar som glittrar.",
+      "text": "Ur ägget kläcks Bumbus, en tjock humla med vingar som glittrar.",
       "typ": "djur",
       "djur": "bumbus"
     },
@@ -381,13 +381,13 @@
     },
     "fagelfro": {
       "namn": "Fågelfrö",
-      "text": "Lockar fram kråkan Kaxig, som bestämmer sig för att följa med.",
+      "text": "Fröna lockar fram kråkan Kaxig. Den granskar dig med ena ögat och följer sedan med.",
       "typ": "djur",
       "djur": "kraka"
     },
     "glodsvamp": {
       "namn": "Glödsvamp",
-      "text": "En svamp som lyser som en liten lykta.",
+      "text": "En svamp vars hatt glöder som en liten lykta.",
       "typ": "lock",
       "rykte": "Något i det mörka vattnet under Södra bron sägs gilla ljus."
     },
@@ -411,15 +411,15 @@
     },
     "appelpaj": {
       "namn": "Äppelpaj",
-      "text": "Nybakad och fortfarande ljummen.",
+      "text": "Nybakad och fortfarande ljummen. Den doftar av kanel.",
       "typ": "lock",
       "rykte": "Björnarna i Höstskogen följer doften av äppelpaj långa vägar."
     },
     "flotte": {
       "namn": "Flotte",
-      "text": "En flotte av timmer, stadig nog för en.",
+      "text": "En flotte av timmer, surrad med rep och stadig nog för en.",
       "typ": "verktyg",
-      "rykte": "Om nätterna hörs något som liknar fiol från älven vid Forsstranden."
+      "rykte": "Om nätterna hörs något som liknar fiolspel från älven vid Forsstranden."
     },
     "snorkel": {
       "namn": "Snorkel",
@@ -429,12 +429,12 @@
     },
     "flugspo": {
       "namn": "Flugspö",
-      "text": "Ett lätt spö med lång lina.",
+      "text": "Ett lätt spö med lång lina som viner i luften.",
       "typ": "verktyg"
     },
     "flugask": {
       "namn": "Flugask",
-      "text": "Vanliga flugor i en liten ask. Följer alltid med flugspöet.",
+      "text": "En liten ask med vanliga flugor. Den följer alltid med flugspöet.",
       "typ": "agn",
       "fluga": true,
       "gillar": {
@@ -445,19 +445,19 @@
     },
     "hav": {
       "namn": "Håv",
-      "text": "En håv med långt skaft.",
+      "text": "En håv med långt skaft och lappat nät.",
       "typ": "verktyg",
       "rykte": "Det sägs att det lyser i djupet under Södra bron."
     },
     "kraftbur": {
       "namn": "Kräftbur",
-      "text": "En bur av nät och pinnar.",
+      "text": "En bur av nät och pinnar på ett långt rep.",
       "typ": "verktyg",
       "rykte": "Vassen vid sjön rör sig ibland fast det är vindstilla."
     },
     "duvanpip": {
       "namn": "Stjärnduva",
-      "text": "Duvan Pip slår sig ner på din keps och följer med.",
+      "text": "Duvan Pip landar på din keps med ett nöjt kurrande och följer med.",
       "typ": "djur",
       "djur": "pip"
     },
@@ -469,13 +469,13 @@
     },
     "lysmask": {
       "namn": "Lysmaskar",
-      "text": "Små maskar som lyser grönt i mörkret.",
+      "text": "Små maskar som slingrar sig och lyser grönt i mörkret.",
       "typ": "lock",
       "rykte": "Lysmaskar sägs locka fram det som glittrar under Södra bron."
     },
     "silverfluga": {
       "namn": "Silverflugor",
-      "text": "Flugor som glänser som silver.",
+      "text": "Flugor av tråd och fjäder som blänker som silver.",
       "typ": "agn",
       "fluga": true,
       "gillar": {
@@ -492,7 +492,7 @@
     },
     "ostbitar": {
       "namn": "Ostbitar",
-      "text": "Osttärningar från idrottsfikat. De luktar starkt.",
+      "text": "Osttärningar från idrottsfikat. Lukten sticker i näsan.",
       "typ": "lock",
       "rykte": "Något under Södra bron lär gilla stark lukt."
     },
@@ -517,7 +517,7 @@
     },
     "silvermynt": {
       "namn": "Gammalt silvermynt",
-      "text": "Ett mynt med en krona på ena sidan. Ingen vet vem som tappade det.",
+      "text": "Ett nött silvermynt med en krona på ena sidan. Ingen vet vem som tappade det.",
       "typ": "fynd",
       "varde": 4,
       "bestamd": "Det gamla silvermyntet"
@@ -545,7 +545,7 @@
     },
     "kopparkanna": {
       "namn": "Kopparkanna",
-      "text": "En gammal kanna av koppar, tung och fin.",
+      "text": "En gammal kanna av koppar, tung och blank under dammet.",
       "typ": "fynd",
       "varde": 6,
       "bestamd": "Kopparkannan"
@@ -578,7 +578,7 @@
     },
     "lykta": {
       "namn": "Lykta",
-      "text": "En liten lykta med ett varmt ljus.",
+      "text": "En liten lykta med ett varmt, fladdrande sken.",
       "typ": "verktyg"
     },
     "fiskehatt": {
@@ -618,14 +618,14 @@
     },
     "konservburk": {
       "namn": "Konservburk",
-      "text": "En tom, rostig burk. Det simmar ett litet räkdjur i den.",
+      "text": "En rostig burk, tom så när som på ett litet räkdjur som simmar runt i den.",
       "typ": "fynd",
       "varde": 1,
       "bestamd": "Konservburken"
     },
     "glasflaska": {
       "namn": "Glasflaska",
-      "text": "En grön glasflaska utan lock. Den tutar om man blåser i den.",
+      "text": "En grön glasflaska utan kork. Den tutar dovt som en mistlur när man blåser i den.",
       "typ": "fynd",
       "varde": 1,
       "bestamd": "Glasflaskan"
@@ -639,7 +639,7 @@
     },
     "flaskat": {
       "namn": "Flaskat irrbloss",
-      "text": "En liten burk där ett blått ljus svävar runt.",
+      "text": "En liten burk där ett blått ljus svävar runt och studsar mot glaset.",
       "typ": "verktyg"
     },
     "hastsko": {
@@ -651,19 +651,19 @@
     },
     "flojt": {
       "namn": "Flöjt",
-      "text": "En liten flöjt av vass. Ingen vet vad den är till.",
+      "text": "En liten flöjt skuren av vass. Ingen vet vad den är till.",
       "typ": "verktyg"
     },
     "rodcape": {
       "namn": "Röd cape",
-      "text": "En röd cape som någon har glömt i vassen. Den fladdrar fint när man går.",
+      "text": "En röd cape som någon har glömt i vassen. Den fladdrar bakom dig när du går.",
       "typ": "klader",
       "plats": "rygg",
       "varde": 4
     },
     "seglarmossa": {
       "namn": "Seglarmössa",
-      "text": "En blå mössa med vitt band, som Siri har seglat med i många år.",
+      "text": "En blå mössa med vitt band, blekt av sol och vind. Siri har seglat med den i många år.",
       "typ": "klader",
       "plats": "huvud",
       "varde": 3
@@ -684,13 +684,13 @@
     },
     "eldflugor": {
       "namn": "Eldflugor i en burk",
-      "text": "En glasburk med små gröna ljus som blinkar.",
+      "text": "En glasburk där små gröna ljus tänds och slocknar om vartannat.",
       "typ": "verktyg",
       "rykte": "Det största ljuset över ängen flyger bara fram till den som själv bär ljus."
     },
     "glodkol": {
       "namn": "Glödande kol",
-      "text": "Ett kol från Ihåliga eken som aldrig slocknar helt.",
+      "text": "En glödande kolbit från Ihåliga eken. Den slocknar aldrig helt.",
       "typ": "fynd",
       "varde": 3,
       "bestamd": "Det glödande kolet"
@@ -825,7 +825,7 @@
     },
     "flaskpost": {
       "namn": "Flaskpost",
-      "text": "Ett brev i en flaska. Det mesta är bortnött, men längst ner står det Stjärnsvalan.",
+      "text": "Ett brev i en flaska. Det mesta har bleknat bort, men längst ner står det: Stjärnsvalan.",
       "typ": "fynd",
       "varde": 2,
       "rykte": "Någon har skrivit ett brev om Stjärnsvalan och kastat det i sjön.",
@@ -840,7 +840,7 @@
     },
     "hackhuvud": {
       "namn": "Rostigt hackhuvud",
-      "text": "Ett gammalt hackhuvud från tiden då någon bröt malm i gruvan.",
+      "text": "Ett gammalt hackhuvud, brunt av rost, från tiden då man bröt malm i gruvan.",
       "typ": "fynd",
       "varde": 2,
       "bestamd": "Det rostiga hackhuvudet"
@@ -911,7 +911,7 @@
     },
     "blacape": {
       "namn": "Nattblå cape",
-      "text": "En nattblå cape med silverkant. Den har legat länge i vattnet, men den fladdrar fint ändå.",
+      "text": "En nattblå cape med silverkant. Den har legat länge i vattnet men fladdrar ändå som ny.",
       "typ": "klader",
       "plats": "rygg",
       "varde": 4
@@ -942,11 +942,11 @@
           "onskan": "Jag heter Mira och trollar på marknaderna i hela Glimmerdal. Ängen bakom stugan är som gjord för en stencirkel som fångar stjärnljus. Det enda som står i vägen är biodlaren och hans kupor.",
           "forlorare": "Stenar i stället för bin, alltså. Jag flyttar kuporna över ån, men bina kommer att sura i en vecka. Jag också.",
           "forlorarePerson": "bosse",
-          "tack": "Tack. Vänta tills det skymmer, så börjar stenarna glöda. Det är inget trick, den här gången.",
+          "tack": "Tack. Vänta tills det skymmer, så börjar stenarna glöda. Och det är inget trick, för en gångs skull.",
           "gava": [
             "geleagg"
           ],
-          "gavaHej": "Det som blir över efter föreställningarna hamnar hos mig. Det här ägget borde egentligen inte finnas, så det är bäst att du tar hand om det."
+          "gavaHej": "Efter föreställningarna blir det alltid något över som ingen vill kännas vid. Det här ägget borde egentligen inte finnas, så det är bäst att du tar hand om det."
         },
         {
           "id": "bikupor",
@@ -974,12 +974,12 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Mitt på skolgården ligger ett frö som skimrar som en fallen stjärna. Det känns varmt i handen, som om det väntar på att få växa någonstans.",
+            "t": "Mitt på skolgården ligger ett frö som skimrar som en fallen stjärna. När du tar upp det är det varmt i handen, som om det väntar på att få växa någonstans.",
             "val": [
               {
                 "label": "Plantera fröet i jorden",
                 "kostnad": 0,
-                "text": "Du gräver ner fröet i rabatten och klappar till jorden. Glasväggar växer upp ur marken, klara som is. Sven, vaktmästaren, kommer gående med en spade: ”Där ska det stå tomater.”",
+                "text": "Du trycker ner fröet i rabatten och klappar till jorden. Det knakar, och glasväggar reser sig ur marken, klara som is. Sven, vaktmästaren, kommer gående med en spade: ”Där ska det stå tomater.”",
                 "till": {
                   "bygg": "vaxthus"
                 }
@@ -1008,7 +1008,7 @@
           "gava": [
             "ostbitar"
           ],
-          "gavaHej": "Här, några ostbitar från fikat. Det är inte farligt, i alla fall inte särskilt. Ta dem som tack."
+          "gavaHej": "Här, några ostbitar från fikat. De är inte farliga, i alla fall inte särskilt. Ta dem som tack."
         },
         {
           "id": "vaxthus",
@@ -1032,12 +1032,12 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Du sätter dig på en sten och väntar in mörkret. Till vänster dansar små ljus bland svamparna, och till höger knackar något högt uppe i en gran.",
+            "t": "Du sätter dig på en mossig sten och väntar in mörkret. Till vänster dansar små ljus bland svamparna. Till höger knackar något, envist och ihåligt, högt uppe i en gran.",
             "val": [
               {
                 "label": "Kasta stjärnstoft mot ljusen",
                 "kostnad": 2,
-                "text": "Ljusen virvlar runt i en ring och sjunker ner i gräset som lysande svampar. Ur mörkret kliver Murkel, ett svampväsen stort som en kotte: ”Ringen har väntat länge. Det har jag också.”",
+                "text": "Ljusen virvlar i en ring och sjunker ner i gräset, där de slår rot som lysande svampar. Ur mörkret kliver Murkel, ett svampväsen stort som en kotte: ”Ringen har väntat länge. Det har jag också.”",
                 "till": {
                   "bygg": "svampring"
                 }
@@ -1091,12 +1091,12 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Bakom gläntan står skogen tät som en vägg. Till höger forsar en bred bäck, och till vänster reser sig en brant klippa.",
+            "t": "Bakom gläntan står skogen tät som en vägg. Till höger forsar en bred bäck, kall och vit av skum, och till vänster reser sig en brant klippa.",
             "val": [
               {
                 "label": "Kasta stjärnstoft på bäcken",
                 "kostnad": 2,
-                "text": "Stjärnstoftet glittrar på vattnet, och en bro av ljus växer fram över bäcken. På andra sidan dansar irrbloss längs en smal stig, fram till en eld där grytor bubblar. Där brygger Hulda, häxan, sina drycker under bar himmel.",
+                "text": "Stjärnstoftet glittrar på vattnet, och en bro av ljus växer fram över bäcken. På andra sidan dansar irrbloss längs en smal stig fram till en eld, där grytor bubblar och det luktar rök och örter. Där brygger Hulda, häxan, sina drycker under bar himmel.",
                 "till": {
                   "bygg": "stigen"
                 }
@@ -1104,7 +1104,7 @@
               {
                 "label": "Kasta stjärnstoft på klippan",
                 "kostnad": 2,
-                "text": "Stjärnstoftet fastnar i berget, och en stege av ljus växer upp längs klippan. Högst upp gapar ett trångt och fuktigt hål. Där bor trollet Torvald, och han är snällare än han ser ut.",
+                "text": "Stjärnstoftet fastnar i berget, och en stege av ljus växer upp längs klippan. Högst upp gapar ett trångt, fuktigt hål som luktar sten och svamp. Där bor trollet Torvald, och han är snällare än han ser ut.",
                 "till": {
                   "bygg": "grottan"
                 }
@@ -1130,13 +1130,13 @@
             "pris": 4,
             "knapp": "Köp en trolldryck",
             "hej": "Jag har en trolldryck över. Eller har du ett drakfjäll till grytan? Då byter vi.",
-            "tack": "Här. Fråga inte vad som är i den.",
+            "tack": "Här. Och nej, jag säger inte vad som är i den.",
             "fynd": "drakfjall"
           },
           "gava": [
             "katten"
           ],
-          "gavaHej": "Den här katten har bestämt sig för att flytta med dig.",
+          "gavaHej": "Den här katten har bestämt sig för att flytta med dig. Katter frågar aldrig.",
           "extra": "trollkarlshatt"
         },
         {
@@ -1154,13 +1154,13 @@
             "vill": "krafta",
             "ger": "snackor",
             "knapp": "Byt: en kräfta mot blanka snäckor",
-            "saknas": "Har du en kräfta? Trollen älskar kräftor. Kom tillbaka när du har fångat en, så får du snäckor av mig.",
-            "tack": "Mmm, kräfta. Tack. Här har du några snäckor från bäcken. Djuren i djupet sägs älska dem."
+            "saknas": "Har du en kräfta? Troll älskar kräftor. Kom tillbaka när du har fångat en, så får du snäckor av mig.",
+            "tack": "Äntligen en kräfta. Tack. Här har du några snäckor från bäcken. Djuren i djupet sägs älska dem."
           },
           "gava": [
             "klippan"
           ],
-          "gavaHej": "Den här lilla stenen är inte riktigt en sten. Den har bestämt sig för att följa med dig. Och ser du en kräfta någonstans, så tänk på mig."
+          "gavaHej": "Den här lilla stenen är inte riktigt en sten. Den vill följa med dig. Och ser du en kräfta någonstans, så tänk på mig."
         }
       ]
     },
@@ -1171,7 +1171,7 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Ett stort äppelträd har fallit tvärs över stigen. Grenarna hänger fulla av röda äpplen, och stammen är grov och rak som en mast.",
+            "t": "Ett stort äppelträd har fallit tvärs över stigen, med rötterna i vädret. Grenarna dignar av röda äpplen, och stammen är grov och rak som en mast.",
             "val": [
               {
                 "label": "Plocka äpplena",
@@ -1184,7 +1184,7 @@
               {
                 "label": "Såga upp stammen",
                 "kostnad": 0,
-                "text": "Du hittar en gammal såg i gräset och sätter i gång, och det hörs över halva skogen. Kalle, snickaren, kommer fram med verktygslådan: ”Rak och utan kvistar. Den räcker till plank för tre hus.”",
+                "text": "Du hittar en gammal såg i gräset och sätter i gång. Sågen gnisslar och river, så att det hörs över halva skogen. Kalle, snickaren, kommer fram med verktygslådan och känner på stammen: ”Rak och utan kvistar. Den räcker till plank för tre hus.”",
                 "till": {
                   "bygg": "sagverk"
                 }
@@ -1229,26 +1229,26 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "På en sten vid vattnet sitter en kvinna med en kikare. Bredvid henne hänger ett avslitet rep från en tom förtöjning.",
+            "t": "På en sten vid vattnet sitter en kvinna med en kikare för ögat. Bredvid henne dinglar ett avslitet rep från en tom förtöjning.",
             "val": [
               {
                 "label": "Fråga vad hon tittar efter",
                 "kostnad": 0,
                 "p": "siri",
-                "text": "Efter mitt skepp, Stjärnsvalan. Natten då stjärnorna föll var hon borta. Någon har tagit henne, det är jag säker på.",
+                "text": "Efter mitt skepp, Stjärnsvalan. Natten då stjärnorna föll försvann hon från sin förtöjning. Någon har tagit henne, det är jag säker på.",
                 "till": "b"
               },
               {
                 "label": "Titta på det avslitna repet",
                 "kostnad": 0,
-                "text": "Repet är inte avslitet. Änden är svart och bränd, som om något mycket varmt hade dragit i det.",
+                "text": "Repet är inte avslitet. Änden är svart och bränd, som om något glödhett hade gått rakt igenom det.",
                 "till": "b"
               }
             ]
           },
           "b": {
             "p": "siri",
-            "t": "Jag heter Siri. Jag har seglat i hela mitt liv, men utan Stjärnsvalan vill jag inte ut på sjön igen. Nu vill jag bli fyrvaktare och visa andra båtar vägen hem i mörkret. Men badvakten där borta vill bygga en brygga på samma plats.",
+            "t": "Jag heter Siri. Jag har seglat hela mitt liv, men utan Stjärnsvalan går jag inte ut på sjön igen. Nu vill jag bli fyrvaktare och lysa andra båtar hem genom mörkret. Men badvakten där borta vill bygga en brygga på samma plats.",
             "val": [
               {
                 "label": "Gå bort till badvakten",
@@ -1270,17 +1270,17 @@
             "t": "Jag heter Bertil och är badvakt. Barnen badar här varje dag, men det finns ingen brygga att hoppa från. En riktig badbrygga, det är vad Sjöviken behöver.",
             "val": [
               {
-                "label": "Kasta stjärnstoft mot himlen för Siris fyr",
+                "label": "Kasta stjärnstoft för Siris fyr",
                 "kostnad": 3,
-                "text": "Stjärnstoftet stiger högt över stranden och blir till ett ljus som sveper runt, runt. Siri sänker kikaren. ”Precis så. En fyr.”",
+                "text": "Stjärnstoftet stiger högt över stranden och samlas till ett ljus som sveper runt över vattnet, varv efter varv. Siri sänker kikaren. ”Precis så. En fyr.”",
                 "till": {
                   "bygg": "fyr"
                 }
               },
               {
-                "label": "Kasta stjärnstoft på vattnet för Bertils brygga",
+                "label": "Kasta stjärnstoft för Bertils brygga",
                 "kostnad": 3,
-                "text": "Planka efter planka stiger upp ur vattnet och lägger sig i rad ut i sjön. Bertil blåser glatt i visselpipan.",
+                "text": "Planka efter planka stiger droppande ur vattnet och lägger sig i rad ut över sjön. Bertil blåser en lång, glad signal i visselpipan.",
                 "till": {
                   "bygg": "badbrygga"
                 }
@@ -1336,7 +1336,7 @@
               {
                 "label": "Strö ut en handfull frön",
                 "kostnad": 0,
-                "text": "Du strör ut frön på tornets tak, och duvorna landar en efter en. Dag, som sköter tornets brevduvor, kommer uppför trappan med en tom korg. Han ser länge på duvorna. ”I dessa tider är det a och o att breven kommer fram. Duvorna flyger med tornets brev, också mitt i natten. Men de behöver ett hem.”",
+                "text": "Du strör ut frön på tornets tak, och duvorna landar en efter en. Dag, som sköter tornets brevduvor, kommer uppför trappan med en tom korg. Han ser länge på duvorna. ”I dessa tider får inget brev gå förlorat. Duvorna bär tornets brev, också mitt i natten. Men de behöver ett hem.”",
                 "till": {
                   "bygg": "duvslag"
                 }
@@ -1365,7 +1365,7 @@
           "gava": [
             "stjarnuggla"
           ],
-          "gavaHej": "Mitt i natten kom en liten uggla in genom kupolen och vägrar flytta. Jag tror att den hellre vill följa med dig."
+          "gavaHej": "Mitt i natten flög en liten uggla in genom kupolen, och nu vägrar den flytta. Jag tror att den hellre vill följa med dig."
         },
         {
           "id": "duvslag",
@@ -1378,7 +1378,7 @@
           "gava": [
             "duvanpip"
           ],
-          "gavaHej": "Pip här har landat vid din trappa förut, fast du aldrig såg det. Nu har Pip bestämt sig för att följa med dig."
+          "gavaHej": "Pip här har landat vid din trappa förut, fast du aldrig såg det. Nu har Pip valt att följa med dig."
         }
       ]
     }
@@ -1390,19 +1390,19 @@
     "intro": [
       {
         "p": null,
-        "t": "En natt föll stjärnorna från himlen över Glimmerdal. De blev till stjärnstoft på ängar och hustak, och de gamla stjärnportarna mellan byarna slog igen."
+        "t": "En natt föll stjärnorna från himlen över Glimmerdal. De blev till stjärnstoft som lade sig likt rimfrost över ängar och hustak, och de gamla stjärnportarna mellan byarna slog igen."
       },
       {
         "p": "drottningen",
-        "t": "Till dig som läser det här. Sedan stjärnorna föll har folk sett något smyga omkring om nätterna, en grå skepnad som ingen hinner se ordentligt. De kallar den Gråskuggan, och många tror att det var den som tog ner stjärnorna, i något ont syfte."
+        "t": "Till dig som läser detta. Sedan stjärnorna föll har mina undersåtar sett något smyga omkring om nätterna, en grå skepnad som ingen hinner se ordentligt. De kallar den Gråskuggan, och många tror att det var den som tog ner stjärnorna i något ont syfte."
       },
       {
         "p": "drottningen",
-        "t": "Mitt i allt detta har det börjat visa sig djur som ingen har sett på hundratals år: får med ull av mossa på ängarna, drakar i ihåliga träd och något stort som rör sig i sjön."
+        "t": "Mitt i allt detta har djur börjat visa sig, sådana som ingen har skådat på hundratals år: får med ull av mossa på ängarna, drakar i ihåliga träd och något stort som rör sig i sjön."
       },
       {
         "p": "drottningen",
-        "t": "Jag vill veta vilka djur som lever i Glimmerdal, och jag vill träffa dem. Därför behöver jag någon som letar upp dem och samlar dem åt mig. Jag tror att det är du."
+        "t": "Jag önskar veta vilka djur som lever i Glimmerdal, och jag vill möta dem. Därför behöver jag någon som söker upp dem och samlar dem åt mig. Jag tror att det är du."
       },
       {
         "p": null,
@@ -1410,12 +1410,12 @@
       },
       {
         "p": "drottningen",
-        "t": "När du kommer till slottet vill jag se vartenda djur du har hittat. Var försiktig därute. Och var nyfiken, det är viktigare än man tror."
+        "t": "När du når mitt slott vill jag se vartenda djur du har funnit. Var försiktig därute. Och var nyfiken, det är viktigare än man tror."
       }
     ],
     "introKnapp": "Ge dig av",
     "slottKnapp": "Visa djurboken för drottningen",
-    "slottHej": "Där är du ju. Får jag se din djurbok?",
+    "slottHej": "Välkommen till mitt slott. Låt mig se din djurbok.",
     "slott": [
       {
         "antal": 0,
@@ -1423,7 +1423,7 @@
       },
       {
         "antal": 1,
-        "t": "{n} djur. Det är en bra början, och jag är säker på att Glimmerdal gömmer fler."
+        "t": "{n} djur. En god början, men Glimmerdal gömmer fler, det är jag säker på."
       },
       {
         "antal": 6,
@@ -1431,7 +1431,7 @@
       },
       {
         "antal": 12,
-        "t": "{n} djur. Den här boken ska stå i slottets bibliotek i hundra år. Jag har aldrig sett något liknande."
+        "t": "{n} djur. Denna bok ska stå i slottets bibliotek i hundra år. Jag har aldrig sett något liknande."
       }
     ],
     "djurbok": {
@@ -1484,7 +1484,7 @@
     "gnissel": {
       "namn": "Gnissel",
       "art": "Glittergremlin",
-      "text": "En liten gremlin som samlar glitter och gnisslar när den är glad.",
+      "text": "En liten gremlin som hamstrar allt som glittrar. Den gnisslar förtjust över varje skatt.",
       "hur": "Växte fram ur en sporpåse från Murkel."
     },
     "sot": {
@@ -1514,7 +1514,7 @@
     "knaster": {
       "namn": "Knaster",
       "art": "Ekdrake",
-      "text": "En drake som inte är större än en katt. När den nyser kommer det små rökmoln.",
+      "text": "En drake som inte är större än en katt. När den nyser pyser små rökmoln ur näsborrarna.",
       "hur": "Bodde i Ihåliga eken."
     },
     "flimmer": {
@@ -1583,13 +1583,13 @@
     "rav": {
       "namn": "Ruffe",
       "art": "Höstrav",
-      "text": "En rävunge med päls lika orange som löven i Höstskogen. Han syns knappt när han ligger stilla bland löven.",
-      "hur": "Bodde hos Vira vid elden i Höstskogen en natt."
+      "text": "En rävunge i samma orange som löven i Höstskogen. När han ligger stilla bland dem syns han knappt.",
+      "hur": "Väntade vid Viras eld i Höstskogen tills du kom en natt."
     },
     "olm": {
       "namn": "Olle",
       "art": "Grottolm",
-      "text": "En liten vit salamander utan ögon, med rosa fjädrar vid huvudet. Den hittar fram i mörkret med känseln.",
+      "text": "En liten vit salamander utan ögon, med fjäderlika rosa gälar vid huvudet. Den hittar fram i mörkret med känseln.",
       "hur": "Bodde i den svarta sjön i den gamla gruvan."
     },
     "lom": {
@@ -1613,7 +1613,7 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Gräset står högt och fullt av blommor. Till vänster prasslar något mellan stråna, och till höger glittrar det i en grop full av vatten.",
+            "t": "Gräset når dig till midjan och doftar av sommar. Till vänster prasslar något mellan stråna, och till höger glittrar det i en vattenfylld grop.",
             "val": [
               {
                 "label": "Smyg mot prasslet",
@@ -1624,41 +1624,41 @@
               {
                 "label": "Titta i gropen",
                 "kostnad": 0,
-                "text": "Gropen är full av regnvatten. Långt nere på botten glittrar något.",
+                "text": "Gropen är full av klart regnvatten. Långt nere på botten glittrar något när solen träffar det.",
                 "till": "c"
               }
             ]
           },
           "b": {
-            "t": "Prasslet stannar vid en stor sten. Bakom stenen hörs ett lågt bräkande, och uppe på stenen sitter en fjäril som lyser.",
+            "t": "Prasslet tystnar vid en stor sten. Bakom den hörs ett lågt bräkande, och uppe på stenen vilar en fjäril med vingar som lyser.",
             "val": [
               {
                 "label": "Gå runt stenen",
                 "kostnad": 0,
-                "text": "Du tar ett steg i taget och går försiktigt runt stenen.",
+                "text": "Du rundar stenen steg för steg, så tyst du kan.",
                 "till": "d"
               },
               {
                 "label": "Följ fjärilen",
                 "kostnad": 0,
-                "text": "Fjärilen fladdrar i väg mot en buske, och du följer efter.",
+                "text": "Fjärilen lyfter och fladdrar i väg mot en buske. Du följer det svaga skenet.",
                 "till": "e"
               }
             ]
           },
           "c": {
-            "t": "Vattnet är för djupt för att nå botten med handen. Bredvid gropen ligger en gammal spade som någon har glömt.",
+            "t": "Du sträcker ner armen ända till axeln, men botten når du inte. Bredvid gropen ligger en gammal spade som någon har glömt i gräset.",
             "val": [
               {
                 "label": "Gräv en ränna åt vattnet",
                 "kostnad": 0,
-                "text": "Du gräver en ränna ut mot gräset, och vattnet sipprar långsamt bort.",
+                "text": "Spaden biter i den våta jorden. Du gräver en ränna, och vattnet sipprar sakta ut i gräset.",
                 "till": "f"
               },
               {
                 "label": "Kasta stjärnstoft i vattnet",
                 "kostnad": 2,
-                "text": "Vattnet reser sig som en liten fontän, och det som glittrade flyger rakt upp i din hand. Det är en glittersten, klar som en vattendroppe.",
+                "text": "Vattnet reser sig i en liten fontän och bär det som glittrade rakt upp i din hand. Det är en glittersten, klar som en vattendroppe.",
                 "till": {
                   "fynd": "glittersten"
                 }
@@ -1666,12 +1666,12 @@
             ]
           },
           "d": {
-            "t": "Bakom stenen ligger ett litet får. Ullen är grön och mjuk som mossa, och det tittar skyggt på dig.",
+            "t": "Bakom stenen ligger ett litet får hopkurat i gräset. Ullen är grön och mjuk som mossa, och det tittar skyggt upp på dig.",
             "val": [
               {
                 "label": "Sätt dig stilla och vänta",
                 "kostnad": 0,
-                "text": "Du sätter dig i gräset och väntar. Efter en lång stund kommer fåret fram och nosar på din hand.",
+                "text": "Du sätter dig i gräset och väntar. Humlorna surrar, molnen glider förbi, och till sist kommer fåret fram och nosar på din hand.",
                 "till": "g"
               },
               {
@@ -1683,12 +1683,12 @@
             ]
           },
           "e": {
-            "t": "Fjärilen landar på en buske med blåklockor. Under busken skymtar en burk med lock.",
+            "t": "Fjärilen landar på en vildrosbuske. Bland blåklockorna under den skymtar en burk med lock.",
             "val": [
               {
                 "label": "Öppna burken",
                 "kostnad": 0,
-                "text": "Burken är tom på jord, men i botten ligger en blå glaskula som någon har gömt.",
+                "text": "Locket sitter hårt, men till slut släpper det. I botten ligger en blå glaskula som någon har gömt.",
                 "till": {
                   "fynd": "glaskula"
                 }
@@ -1696,13 +1696,13 @@
               {
                 "label": "Gå tillbaka till stenen",
                 "kostnad": 0,
-                "text": "Du lämnar burken och går tillbaka. Bräkandet hörs fortfarande bakom stenen.",
+                "text": "Du lämnar burken där den står och går tillbaka. Bakom stenen bräker det fortfarande, lågt och ängsligt.",
                 "till": "d"
               }
             ]
           },
           "f": {
-            "t": "Det sista vattnet rinner bort. På botten ligger ett gammalt mynt, och ur leran sticker en stråhatt upp.",
+            "t": "Det sista vattnet rinner ut genom rännan. I leran på botten blänker ett gammalt mynt, och bredvid sticker brättet på en stråhatt upp.",
             "val": [
               {
                 "label": "Ta stråhatten",
@@ -1736,7 +1736,7 @@
               {
                 "label": "Plocka en bukett åt fåret",
                 "kostnad": 0,
-                "text": "Fåret äter upp hela buketten och följer sedan efter dig, ifall det finns mer. Hon ser ut som en Ulla, så det får hon heta. Av blommorna som blev över flätar du en krans.",
+                "text": "Fåret mumsar i sig nästan hela buketten och följer sedan efter dig, ifall det finns mer. Hon ser ut som en Ulla, så det får hon heta. Av blommorna som blev kvar flätar du en krans.",
                 "till": {
                   "djur": "ulla",
                   "extra": "blomsterkrans"
@@ -1754,24 +1754,24 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Buskarna hänger tunga av blåbär. En smal stig leder in mellan dem, och längre bort kluckar vatten.",
+            "t": "Buskarna hänger tunga av blåbär, och det doftar sött. En smal stig ringlar in mellan grenarna, och längre bort kluckar vatten.",
             "val": [
               {
                 "label": "Plocka blåbär",
                 "kostnad": 0,
-                "text": "Du plockar en hel näve. Bären är stora och söta, och längre in hänger ännu fler.",
+                "text": "Du plockar en näve. Bären är stora och söta och färgar fingrarna blå, och längre in hänger ännu fler.",
                 "till": "b"
               },
               {
                 "label": "Följ stigen in i snåret",
                 "kostnad": 0,
-                "text": "Stigen slingrar sig mellan buskarna och blir smalare för varje steg.",
+                "text": "Stigen slingrar sig mellan buskarna och blir smalare för varje steg. Grenarna drar i tröjan.",
                 "till": "c"
               }
             ]
           },
           "b": {
-            "t": "Du följer bären djupare in. Mitt i snåret ligger en stor björn och sover, precis där bären är som bäst.",
+            "t": "Du följer bären djupare in, och plötsligt hörs ett dovt snarkande. Mitt i snåret sover en stor björn, precis där bären är som bäst.",
             "val": [
               {
                 "label": "Smyg förbi björnen",
@@ -1793,13 +1793,13 @@
               {
                 "label": "Kasta stjärnstoft på törnet",
                 "kostnad": 3,
-                "text": "Taggarna drar sig undan, och grenarna böjer sig till en port.",
+                "text": "Det prasslar när taggarna drar sig undan, och grenarna böjer sig till en port av törne.",
                 "till": "e"
               },
               {
                 "label": "Kryp under buskarna",
                 "kostnad": 0,
-                "text": "Du kryper på magen under grenarna. Det river och kliar, men du tar dig igenom.",
+                "text": "Du kryper på magen under grenarna. Taggarna river i ärmarna och kliar i nacken, men du tar dig igenom.",
                 "till": "e"
               }
             ]
@@ -1810,7 +1810,7 @@
               {
                 "label": "Plocka de lysande bären",
                 "kostnad": 0,
-                "text": "Du fyller en korg av näver. Det sägs att sjödjur inte kan motstå sådana bär. Bakom busken öppnar sig vassen, och där ligger en gömd brygga.",
+                "text": "Du viker en korg av näver och fyller den. Det sägs att sjödjur inte kan motstå sådana bär. Bakom busken öppnar sig vassen, och där ligger en gömd brygga.",
                 "till": {
                   "agn": "blabar",
                   "fiskeplats": "vassen"
@@ -1825,18 +1825,18 @@
             ]
           },
           "e": {
-            "t": "Du kommer ut vid sjön. Vassen står hög, och ute på vattnet ringlar något stort under ytan.",
+            "t": "Du kommer ut vid sjön. Vassen står hög och viskar i vinden, och ute på vattnet ringlar något stort strax under ytan.",
             "val": [
               {
                 "label": "Leta efter en plats i vassen",
                 "kostnad": 0,
-                "text": "Du letar dig fram genom vassen och hittar en liten brygga som ingen har använt på länge.",
+                "text": "Du letar dig fram genom vassen och hittar en liten brygga. Plankorna är gröna av mossa, och ingen har gått här på länge.",
                 "till": "f"
               },
               {
                 "label": "Kasta stjärnstoft på vattnet",
                 "kostnad": 2,
-                "text": "Vattnet blänker till, och det stora under ytan dyker mot djupet. Där det försvann flyter en blank pärla in mot en gömd brygga i vassen.",
+                "text": "Vattnet blänker till, och det stora under ytan dyker mot djupet. En våg rullar in mot vassen och lämnar en blank pärla på en gömd brygga.",
                 "till": {
                   "fynd": "sjoparla",
                   "fiskeplats": "vassen"
@@ -1858,7 +1858,7 @@
               {
                 "label": "Knyt en röd tygbit i vassen",
                 "kostnad": 0,
-                "text": "Du knyter fast en röd tygbit i vassen och märker ut platsen på kartan. Längre in i vassen hänger en hel röd cape som någon har glömt.",
+                "text": "Du knyter fast en röd tygbit i ett vasstrå och märker ut platsen på kartan. Längre in bland stråna hänger en hel röd cape som någon har glömt.",
                 "till": {
                   "fiskeplats": "vassen",
                   "extra": "rodcape"
@@ -1881,7 +1881,7 @@
               {
                 "label": "Titta in i hålet",
                 "kostnad": 0,
-                "text": "Du kikar in. Det är mörkt, men längst in rör sig något.",
+                "text": "Du kikar in. Det luktar rök, och längst in i mörkret rör sig något.",
                 "till": "b"
               },
               {
@@ -1910,7 +1910,7 @@
             ]
           },
           "c": {
-            "t": "I kronan ligger ett gammalt fågelbo, och i det glänser en lång fjäder. På grenen bredvid kryper lysmaskar.",
+            "t": "Högt uppe i en klyka ligger ett övergivet fågelbo, och i det glänser en lång fjäder. På grenen bredvid kryper lysmaskar.",
             "val": [
               {
                 "label": "Ta fjädern ur boet",
@@ -1946,7 +1946,7 @@
             ]
           },
           "e": {
-            "t": "Asken lyser så starkt att du ser ett hål längre ner i stammen. Därifrån hörs nysningar.",
+            "t": "Asken lyser så starkt att du ser ett hål längre ner i stammen. Ur det hörs nysningar, och en rökslinga ringlar ut.",
             "val": [
               {
                 "label": "Behåll lysmaskarna",
@@ -1978,7 +1978,7 @@
               {
                 "label": "Bädda åt den i fickan",
                 "kostnad": 0,
-                "text": "Du lägger mossa i fickan, och Knaster kryper ner och somnar. Det ryker lite om fickan. I fickan ligger sedan ett litet fjäll som Knaster har tappat.",
+                "text": "Du bäddar med mossa i fickan, och Knaster kryper ner och somnar. Det ryker lite ur fickan, och i mossan hittar du sedan ett litet fjäll som Knaster har tappat.",
                 "till": {
                   "djur": "knaster",
                   "extra": "drakfjall"
@@ -1996,7 +1996,7 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Dimman ligger tät över mossen. Framför dig dansar ett blått ljus, och bakom dig hörs ett surrande.",
+            "t": "Dimman ligger tät och kall över mossen. Framför dig dansar ett blått ljus, och bakom dig surrar något.",
             "val": [
               {
                 "label": "Gå mot det blå ljuset",
@@ -2013,7 +2013,7 @@
             ]
           },
           "b": {
-            "t": "Mossen blir blötare för varje steg. Mellan dig och ljuset ligger ett svart vattenhål.",
+            "t": "Mossen blir blötare för varje steg, och det skvalpar i skorna. Mellan dig och ljuset ligger ett svart vattenhål.",
             "val": [
               {
                 "label": "Kasta stjärnstoft på vattnet",
@@ -2030,7 +2030,7 @@
             ]
           },
           "c": {
-            "t": "Runt stubben surrar flugor som glänser som silver. Bortom stubben skymtar fortfarande det blå ljuset.",
+            "t": "Runt stubben surrar flugor som glänser som silver. Någonstans i dimman dansar fortfarande det blå ljuset.",
             "val": [
               {
                 "label": "Fånga några flugor",
@@ -2098,7 +2098,7 @@
               {
                 "label": "Fråga om den vill följa med",
                 "kostnad": 0,
-                "text": "Flimmer blir dubbelt så stor av glädje och svävar efter dig. Flimmer lämnar en liten blå låga kvar i en burk åt dig, som tack.",
+                "text": "Flimmer blir dubbelt så stor av glädje. Som tack stänger den in en liten blå låga åt dig i en gammal burk som ligger i mossen, och sedan svävar den efter dig.",
                 "till": {
                   "djur": "flimmer",
                   "extra": "flaskat"
@@ -2116,7 +2116,7 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Kvarnens vingar snurrar fast det inte blåser. Från källaren hörs små fötter som springer.",
+            "t": "Kvarnens vingar snurrar sakta, fast luften står helt stilla. Från källaren hörs små fötter som trippar fram och tillbaka.",
             "val": [
               {
                 "label": "Gå in i kvarnen",
@@ -2127,13 +2127,13 @@
               {
                 "label": "Gå ner i källaren",
                 "kostnad": 0,
-                "text": "Källartrappan är brant och mörk, och det luktar jord.",
+                "text": "Källartrappan är brant och mörk. Det luktar fuktig jord och gammalt mjöl.",
                 "till": "c"
               }
             ]
           },
           "b": {
-            "t": "På golvet står en säck mjöl och ett tråg. Bakom säcken skymtar något som blänker. Uppe på vinden knarrar något.",
+            "t": "På golvet står en mjölsäck och ett tråg, och bakom säcken blänker något. Uppe på vinden knarrar det i bjälkarna.",
             "val": [
               {
                 "label": "Titta bakom säcken",
@@ -2146,7 +2146,7 @@
               {
                 "label": "Klättra upp på vinden",
                 "kostnad": 0,
-                "text": "Du klättrar uppför den smala stegen till vinden.",
+                "text": "Du klättrar upp mot vinden. Varje pinne i den smala stegen knakar.",
                 "till": "d"
               }
             ]
@@ -2188,7 +2188,7 @@
             ]
           },
           "e": {
-            "t": "Bakom tunnan står en liten varelse med grått skinn och stora öron. Det är en vittra, en av folket under jorden.",
+            "t": "Bakom tunnan står en liten varelse med grått skinn och stora öron. Det är en vittra, ur folket under jorden.",
             "val": [
               {
                 "label": "Bjud på en kaka",
@@ -2205,7 +2205,7 @@
             ]
           },
           "f": {
-            "t": "Vittran heter Tyra. Hennes folk har flyttat djupare ner i jorden, men hon vill hellre se världen ovanför.",
+            "t": "Vittran viskar att hon heter Tyra. Hennes folk har flyttat djupare ner i jorden, men hon vill hellre se världen ovanför.",
             "val": [
               {
                 "label": "Ta med Tyra",
@@ -2236,12 +2236,12 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Ett stort stenblock ligger vid vägen. Under det rinner en bäck, och någonstans i närheten gnäggar en häst.",
+            "t": "Ett stort stenblock ligger vid vägen. Under det porlar en bäck, och någonstans nedströms gnäggar en häst.",
             "val": [
               {
                 "label": "Gå mot gnäggandet",
                 "kostnad": 0,
-                "text": "Du följer ljudet nedför bäcken.",
+                "text": "Du följer ljudet nedför bäcken, över hala stenar.",
                 "till": "b"
               },
               {
@@ -2270,7 +2270,7 @@
             ]
           },
           "c": {
-            "t": "I en spricka i blocket glimmar något, och längst ner kryper små blanka snäckor.",
+            "t": "I en spricka i blocket glimmar något. Nere i bäcken vid stenens fot kryper små blanka snäckor.",
             "val": [
               {
                 "label": "Kasta stjärnstoft i sprickan",
@@ -2283,7 +2283,7 @@
               {
                 "label": "Plocka snäckorna",
                 "kostnad": 0,
-                "text": "Du plockar en handfull. Snäckorna är mörka och blanka, som små stenar.",
+                "text": "Du plockar en handfull ur det kalla vattnet. Snäckorna är mörka och blanka, som små stenar.",
                 "till": "f"
               }
             ]
@@ -2341,7 +2341,7 @@
               {
                 "label": "Gå mot gnäggandet",
                 "kostnad": 0,
-                "text": "Du stoppar snäckorna i fickan och följer ljudet. På vägen ner till bäcken tappar du allihop.",
+                "text": "Du stoppar snäckorna i fickan och följer ljudet. När du halkar på en sten trillar de ut, allihop.",
                 "till": "b"
               }
             ]
@@ -2356,18 +2356,18 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Från berget hörs en liten bjällra, kling, kling. Högt uppe på en klippavsats står en vit get med skägg och tittar ner på dig.",
+            "t": "En bjällra klingar mellan klipporna. Högt över dig, på en avsats, står en vit get med skägg och tittar ner på dig.",
             "val": [
               {
                 "label": "Vinka till geten",
                 "kostnad": 0,
-                "text": "Geten tittar på dig en lång stund.",
+                "text": "Geten tittar på dig en lång stund och tuggar långsamt.",
                 "till": "b"
               },
               {
                 "label": "Klättra upp mot avsatsen",
                 "kostnad": 0,
-                "text": "Du tar tag i berget och börjar klättra.",
+                "text": "Du griper tag i en skreva och börjar klättra.",
                 "till": "c"
               }
             ]
@@ -2378,13 +2378,13 @@
               {
                 "label": "Plocka en näve klöver",
                 "kostnad": 0,
-                "text": "Vid foten av berget växer klöver, tät och söt.",
+                "text": "Vid bergets fot växer klöver, tät och söt. Du plockar en näve.",
                 "till": "d"
               },
               {
                 "label": "Sätt dig i sanden och vänta",
                 "kostnad": 0,
-                "text": "Du sätter dig och väntar. Det blir tyst.",
+                "text": "Du sätter dig i den varma sanden och väntar.",
                 "till": "e"
               }
             ]
@@ -2401,7 +2401,7 @@
               {
                 "label": "Klättra ner igen",
                 "kostnad": 0,
-                "text": "Du klättrar försiktigt ner i gräset igen.",
+                "text": "Du klättrar försiktigt ner på stranden igen.",
                 "till": "b"
               }
             ]
@@ -2412,14 +2412,14 @@
               {
                 "label": "Håll fram klövern",
                 "kostnad": 0,
-                "text": "Geten hoppar ner de sista avsatserna och mumsar klöver ur din hand. Bjällran klingar vid varje tugga, så den får heta Bjällra. Vid gruvöppningen sätter Bjällra emot med alla fyra hovarna. I stället skuttar den före dig på en smal stig över berget.",
+                "text": "Geten hoppar ner de sista avsatserna och mumsar klöver ur din hand. Bjällran klingar vid varje tugga, så den får heta Bjällra. Vid gruvöppningen tvärstannar Bjällra och vägrar gå in. I stället skuttar den före dig på en smal stig över berget.",
                 "till": {
                   "djur": "get",
                   "stig": "getstigen"
                 }
               },
               {
-                "label": "Lägg klövern på en sten och gå undan",
+                "label": "Lägg ut klövern och gå undan",
                 "kostnad": 0,
                 "text": "Du lägger klövern på en sten och sätter dig en bit bort.",
                 "till": "e"
@@ -2432,16 +2432,16 @@
               {
                 "label": "Vänd dig om långsamt",
                 "kostnad": 0,
-                "text": "Geten står bakom dig och nosar på din tröja. Den låter dig klia den på halsen, och bjällran klingar. Den får heta Bjällra. Vid gruvöppningen sätter Bjällra emot med alla fyra hovarna. I stället skuttar den före dig på en smal stig över berget.",
+                "text": "Geten står bakom dig och nosar på din tröja. Den låter dig klia den på halsen, och bjällran klingar. Den får heta Bjällra. Vid gruvöppningen tvärstannar Bjällra och vägrar gå in. I stället skuttar den före dig på en smal stig över berget.",
                 "till": {
                   "djur": "get",
                   "stig": "getstigen"
                 }
               },
               {
-                "label": "Sitt kvar och låtsas inte märka den",
+                "label": "Sitt kvar och låtsas ingenting",
                 "kostnad": 0,
-                "text": "Geten nosar på dig, tappar något blankt i sanden och skuttar sedan iväg upp i berget. Det är ett gammalt silvermynt. Du ser den ta sig över berget på en smal stig, ända bort till gruvöppningen.",
+                "text": "Geten nosar på dig och skakar på huvudet. Något blankt faller ur skägget ner i sanden, och sedan skuttar den iväg upp i berget. Det är ett gammalt silvermynt. Du ser den ta sig över berget på en smal stig, ända bort till gruvöppningen.",
                 "till": {
                   "fynd": "silvermynt",
                   "stig": "getstigen"
@@ -2455,7 +2455,7 @@
               {
                 "label": "Klia geten bakom örat",
                 "kostnad": 0,
-                "text": "Geten blundar och trycker huvudet mot din hand. När du klättrar ner följer den med, och bjällran klingar. Den får heta Bjällra. Vid gruvöppningen sätter Bjällra emot med alla fyra hovarna. I stället skuttar den före dig på en smal stig över berget.",
+                "text": "Geten blundar och trycker huvudet mot din hand. När du klättrar ner följer den med, och bjällran klingar. Den får heta Bjällra. Vid gruvöppningen tvärstannar Bjällra och vägrar gå in. I stället skuttar den före dig på en smal stig över berget.",
                 "till": {
                   "djur": "get",
                   "stig": "getstigen"
@@ -2493,7 +2493,7 @@
           "tack": "Där ser man. Håven är din. Jag fiskar bättre utan.",
           "klar": "Du har redan en håv.",
           "pris": 5,
-          "hej": "Min håv kan du få. Eller byt mot en glasflaska, jag samlar på sådana.",
+          "hej": "Min håv kan du köpa. Eller så byter vi mot en glasflaska. Sådana samlar jag på.",
           "fynd": "glasflaska",
           "person": "ebbe",
           "prat": [
@@ -2647,7 +2647,7 @@
           "flotte"
         ],
         "agn": [],
-        "text": "Vattnet i forsen blir alldeles stilla. Någon spelar fiol under ytan, och upp ur skummet stiger en gestalt med långt mörkt hår och en fiol under armen.",
+        "text": "Bruset tystnar, och forsen blir blank som en spegel. Under ytan spelar någon fiol. Ur det sista skummet reser sig en gestalt med långt mörkt hår och fiolen under armen.",
         "rykten": [
           "plats:norrabron:natt",
           "sak:flotte"
@@ -2665,7 +2665,7 @@
           "trolldryck",
           "blabar"
         ],
-        "text": "Vassen böjer sig. En puckel, och sedan en till, glider fram genom vattnet. Ett vänligt huvud på en lång hals tittar upp och nosar nyfiket på det du har med dig.",
+        "text": "Vassen prasslar och böjer sig undan. En puckel glider fram genom vattnet, sedan en till. Ett vänligt huvud på en lång hals höjer sig ur sjön och nosar nyfiket på det du har med dig.",
         "rykten": [
           "rykte:sjoodjur",
           "sak:kraftbur",
@@ -2834,7 +2834,7 @@
       },
       "braxen": {
         "namn": "Braxen",
-        "text": "Hög och platt som en tallrik, och väldigt slemmig. Den simmar i stora stim.",
+        "text": "Hög och platt som en tallrik, och täckt av slem. Den simmar i stora stim.",
         "vikt": [
           0.5,
           3.5
@@ -2869,7 +2869,7 @@
       },
       "roding": {
         "namn": "Röding",
-        "text": "En fisk med röd buk och vita kanter på fenorna. Den trivs i det kalla vattnet nära berget.",
+        "text": "Röd om buken, med vita kanter på fenorna. Den trivs i det kalla vattnet nära berget.",
         "vikt": [
           0.2,
           1.8
@@ -2902,7 +2902,7 @@
       },
       "sarv": {
         "namn": "Sarv",
-        "text": "En blank fisk med röda fenor som tar insekter vid ytan.",
+        "text": "Blank, med röda fenor. Den snappar insekter vid ytan.",
         "vikt": [
           0.1,
           0.8
@@ -2937,13 +2937,13 @@
       "forFort": "Lugnt, veva inte så fort!",
       "veva": "Veva",
       "linan": "Linan",
-      "brast": "Linan gick av, och fisken simmade iväg. Vänta när den drar, så håller linan.",
-      "loss": "Du vevade inte på en stund, och fisken slet sig loss.",
-      "tillbakaRekord": "Den är tyngre än alla du har fått förut! Du skriver in vikten i fiskboken och släpper tillbaka den, du har ju redan tre.",
+      "brast": "Linan brister med en smäll, och fisken är borta. Vänta när den drar, så håller linan.",
+      "loss": "Linan slaknade när du slutade veva, och fisken slet sig loss.",
+      "tillbakaRekord": "Den är tyngre än alla du har fått förut! Du skriver in vikten i fiskboken och släpper tillbaka den. Tre har du ju redan.",
       "agn": "Agn",
       "lockbete": "Lockbete",
       "ingetPaAgn": "Ingen fisk här vill ha {agn}. Prova ett annat agn.",
-      "brastDrag": "Linan gick av, och {agn} följde med fisken ner i djupet.",
+      "brastDrag": "Linan brister, och {agn} följer med fisken ner i djupet.",
       "ingaFlugor": "Du har inga flugor.",
       "ingenFlugfiske": "Här går det inte att flugfiska."
     },
@@ -3074,7 +3074,7 @@
       },
       "snorkel": {
         "kasta": "Dyk ner",
-        "vanta": "Du flyter med ansiktet i vattnet och tittar.",
+        "vanta": "Du flyter med ansiktet i vattnet och spanar.",
         "nu": "Något glittrar där nere!",
         "dra": "Simma närmare",
         "tidigt": "Du simmade fram för tidigt, och det gömde sig.",
@@ -3106,7 +3106,7 @@
         "honungsburk",
         "appelpaj"
       ],
-      "rubrik": "Något stort rör sig mellan de orange träden",
+      "rubrik": "Något stort prasslar mellan de orange träden",
       "knapp": "Bjud på något sött",
       "saknas": "Det nosar och väntar, som om det vill ha något sött.",
       "text": "Grenarna knakar, och en stor björn kliver fram ur löven. Den nosar försiktigt, äter upp allt du har bjudit på och lägger sig sedan bredvid dig som om ni alltid har känt varandra.",
@@ -3161,11 +3161,11 @@
       "knappFisk": "Visa fiskboken",
       "knappHatt": "Visa fiskehatten",
       "farre": [
-        "Du har inte fått någon fisk än. Fånga tre olika sorter, så tar jag dig till mitt ställe.",
+        "Ingen fisk än, ser jag. Fånga tre olika sorter, så tar jag dig till mitt ställe.",
         "En sort har du fått. Fånga två till, så tar jag dig till mitt ställe.",
-        "Två sorter! En till, så tar jag dig till mitt ställe."
+        "Två sorter. En till, så tar jag dig till mitt ställe."
       ],
-      "nog": "Tre olika sorter! Du kan fiska, det syns. Följ stigen ner mot sjön, så får du se mitt ställe. Där nappar fiskar man inte ser någon annanstans.",
+      "nog": "Tre olika sorter. Du kan fiska, det syns. Följ stigen ner mot sjön, så får du se mitt ställe. Där nappar fiskar som man inte ser någon annanstans.",
       "hattTack": "Min hatt! Den blåste av mig natten då skeppet seglade förbi. Behåll den du, den klär dig bättre än mig. Men följ stigen ner mot sjön, så får du se mitt ställe.",
       "rykten": [
         "rykte:stalle",
@@ -3196,10 +3196,10 @@
     "lasKnapp": "Läs brevet med silverstjärnan",
     "titel": "Brev från Stjärnväktarna",
     "stycken": [
-      "Till dig som läser runor. Vi har sett dig. Du tolkar tecknen som ingen annan förstår, och ur dina rullar rinner stjärnstoft.",
-      "Den natten stjärnorna föll såg vi något grått röra sig mellan byarna. Vi tror att Gråskuggan låste in himlens stjärnor i runorna och pergamentrullarna, och att bara den som räknar rätt kan släppa ut dem.",
-      "Tolka varenda runa. Öppna varje rulle. Varje gång lyser himlen lite starkare.",
-      "Berätta inte för någon om det här brevet. Vi vet inte vem som lyssnar. En silverstjärna med ett öga är vårt tecken. Du kommer att se det igen.\n\nStjärnväktarna"
+      "Hälsning till dig som läser runor. Vi har sett dig. Du tolkar de tecken som ingen annan förstår, och ur dina rullar rinner stjärnstoft.",
+      "Den natt då stjärnorna föll såg vi något grått röra sig mellan byarna. Vi tror att Gråskuggan låste in himlens stjärnor i runorna och pergamentrullarna, och att endast den som räknar rätt kan släppa ut dem.",
+      "Tolka varenda runa. Öppna varenda rulle. För var och en lyser himlen lite starkare.",
+      "Tala inte med någon om detta brev, ty vi vet inte vem som lyssnar. En silverstjärna med ett öga är vårt tecken. Du skall få se det igen.\n\nStjärnväktarna"
     ]
   },
   "fiskesallskapet": {
@@ -3208,9 +3208,9 @@
     "knapp": "Läs brevet",
     "titel": "Brev från Fiskesällskapet",
     "stycken": [
-      "Till dig som fiskar i Glimmerdal. Fiskesällskapet vid älven vill veta vad som simmar i våra vatten.",
-      "Fånga tre av varje sort som finns och skriv in dem i din fiskbok. Fler än tre av samma behöver du inte, släpp tillbaka resten.",
-      "Vi räknar med dig.\n\nNattfiskaren, för Fiskesällskapet"
+      "Till dig som fiskar i Glimmerdal. Fiskesällskapet vid älven önskar veta vad som simmar i våra vatten.",
+      "Fånga tre av varje sort som finns och skriv in dem i din fiskbok. Fler än tre av samma behövs icke. Resten släpper du tillbaka i vattnet.",
+      "Vi räknar med dig.\n\nMed fiskehälsning\nNattfiskaren, för Fiskesällskapet"
     ],
     "medaljer": [
       {
@@ -3221,9 +3221,9 @@
         "titel": "Fiskesällskapets bronsmedalj",
         "lista": "Med en medalj i brons för fem sorter.",
         "stycken": [
-          "Till dig som fiskar i Glimmerdal. Vi har räknat i din fiskbok: fem sorter, tre av varje. Det är fler än de flesta i sällskapet hann med sitt första år.",
-          "Därför får du Fiskesällskapets medalj i brons. Bär den med stolthet, eller åtminstone i fickan.",
-          "Den som har tre av tio sorter får nästa medalj. Vi räknar fortfarande med dig.\n\nNattfiskaren, för Fiskesällskapet"
+          "Till dig som fiskar i Glimmerdal. Det har kommit till sällskapets kännedom att din fiskbok rymmer fem sorter, tre av varje. Det är fler än de flesta av oss hann med sitt första år.",
+          "Därför tilldelas du härmed Fiskesällskapets medalj i brons. Bär den med stolthet, eller åtminstone i fickan.",
+          "Den som har tio sorter, tre av varje, får nästa medalj. Vi räknar fortfarande med dig.\n\nMed fiskehälsning\nNattfiskaren, för Fiskesällskapet"
         ]
       },
       {
@@ -3235,8 +3235,8 @@
         "lista": "Med en medalj i silver för tio sorter.",
         "stycken": [
           "Till dig som fiskar i Glimmerdal. Tio sorter, tre av varje. Vid älven har folk börjat undra om fiskarna pratar om dig.",
-          "Därför får du Fiskesällskapets medalj i silver. Den är tyngre än den ser ut, som det mesta som är värt något.",
-          "Den som har tre av tjugo sorter blir mästerfiskare och får sällskapets finaste medalj. Vi räknar fortfarande med dig.\n\nNattfiskaren, för Fiskesällskapet"
+          "Därför tilldelas du härmed Fiskesällskapets medalj i silver. Den är tyngre än den ser ut, som det mesta som är värt något.",
+          "Den som har tjugo sorter, tre av varje, blir mästerfiskare och får sällskapets finaste medalj. Vi räknar fortfarande med dig.\n\nMed fiskehälsning\nNattfiskaren, för Fiskesällskapet"
         ]
       },
       {
@@ -3247,9 +3247,9 @@
         "titel": "Fiskesällskapets mästerfiskarmedalj",
         "lista": "Med en mästerfiskarmedalj i guld för tjugo sorter.",
         "stycken": [
-          "Till dig som fiskar i Glimmerdal. Tjugo sorter, tre av varje. Ingen i sällskapet har klarat det sedan nattfiskaren själv var ung, och han är inte ung längre.",
-          "Därför får du sällskapets finaste medalj, mästerfiskarmedaljen i guld. Från och med i dag är du mästerfiskare i Glimmerdal.",
-          "En mästerfiskare får se saker i vattnet som andra aldrig ser. Vad det är får du snart veta. Håll ögonen öppna.\n\nNattfiskaren, för Fiskesällskapet"
+          "Till dig som fiskar i Glimmerdal. Tjugo sorter, tre av varje. Ingen i sällskapet har klarat det sedan undertecknad var ung, och det var länge sedan.",
+          "Därför tilldelas du härmed sällskapets finaste medalj, mästerfiskarmedaljen i guld. Från och med denna dag är du mästerfiskare i Glimmerdal.",
+          "En mästerfiskare får se saker i vattnet som andra aldrig ser. Vad det är får du snart veta. Håll ögonen öppna.\n\nMed fiskehälsning\nNattfiskaren, för Fiskesällskapet"
         ]
       }
     ]
@@ -3258,15 +3258,15 @@
     "efterlysning": {
       "plats": "sjo",
       "rubrik": "En lapp sitter uppklistrad på skylten",
-      "text": "Överst står det EFTERLYST med stora bokstäver. Längst ner sitter drottningens sigill.",
+      "text": "Överst står det EFTERLYSES med stora, svarta bokstäver. Längst ner sitter drottningens sigill i rött vax.",
       "knapp": "Läs lappen",
       "titel": "Efterlysning från drottningen",
       "lista": "Uppklistrad på skylten vid Sjöviken.",
       "fran": "drottningen",
       "stycken": [
-        "EFTERLYST: GRÅSKUGGAN. En gestalt i lång grå kappa, med huvan uppdragen. Syns mest på natten.",
-        "Gråskuggan har setts i området runt den gamla gruvan, under berget mellan Sjöviken och Södra bron.",
-        "Den som fångar Gråskuggan, eller vet något om var han håller till, får en stor belöning av drottningen. Berätta för vakterna vid slottet.\n\nDrottningen av Glimmerdal"
+        "EFTERLYSES: GRÅSKUGGAN. Härmed kungöres att en gestalt i lång grå kappa, med huvan uppdragen, har setts i riket om nätterna.",
+        "Gråskuggan har iakttagits kring den gamla gruvan, under berget mellan Sjöviken och Södra bron.",
+        "Envar som fångar Gråskuggan, eller vet något om var han håller till, skall få en stor belöning av Hennes Majestät. Underrätta vakterna vid slottet.\n\nDrottningen av Glimmerdal"
       ],
       "rykte": "rykte:efterlyst"
     },
@@ -3283,9 +3283,9 @@
       "lista": "Möt oss i tornet vid slottet när vägen dit är öppen.",
       "fran": "stjarnvaktarna",
       "stycken": [
-        "Till dig som läser runor. Nu har du släppt ut åtta stjärnor. Vi har räknat dem, en efter en, när de steg mot himlen. Gråskuggan har säkert också räknat. Var försiktig.",
-        "Det finns saker vi inte kan skriva i ett brev. När vägen till tornet vid slottet är öppen, möt oss där på natten.",
-        "Berätta inte för någon. Vi vet fortfarande inte vem som lyssnar.\n\nStjärnväktarna"
+        "Åter en hälsning till dig som läser runor. Åtta stjärnor har du nu släppt ut, och vi har räknat dem, en efter en, när de steg mot himlen. Gråskuggan har säkert också räknat. Var försiktig.",
+        "Det finns ting som vi inte vågar anförtro ett brev. När vägen till tornet vid slottet är öppen, möt oss där på natten.",
+        "Tala inte om detta för någon, ty vi vet ännu inte vem som lyssnar.\n\nStjärnväktarna"
       ],
       "rykte": "rykte:tornet"
     },
@@ -3311,13 +3311,13 @@
               {
                 "label": "Följ det stora ljuset",
                 "kostnad": 0,
-                "text": "Du smyger efter det stora ljuset genom det blöta gräset.",
+                "text": "Du smyger efter det stora ljuset genom det daggvåta gräset.",
                 "till": "b"
               },
               {
                 "label": "Fånga några små ljus",
                 "kostnad": 0,
-                "text": "Du kupar händerna och fångar några av de små ljusen. Det är eldflugor. Du lägger dem i en tom burk.",
+                "text": "Du kupar händerna om några av de små ljusen. Det är eldflugor, och de kittlar mot handflatorna. Du lägger dem i en tom burk.",
                 "till": "c",
                 "ge": "eldflugor"
               }
@@ -3329,7 +3329,7 @@
               {
                 "label": "Håll upp något som lyser",
                 "kostnad": 0,
-                "text": "Fjärilen dyker mot ljuset och landar på din hand. Vingarna lyser i blått och silver. Hon ser ut som en Måna, så det får hon heta.",
+                "text": "Fjärilen dyker mot ljuset och landar på din hand. Vingarna lyser i blått och silver, som en liten måne. Hon får heta Måna.",
                 "till": {
                   "djur": "mana"
                 },
@@ -3353,13 +3353,13 @@
               {
                 "label": "Försök igen med det stora ljuset",
                 "kostnad": 0,
-                "text": "Du reser dig sakta och går mot det stora ljuset igen.",
+                "text": "Du smyger sakta mot det stora ljuset igen.",
                 "till": "d"
               },
               {
                 "label": "Gå hem och sov",
                 "kostnad": 0,
-                "text": "Du lämnar ängen. Bakom dig blinkar ljusen vidare, som om de skrattar lite.",
+                "text": "Du lämnar ängen. En daggpärla blänker i gräset, och bakom dig blinkar ljusen, som om de skrattar.",
                 "till": {
                   "fynd": "daggparla"
                 }
@@ -3372,7 +3372,7 @@
               {
                 "label": "Håll upp något som lyser",
                 "kostnad": 0,
-                "text": "Fjärilen dyker mot ljuset och landar på din hand. Vingarna lyser i blått och silver. Hon ser ut som en Måna, så det får hon heta.",
+                "text": "Fjärilen dyker mot ljuset och landar på din hand. Vingarna lyser i blått och silver, som en liten måne. Hon får heta Måna.",
                 "till": {
                   "djur": "mana"
                 },
@@ -3385,7 +3385,7 @@
               {
                 "label": "Räck fram handen utan ljus",
                 "kostnad": 0,
-                "text": "Fjärilen tvekar, men landar till sist på ditt finger. Hon ser ut som en Måna, så det får hon heta.",
+                "text": "Fjärilen tvekar, men landar till sist på ditt finger. Vingarna skimrar som en liten måne, så hon får heta Måna.",
                 "till": {
                   "djur": "mana",
                   "extra": "eldflugor"
@@ -3425,7 +3425,7 @@
               {
                 "label": "Räck fram en hand",
                 "kostnad": 0,
-                "text": "Fladdermusen klättrar upp på din arm och kryper in under tröjan, där det är varmt. Den piper som en Fladder, så det får den heta.",
+                "text": "Fladdermusen klättrar upp på din arm och kryper in under tröjan, där det är varmt. Där fladdrar den lite och piper nöjt, så den får heta Fladder.",
                 "till": {
                   "djur": "fladder"
                 }
@@ -3444,7 +3444,7 @@
             "t": "Kolen glöder i mörkret. Ovanför dig, i kronan, piper något.",
             "val": [
               {
-                "label": "Ta ett glödande kol i en burk",
+                "label": "Ta med ett glödande kol",
                 "kostnad": 0,
                 "text": "Kolet är varmt men bränns inte. Du lägger det i en burk och klättrar sedan upp mot pipet.",
                 "till": "b",
@@ -3473,7 +3473,7 @@
               {
                 "label": "Gå mot ljuset",
                 "kostnad": 0,
-                "text": "Du går mellan träden. Löven prasslar under fötterna, och ljuset blir större.",
+                "text": "Du går mellan träden. Löven prasslar under fötterna, och ljuset växer för varje steg.",
                 "till": "b"
               },
               {
@@ -3485,31 +3485,31 @@
             ]
           },
           "b": {
-            "t": "Vid en liten eld sitter en gammal kvinna och rör i en kittel. Hon tittar upp utan att bli förvånad. \"Sent ute, du med\", säger hon. \"Jag heter Vira.\"",
+            "t": "Vid en liten eld sitter en gammal kvinna och rör i en kittel. Hon ser upp utan minsta förvåning. ”Sent ute, du med”, säger hon. ”Jag heter Vira.”",
             "val": [
               {
                 "label": "Fråga vad hon kokar",
                 "kostnad": 0,
-                "text": "\"Nattdryck\", säger Vira. \"Den gör att man ser det som gömmer sig i mörkret. Men den är inte klar än.\"",
+                "text": "”Nattdryck”, säger Vira. ”Den låter en se det som gömmer sig i mörkret. Men den har inte sjudit färdigt än.”",
                 "till": "d"
               },
               {
                 "label": "Fråga om den grå skuggan",
                 "kostnad": 0,
-                "text": "Vira slutar röra i kitteln.",
+                "text": "Vira slutar röra i kitteln. Elden knastrar.",
                 "till": "e"
               }
             ],
             "fyndVal": {
               "fynd": "glodkol",
               "label": "Ge henne det glödande kolet",
-              "text": "Vira lägger kolet i elden, och lågorna slår upp blå och höga. \"Ett kol från Ihåliga eken\", säger hon. \"Då känner du draken. Då kan jag lita på dig.\"",
+              "text": "Vira lägger kolet i elden, och lågorna slår upp blå och höga. ”Ett kol från Ihåliga eken”, säger hon. ”Då känner du draken. Då kan jag lita på dig.”",
               "till": "e",
               "tar": true
             }
           },
           "c": {
-            "t": "Bakom ett träd ser du en rävunge med päls lika orange som löven. Han tittar mot elden och nosar i luften.",
+            "t": "Bakom ett träd står en rävunge med päls lika orange som löven. Han tittar mot elden och vädrar.",
             "val": [
               {
                 "label": "Gå fram till elden",
@@ -3520,7 +3520,7 @@
               {
                 "label": "Locka på rävungen",
                 "kostnad": 0,
-                "text": "Du sätter dig på huk och räcker fram handen. Rävungen tvekar, sedan kommer han fram och nosar.",
+                "text": "Du sätter dig på huk och räcker fram handen. Rävungen tvekar. Sedan smyger han fram och nosar på dina fingrar.",
                 "till": "f"
               }
             ]
@@ -3531,24 +3531,24 @@
               {
                 "label": "Fråga om rävungen",
                 "kostnad": 0,
-                "text": "\"Han kom hit när stjärnorna föll\", säger Vira. \"Men han är inte min. Han väntar på någon.\"",
+                "text": "”Han kom hit när stjärnorna föll”, säger Vira. ”Men han är inte min. Han väntar på någon.”",
                 "till": "f"
               },
               {
                 "label": "Fråga om den grå skuggan",
                 "kostnad": 0,
-                "text": "Vira slutar röra i kitteln.",
+                "text": "Vira slutar röra i kitteln. Elden knastrar.",
                 "till": "e"
               }
             ]
           },
           "e": {
-            "t": "\"Jag har sett den\", säger Vira tyst. \"Den går genom skogen om nätterna, alltid mot berget. Den smiter in i den gamla gruvan och kommer ut vid vattnet på andra sidan. Den bär något som lyser under kappan.\"",
+            "t": "”Jag har sett den”, säger Vira lågt. ”Den går genom skogen om nätterna, alltid mot berget. Den smiter in i den gamla gruvan och kommer ut vid vattnet på andra sidan. Under kappan bär den något som lyser.”",
             "val": [
               {
                 "label": "Fråga vad den bär",
                 "kostnad": 0,
-                "text": "\"Stjärnor, tror jag\", säger Vira. \"Små och instängda. Vill du veta mer, lyssna på den som spelar fiol i älven.\" Hon ger dig en knippa örter. \"Ta dem. De luktar som regnet natten då stjärnorna föll.\"",
+                "text": "”Stjärnor, tror jag”, säger Vira. ”Små och instängda. Vill du veta mer, så lyssna på den som spelar fiol i älven.” Hon lägger en knippa örter i din hand. ”Ta dem. De luktar som regnet natten då stjärnorna föll.”",
                 "till": {
                   "fynd": "manort"
                 }
@@ -3556,14 +3556,14 @@
               {
                 "label": "Fråga om rävungen",
                 "kostnad": 0,
-                "text": "\"Han väntar på någon\", säger Vira och ser på dig. \"Kanske på dig.\"",
+                "text": "”Han väntar på någon”, säger Vira och ser på dig. ”Kanske på dig.”",
                 "till": "f"
               }
             ],
             "p": "vira"
           },
           "f": {
-            "t": "Rävungen kryper fram och lägger sig vid dina fötter. \"Han har valt dig\", säger Vira. Han är orange och ruffsig, så han får heta Ruffe.",
+            "t": "Rävungen kryper fram och lägger sig vid dina fötter. ”Han har valt dig”, säger Vira. Pälsen är orange och rufsig, så han får heta Ruffe.",
             "val": [
               {
                 "label": "Låt Ruffe följa med",
@@ -3576,7 +3576,7 @@
               {
                 "label": "Fråga Vira om lov först",
                 "kostnad": 0,
-                "text": "\"Klart han får\", säger Vira och skrattar. \"Ta de här också.\" Hon ger dig en knippa örter som luktar regn.",
+                "text": "”Det är inte mitt lov han behöver”, säger Vira och skrattar lågt. ”Men ta de här också.” Hon ger dig en knippa örter som luktar regn.",
                 "till": {
                   "djur": "rav",
                   "extra": "manort"
@@ -3594,12 +3594,12 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Långt ute på sjön lyser ett blått ljus. Det är skeppet. Det kommer aldrig närmare land än så, och ingen vet vem som seglar det. Över vattnet hörs ett långt, sorgset rop.",
+            "t": "Långt ute på sjön lyser ett blått ljus, högt som en lykta i en mast. Ett skepp. Det kommer aldrig närmare land än så, och ingen vet vem som seglar det. Över vattnet hörs ett långt, sorgset rop.",
             "val": [
               {
                 "label": "Ropa tillbaka",
                 "kostnad": 0,
-                "text": "Du ropar så högt du kan. Någonstans i mörkret svarar ropet.",
+                "text": "Du ropar så högt du kan. Någonstans i mörkret ropar det tillbaka.",
                 "till": "b"
               },
               {
@@ -3616,7 +3616,7 @@
               {
                 "label": "Sätt dig på huk vid vattnet",
                 "kostnad": 0,
-                "text": "Fågeln kliver upp på stranden och lägger sig vid dina fötter. Den ropar igen, men nu låter det glatt. Den får heta Lova.",
+                "text": "Fågeln kliver upp på stranden och lägger sig vid dina fötter. Den ropar igen, men nu låter det som ett löfte. Den får heta Lova.",
                 "till": {
                   "djur": "lom"
                 }
@@ -3639,7 +3639,7 @@
                 "till": "b"
               },
               {
-                "label": "Titta efter vad det var som ropade",
+                "label": "Leta efter det som ropade",
                 "kostnad": 0,
                 "text": "Ropet kommer från vattnet, mycket närmare än skeppet.",
                 "till": "b"
@@ -3652,7 +3652,7 @@
               {
                 "label": "Räck ut handen mot fågeln",
                 "kostnad": 0,
-                "text": "Fågeln simmar fram och hoppar upp i dina händer. Den är blöt och varm och ropar lågt. Den får heta Lova.",
+                "text": "Fågeln simmar fram och hoppar upp i dina händer. Den är blöt och varm och ropar lågt, som ett löfte. Den får heta Lova.",
                 "till": {
                   "djur": "lom"
                 }
@@ -3686,7 +3686,7 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "Under bron är det mörkt och blött. I leran längs kanten lyser små gröna prickar som rör sig.",
+            "t": "Under bron är det mörkt och rått, och det luktar gyttja. I leran längs kanten lyser små gröna prickar som rör sig.",
             "val": [
               {
                 "label": "Titta närmare på prickarna",
@@ -3703,7 +3703,7 @@
             ]
           },
           "b": {
-            "t": "Det är lysmaskar! De kryper långsamt i leran och lyser som små stjärnor.",
+            "t": "Det är lysmaskar. De kryper långsamt genom leran och lyser som stjärnor som har fallit för djupt.",
             "val": [
               {
                 "label": "Samla några i en näve mossa",
@@ -3722,7 +3722,7 @@
             ]
           },
           "c": {
-            "t": "Långt nere i det svarta vattnet glittrar något, som fjäll som fångar ljus. Det försvinner när du lutar dig fram.",
+            "t": "Långt nere i det svarta vattnet glittrar något. Det ser ut som fjäll, men när du lutar dig fram är det borta.",
             "val": [
               {
                 "label": "Leta efter något som lyser",
@@ -3733,7 +3733,7 @@
               {
                 "label": "Gräv i leran vid brostödet",
                 "kostnad": 0,
-                "text": "Leran är kall och mjuk.",
+                "text": "Leran är kall och sluter sig om fingrarna.",
                 "till": "d"
               }
             ]
@@ -3751,7 +3751,7 @@
                 }
               },
               {
-                "label": "Låt det ligga och ta bara maskarna",
+                "label": "Låt det ligga, ta maskarna",
                 "kostnad": 0,
                 "text": "Du fyller fickan med lysmaskar. De lyser grönt genom tyget.",
                 "till": {
@@ -3770,7 +3770,7 @@
         "start": "a",
         "steg": {
           "a": {
-            "t": "På stranden ligger en roddbåt som inte låg där på dagen. Någon i en lång kappa med huva skjuter ut den i vattnet.",
+            "t": "På stranden ligger en roddbåt som inte låg där på dagen. Någon i en lång kappa med huva skjuter ut den i vattnet, och kölen skrapar mot sanden.",
             "val": [
               {
                 "label": "Göm dig bakom en sten",
@@ -3782,14 +3782,14 @@
               {
                 "label": "Ropa hej",
                 "kostnad": 0,
-                "text": "Hej! ropar du. Rösten ekar mot berget.",
+                "text": "”Hej!” ropar du. Rösten ekar mot berget.",
                 "till": "c",
                 "scen": "roddbat"
               }
             ]
           },
           "b": {
-            "t": "Gestalten kliver i båten och ror ut, tyst och snabbt, rakt mot det lysande skeppet. I skenet från skeppet syns kappan. Den är grå som regn. Det är Gråskuggan.",
+            "t": "Gestalten kliver i båten och ror ut, tyst och snabbt, mot ett lysande skepp långt ute på vattnet. I månskenet syns kappan. Den är grå som regn. Det är Gråskuggan.",
             "val": [
               {
                 "label": "Smyg ner till vattnet",
@@ -3806,7 +3806,7 @@
             ]
           },
           "c": {
-            "t": "Gestalten stelnar till och drar huvan över ansiktet. Kappan är grå som regn. Det är Gråskuggan! Den hoppar i båten och ror ut mot det lysande skeppet så fort den kan.",
+            "t": "Gestalten stelnar till och drar huvan över ansiktet. Kappan är grå som regn. Det är Gråskuggan! Den hoppar i båten och ror allt vad den orkar mot ett lysande skepp långt ute på vattnet.",
             "val": [
               {
                 "label": "Spring ner till vattnet",
@@ -3828,20 +3828,22 @@
               {
                 "label": "Ta repbiten",
                 "kostnad": 0,
-                "text": "Under repbiten ligger en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Repet slets aldrig av. Gråskuggan brände av det och tog Stjärnsvalan.",
+                "text": "Under repbiten ligger en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Nu förstår du att repet aldrig slets av. Gråskuggan brände av det och tog Stjärnsvalan. Månen lyser upp berget, och du ser en smal stig slingra sig över krönet, nött av klövar.",
                 "till": {
                   "fynd": "brantrep",
-                  "brev": "lapp_graskuggan"
+                  "brev": "lapp_graskuggan",
+                  "stig": "getstigen"
                 }
               },
               {
                 "label": "Följ stövelspåren",
                 "kostnad": 0,
-                "text": "Spåren går upp mot gruvan och tar slut vid berget. Där ligger repbiten, en blå glaskula som har fallit ur den grå kappan och en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Repet slets aldrig av. Gråskuggan brände av det och tog Stjärnsvalan.",
+                "text": "Spåren går upp mot gruvan och tar slut vid berget. Där ligger repbiten, en blå glaskula som har fallit ur den grå kappan och en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Nu förstår du att repet aldrig slets av. Gråskuggan brände av det och tog Stjärnsvalan. Månen lyser upp berget, och du ser en smal stig slingra sig över krönet, nött av klövar.",
                 "till": {
                   "fynd": "brantrep",
                   "extra": "glaskula",
-                  "brev": "lapp_graskuggan"
+                  "brev": "lapp_graskuggan",
+                  "stig": "getstigen"
                 }
               }
             ]
@@ -3858,10 +3860,11 @@
               {
                 "label": "Ropa efter skeppet",
                 "kostnad": 0,
-                "text": "Ropet ekar över vattnet, men ingen svarar. När du vänder dig om ligger en repbit i sanden, bränd i ena änden, och under den en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Repet slets aldrig av. Gråskuggan brände av det och tog Stjärnsvalan.",
+                "text": "Ropet ekar över vattnet, men ingen svarar. När du vänder dig om ligger en repbit i sanden, bränd i ena änden, och under den en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Nu förstår du att repet aldrig slets av. Gråskuggan brände av det och tog Stjärnsvalan. Månen lyser upp berget, och du ser en smal stig slingra sig över krönet, nött av klövar.",
                 "till": {
                   "fynd": "brantrep",
-                  "brev": "lapp_graskuggan"
+                  "brev": "lapp_graskuggan",
+                  "stig": "getstigen"
                 }
               }
             ]
@@ -3884,13 +3887,13 @@
               {
                 "label": "Knacka på dörren",
                 "kostnad": 0,
-                "text": "Du knackar tre gånger. Det blir tyst där inne, och sedan öppnas dörren.",
+                "text": "Du knackar tre gånger. Det blir tyst där inne. Sedan gnisslar dörren upp.",
                 "till": "b"
               },
               {
                 "label": "Kika in genom springan",
                 "kostnad": 0,
-                "text": "Vid fönstret står några personer i mörka kappor och tittar på himlen med kikare. En av dem vänder sig om och ser rakt på dig.",
+                "text": "Vid fönstret står några gestalter i mörka kappor och spanar mot himlen med kikare. En av dem vänder sig om och ser rakt på dig.",
                 "till": "b"
               }
             ]
@@ -3930,7 +3933,7 @@
               {
                 "label": "Titta i kikaren",
                 "kostnad": 0,
-                "text": "Du får låna en kikare och tittar ut genom fönstret. Långt bortom Sjöviken lyser ljus från ett land du aldrig har sett. Stella tar snabbt kikaren ifrån dig. ”Inte än.” Hon fäster en liten silverstjärna med ett öga på din jacka och stoppar en hoprullad karta i din hand.",
+                "text": "Du får låna en kikare och tittar ut genom fönstret. Långt bortom Sjöviken glimmar ljus från ett land du aldrig har sett. Stella tar snabbt kikaren ifrån dig. ”Inte än.” Hon fäster en liten silverstjärna med ett öga på din jacka och stoppar en hoprullad karta i din hand.",
                 "till": {
                   "fynd": "vaktarmarke",
                   "extra": "gammalkarta"
@@ -3948,9 +3951,9 @@
     "efter": "natt:host",
     "rubrik": "Vira sitter vid elden",
     "knapp": "Prata med Vira",
-    "hej": "Kommer du för månbetet? Jag rullar det av månört och mjöl.",
+    "hej": "Kommer du för månbetet? Jag rullar det av månört och mjöl, i månens sken.",
     "tack": "Här. Lägg det på kroken när månen är uppe.",
-    "tackByt": "En daggpärla! Den gör kulorna blankare än någonsin.",
+    "tackByt": "En daggpärla, stelnad i månljus. Den gör kulorna blankare än någonsin.",
     "agn": {
       "manbete": {
         "pris": 3,
@@ -3986,7 +3989,7 @@
   },
   "rykten": {
     "stalle": "Nattfiskaren har ett eget ställe vid sjön. Han visar det för den som har fångat tre olika sorters fisk.",
-    "hatt": "Nattfiskaren tappade sin gamla fiskehatt med en röd fluga i sjön natten då skeppet kom. Den som hittar den får se hans ställe.",
+    "hatt": "Nattfiskaren tappade sin gamla fiskehatt, den med en röd fluga på brättet, i sjön natten då skeppet kom. Den som hittar den får se hans ställe.",
     "graskuggan": "Vira säger att Gråskuggan smyger genom gruvan under berget om nätterna, ner till vattnet på andra sidan.",
     "skeppet": "Nattfiskaren säger att konstiga nya fiskar har dykt upp i sjön sedan det lysande skeppet började segla där om nätterna. Den största, Månkungen, hugger bara på det som blänker.",
     "flojt": "Nattfiskaren skar vassen till flöjten vid Forsstranden. Där spelar någon fiol om nätterna, samma melodi varje gång.",
@@ -4289,11 +4292,11 @@
         "rykte": "rykte:sjunger"
       },
       {
-        "label": "Fråga om han står här hela tiden",
+        "label": "Fråga om han alltid står här",
         "svar": "Dag och natt. En riktig vakt vilar aldrig."
       },
       {
-        "label": "Fråga om någon har gått in i gruvan",
+        "label": "Fråga om någon har gått in",
         "svar": "Ingen kommer förbi mig. Fast en natt smet en gråklädd gestalt förbi, med huvan uppdragen. Jag blundade bara ett ögonblick, och sedan var den borta i mörkret. Säg inget till drottningen.",
         "rykte": "rykte:gruvan"
       }
@@ -4311,8 +4314,8 @@
       "y": 27.2
     },
     "rubrik": "Stjärnregnet över Ängen",
-    "text": "Ett litet stjärnregn faller ner mot Ängen, och marken skakar så att stugan knakar. När det blir stilla har vatten bubblat upp ur gropen mitt på ängen. Där ligger nu en liten damm.",
-    "torrText": "En äng där gräset når till midjan och blommorna står täta. Mitt på ängen finns en grop.",
+    "text": "Ett litet stjärnregn faller mot Ängen, och marken skakar så att stugan knakar i fogarna. När det blir stilla har vatten bubblat upp ur gropen mitt på ängen. Där blänker nu en liten damm.",
+    "torrText": "En äng där gräset når till midjan och blommorna står täta och doftar sött i solen. Mitt på ängen finns en grop.",
     "torrNatt": "En äng där gräset når till midjan. Över stråna dansar små ljus."
   },
   "melodi": {
@@ -4321,7 +4324,7 @@
     "nastan": "Det susar till i eken, som om trädet känner igen tonerna. Det här är rätt plats, men du kan bara början av melodin. Vem kan resten?",
     "hor": "Under ytan börjar någon spela fiol.",
     "rubrik": "Trädets melodi",
-    "svar": "Fiolen spelar din melodi färdigt, klart och tydligt. Du känner igen den. Det är samma melodi som vinden visslar i Ihåliga eken, fast hela.",
+    "svar": "Fiolen spelar din melodi färdigt, klart och tydligt över vattnet. Du känner igen den. Det är vindens melodi från Ihåliga eken, men nu hela vägen till slutet.",
     "lart": "Nu kan du hela trädets melodi. Men den vill bli spelad på rätt plats.",
     "flojtText": "En liten flöjt av vass. Den kan trädets melodi, men spelar den hela bara på rätt plats."
   },
@@ -4337,7 +4340,7 @@
       "saljer": {
         "kraftbur": 5
       },
-      "hej": "Välkommen till fiskebutiken. Här finns allt för den som vill fiska.",
+      "hej": "Välkommen in. Här finns allt för den som vill fiska, från flugor till kräftburar.",
       "hejIgen": "Hej igen. Silverflugor har jag alltid.",
       "tack": "Ta väl hand om det. Fisken är snällare mot den som har tålamod.",
       "klar": "Du har redan ett flugspö.",
@@ -4355,5 +4358,11 @@
       "namn": "Getstigen",
       "hittade": "Getstigen över berget syns nu på kartan."
     }
+  },
+  "bjallra": {
+    "plats": "bakom",
+    "stopp": "bakom",
+    "x": 26,
+    "y": 21.3
   }
 }

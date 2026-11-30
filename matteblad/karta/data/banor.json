@@ -1,34 +1,34 @@
 {
   "grotta": {
     "namn": "Gruvgången",
-    "text": "Det droppar från taket.",
-    "in": "Du går in i gruvan. Det droppar från taket.",
-    "ut": "Du kommer ut ur gruvan igen.",
+    "text": "Det droppar från taket. Varje droppe ekar.",
+    "in": "Du går in i gruvan. Luften blir genast kall och fuktig.",
+    "ut": "Du kliver ut ur gruvan och drar in frisk luft.",
     "ingang": "berget",
     "utgang": "bakom",
     "fiske": "grotta",
     "utanLjus": 3,
     "rutor": [
-      "#########################X####",
-      "########################...###",
-      "###.....################..t###",
-      "##.~~~~~....#######.......####",
-      "#.~~~~~~..s.#######......r####",
-      "#.~~~~~~....#######..#########",
-      "#.~~~~~~....#######.G#########",
-      "##.~~~~O....#######..#########",
-      "###.........#######s.#########",
-      "#######..R.r######....########",
-      "####.....R..s.##.k...q.k######",
-      "####.s...R............~~######",
-      "###r.....RRRRRRRRRRRRRK~######",
-      "###.b....R....##q.q.....P.####",
-      "####.....R.s.r####....###.####",
-      "########.R.############....fg#",
-      "########rR.############....hi#",
-      "########.R.############mm..jl#",
-      "########.R.############mm....#",
-      "#########E####################"
+      "#########################X##############",
+      "########################...####q.....q##",
+      "###.....################..t###..fffff..#",
+      "##.~~~~~....#######.......####..fffff..#",
+      "#.~~~~~~..s.#######......r####..fffff..#",
+      "#.~~~~~~....#######..#########..fffff..#",
+      "#.~~~~~~....#######.G#########...mmm...#",
+      "##.~~~~O....#######..#########k..mmm..k#",
+      "###.........#######s.##########.......##",
+      "#######..R.r######....###########...####",
+      "####.....R..s.##.k...q.k#########...####",
+      "####.s...R............~~#########PPP####",
+      "###r.....RRRRRRRRRRRRRK~#########PPP####",
+      "###.b....R....##q.q....................#",
+      "####.....R.s.r####....########.s.....q.#",
+      "########.R.####################.....r.##",
+      "########rR.#############################",
+      "########.R.#############################",
+      "########.R.#############################",
+      "#########E##############################"
     ],
     "bild": {
       "golv": "d:1,14",
@@ -52,13 +52,8 @@
       "t": "d:23,8",
       "ralsLodrat": "d:24,4",
       "ralsVagrat": "d:26,3",
-      "P": "d:22,8",
-      "f": "o:21,18",
-      "g": "o:22,18",
-      "h": "o:23,18",
-      "i": "o:24,18",
-      "j": "o:25,18",
-      "l": "o:26,18"
+      "P": "o:5,19",
+      "f": "o:0,19"
     },
     "ljus": {
       "k": [
@@ -92,14 +87,14 @@
         "dag"
       ],
       "P": [
-        1.4,
-        0.55,
+        2.2,
+        0.6,
         "90,170,255",
         "kristall"
       ],
       "f": [
-        2.6,
-        0.55,
+        3.8,
+        0.6,
         "120,190,255",
         "kristall"
       ]
@@ -122,13 +117,13 @@
                 {
                   "label": "Håll ljuset stilla",
                   "kostnad": 0,
-                  "text": "Du står helt stilla. Efter en stund kommer det tillbaka, närmare den här gången.",
+                  "text": "Du håller ljuset alldeles stilla över vattnet. Efter en stund glider det tillbaka, närmare den här gången.",
                   "till": "b"
                 },
                 {
                   "label": "Sätt dig på huk och vänta",
                   "kostnad": 0,
-                  "text": "Du sätter dig vid vattnet och doppar försiktigt fingrarna. Det är iskallt.",
+                  "text": "Du sätter dig på huk vid vattnet och väntar. Till sist doppar du försiktigt fingrarna. Det är iskallt.",
                   "till": "c"
                 }
               ]
@@ -139,7 +134,7 @@
                 {
                   "label": "Räck fram handen",
                   "kostnad": 0,
-                  "text": "Salamandern kryper upp i din hand. Den är kall och len, och den verkar inte vilja släppa. Du döper den till Olle.",
+                  "text": "Salamandern kryper upp i din hand, kall och len som våt sten. Den tycks inte tänka släppa taget. Du döper den till Olle.",
                   "till": {
                     "djur": "olm"
                   }
@@ -147,7 +142,7 @@
                 {
                   "label": "Doppa fingrarna i vattnet",
                   "kostnad": 0,
-                  "text": "Du doppar fingrarna i vattnet, försiktigt så att det inte skvalpar.",
+                  "text": "Du doppar fingrarna i det iskalla vattnet, så varsamt att ytan knappt krusas.",
                   "till": "c"
                 }
               ]
@@ -158,7 +153,7 @@
                 {
                   "label": "Låt den känna",
                   "kostnad": 0,
-                  "text": "Något nuddar dina fingrar och är borta. Där det nuddade glittrar en sten i sanden, och salamandern simmar ner i det svarta djupet.",
+                  "text": "En kall beröring, lätt som en fjäder, och sedan glider den bleka varelsen ner i det svarta djupet. I sanden vid dina fingrar glittrar en sten.",
                   "till": {
                     "fynd": "glittersten"
                   }
@@ -187,34 +182,33 @@
       "OKlar": "Vattnet ligger stilla. Här bodde Olle.",
       "E": "Bakom dig syns dagsljuset från vägen.",
       "X": "Längre fram syns ljus. Där tar gruvan slut.",
-      "vatten": "Du står vid stranden av den svarta sjön. Här går det att fiska.",
+      "vatten": "Du står vid den svarta sjön. Vattnet ligger blankt som tjära, och här går det att fiska.",
       "tillbaka": "Gå tillbaka ut",
       "styr": "Gå med pilarna eller tryck där du vill gå.",
       "dit": "Till stranden bakom berget kommer du bara genom gruvan.",
-      "hittade": "Du hittade en strand bakom berget!",
+      "hittade": "Du har hittat en dold strand bakom berget.",
       "inMorkt": "Du går in i gruvan. Längre in är det becksvart.",
-      "morkt": "Det är för mörkt för att gå längre."
+      "morkt": "Det är för mörkt för att gå längre.",
+      "port": "Tre kristaller står tätt ihop och stänger gången uppåt. Då och då klingar de några toner, samma som vinden visslar i Ihåliga eken."
     },
-    "hinder": "kqsrtPfghijlm",
+    "hinder": "kqsrtPfm",
     "rals": "R",
     "portar": {
       "P": {
         "id": "kristallporten",
-        "oppnad": "Kristallerna rasar till glittrande damm. Bakom dem går sprickan vidare in i berget."
+        "oppnad": "På sista tonen brister kristallerna och rasar till glittrande damm. Bakom dem leder en smal gång uppåt i berget."
       }
     },
     "brunn": {
       "bokstav": "m",
-      "kristall": "fghijl",
+      "kristall": "f",
       "ljus": "f",
-      "rubrik": "En liten pool vid en jättelik kristall",
+      "rubrik": "En liten pool framför en jättelik kristall",
       "knapp": "Släpp något i vattnet",
-      "text": "En liten pool med stilla, klart vatten. Bredvid den reser sig en jättelik kristall, och på toppen sitter en kristall formad som en stjärna.",
-      "textEfter": "En liten pool med stilla, klart vatten. Den jättelika kristallen lyser svagt. Stjärnan på toppen är borta.",
+      "text": "En liten pool, så stilla och klar att du ser varje sten på botten. Bakom den reser sig en jättelik kristall, och på toppen sitter en kristall formad som en stjärna.",
+      "textEfter": "Poolen ligger stilla och klar. Den jättelika kristallen lyser svagt, och toppen är tom där stjärnan satt.",
       "fraga": "Vad vill du släppa i vattnet?",
-      "inget": "Du har inget som går att släppa i vattnet.",
-      "flyter": "{namn} flyter upp till ytan. Kristallen har smak.",
-      "flyterEfter": "{namn} flyter upp till ytan.",
+      "inget": "Du har inget med stjärnkraft att släppa i vattnet.",
       "stjarnfynd": [
         "stjarnkristall",
         "stjarnskarva",
@@ -227,13 +221,23 @@
         "lyskristall"
       ],
       "steg": [
-        "{namn} sjunker långsamt och lyser upp hela poolen. Ljuset glider över till den jättelika kristallen, och den nedre delen börjar lysa. Något klirrar mot stenen vid din fot.",
-        "Ljuset stiger till mitten av kristallen. En liten bit lossnar och faller ner i din hand. Den lyser.",
-        "Ljuset når toppen. Stjärnans fem spetsar tänds, en i taget.",
+        "{namn} sjunker långsamt och fyller hela poolen med ljus. Ljuset glider över till den jättelika kristallen, och dess nedersta del börjar glöda. Något klirrar mot stenen vid din fot.",
+        "Ljuset kryper upp till kristallens mitt. En liten bit lossnar och faller ner i din hand. Den lyser klart och blått.",
+        "Ljuset når toppen. Stjärnans fem spetsar tänds en i taget, med var sin klockton.",
         "Stjärnan lossnar från kristallen och stiger sakta rakt upp genom berget."
       ],
       "landat": "Långt borta stannar ljuset och svävar ovanför det smala stentornet mellan sjön och älven. Från och med nu heter det Ruintornet.",
       "tillbaka": "Tillbaka i gruvan"
+    },
+    "stora": {
+      "f": [
+        5,
+        4
+      ],
+      "P": [
+        3,
+        2
+      ]
     }
   }
 }

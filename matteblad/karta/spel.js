@@ -936,6 +936,19 @@ const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 // A port in a level (portar in banor.json, Kristallporten 2026-11-17) is a crystal cluster in the way until the flute opens it.
 // Its id is then kept in S.hittat, and its letter is floor.
 const portOpen = (d, ch) => !!(d.portar && d.portar[ch] && S.hittat.includes(d.portar[ch].id));
+// A big picture over several tiles (stora in banor.json, Peter 2026-11-30: the giant crystal and the gate of three crystals): its
+// letter fills a block of w x h cells, bild has the top left tile, and each cell takes the tile at the same place in the tileset.
+// blockAt gives the block's top left cell, its size and its middle in pixels.
+function blockAt(L, ch){
+  const [x0, y0] = L.pos[ch], [w, h] = (L.def.stora && L.def.stora[ch]) || [1, 1];
+  return { x0, y0, w, h, cx: (x0 + w / 2) * TS, cy: (y0 + h / 2) * TS };
+}
+function blockRef(L, ch, x, y){
+  const ref = L.def.bild[ch];
+  if (!L.def.stora || !L.def.stora[ch]) return ref;
+  const m = /^(\w+):(\d+),(\d+)$/.exec(ref), [x0, y0] = L.pos[ch];
+  return `${m[1]}:${+m[2] + x - x0},${+m[3] + y - y0}`;
+}
 const lvCell = (x, y) => { if (!LEVEL || y < 0 || y >= LEVEL.h || x < 0 || x >= LEVEL.w) return '#'; const ch = LEVEL.def.rutor[y][x]; return portOpen(LEVEL.def, ch) ? '.' : ch; };
 const lvFree = (x, y) => { const c = lvCell(x, y); return c !== '#' && c !== '~' && !(LEVEL.def.hinder || '').includes(c); };
 const lvTile = () => [Math.round(boy.x / TS), Math.round(boy.y / TS)];
@@ -997,8 +1010,9 @@ function enterLevel(lid, side){
   LEVEL.lamps = []; LEVEL.glints = [];
   const r = rng(31);
   d.rutor.forEach((row, y) => [...row].forEach((ch, x) => {
-    const l = d.ljus && d.ljus[ch];
-    if (l && !portOpen(d, ch)) LEVEL.lamps.push({ x: x * TS + 8, y: y * TS + 8, r: l[0] * TS, a: l[1], c: l[2], k: l[3], ch });
+    // a big picture (stora) shines once, from its middle
+    const l = d.ljus && d.ljus[ch], big = d.stora && d.stora[ch] ? blockAt(LEVEL, ch) : null;
+    if (l && !portOpen(d, ch) && (!big || (x === big.x0 && y === big.y0))) LEVEL.lamps.push({ x: big ? big.cx : x * TS + 8, y: big ? big.cy : y * TS + 8, r: l[0] * TS, a: l[1], c: l[2], k: l[3], ch });
     if ((ch === '~' || (d.brunn && ch === d.brunn.bokstav)) && r() < .5) LEVEL.glints.push({ x: x * TS + 2 + Math.floor(r() * 12), y: y * TS + 4 + Math.floor(r() * 10), ph: r() * 6.3, sp: 400 + r() * 700 });
   }));
   markLevelSeen();
@@ -1049,7 +1063,7 @@ function levelPicture(){
     }
     tile(x, B.golv, px, py);
     if (ch === L.def.rals) drawRail(x, cx, cy, px, py);
-    else if (B[ch]) tile(x, B[ch], px, py);
+    else if (B[ch]) tile(x, blockRef(L, ch, cx, cy), px, py);
   }
   return c;
 }
@@ -1103,6 +1117,8 @@ function levelSpot(){
   let sp = Object.keys(LEVEL.def.aventyr || {}).filter(ch => near(ch, 1)).join('');
   if (LEVEL.def.fiske && Object.values(DIRS).some(([dx, dy]) => lvCell(x + dx, y + dy) === '~')) sp += '~';
   if (LEVEL.def.brunn && [...LEVEL.def.brunn.bokstav + LEVEL.def.brunn.kristall].some(ch => near(ch, 1))) sp += '*';
+  // close to a port that is still shut (Peter 2026-11-30: the three crystals across the passage)
+  if (Object.keys(LEVEL.def.portar || {}).some(ch => !portOpen(LEVEL.def, ch) && near(ch, 2))) sp += '^';
   if (near('E', 2)) sp += 'E';
   if (near('X', 2)) sp += 'X';
   return sp + (litLight() ? '' : '!');
@@ -1367,12 +1383,14 @@ function drawStarPix(st, cx, cy, lit, only){
   }
 }
 function drawBrunn(now, L, over){
-  const Bn = L.def.brunn; if (!Bn || !L.pos[Bn.kristall[0]]) return;
-  const [kx, ky] = L.pos[Bn.kristall[0]];
-  if (!L.seen[ky * L.w + kx] && !L.seen[(ky + 1) * L.w + kx] && !L.seen[(ky + 2) * L.w + kx]) return;   // not before he has seen it
+  const Bn = L.def.brunn; if (!Bn || !L.pos[Bn.kristall]) return;
+  const K = blockAt(L, Bn.kristall);
+  let seen = false;   // not before he has seen it
+  for (let y = K.y0; y < K.y0 + K.h && !seen; y++) for (let x = K.x0; x < K.x0 + K.w; x++) if (L.seen[y * L.w + x]){ seen = true; break; }
+  if (!seen) return;
   const Sc = BRUNN_SCENE && BRUNN_SCENE.L === L ? BRUNN_SCENE : null, done = !!S.brunnen && !Sc;
   const ljus = Sc ? Sc.ljus : done ? 3 : 0, lit = Sc ? Sc.spetsar : 0;
-  const sx = kx * TS + 16, sy = ky * TS - 6;   // the star sits on the tip of the crystal
+  const sx = K.cx, sy = K.y0 * TS - 6;   // the star sits on the tip of the crystal
   let rise = 0, fade = 1;
   if (Sc && Sc.stiger){ const t = Math.min(1, (now - Sc.stiger) / 2600); rise = 150 * t * t; fade = 1 - t; }
   const star = !S.brunnen || (Sc && fade > 0);
@@ -1383,19 +1401,25 @@ function drawBrunn(now, L, over){
   }
   // over the dark: the lit parts of the crystal shine (bottom, middle, top), and the points of the star that are lit
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const rows = [Bn.kristall.slice(4, 6), Bn.kristall.slice(2, 4), Bn.kristall.slice(0, 2)];
-  for (let i = 0; i < ljus; i++) for (const ch of rows[i]){ const [x, y] = L.pos[ch]; ctx.globalAlpha = (done ? .14 : .38) + .1 * Math.sin(now / 300 + i); tile(ctx, L.def.bild[ch], x * TS, y * TS); }
-  if (star && lit){
+  // the rows of the crystal from the bottom: the lower half, then the rows up to the top row, then the top row
+  const half = Math.ceil(K.h / 2), rows = [[half, K.h], [1, half], [0, 1]];
+  for (let i = 0; i < ljus; i++) for (let r = rows[i][0]; r < rows[i][1]; r++) for (let c = 0; c < K.w; c++){
+    ctx.globalAlpha = (done ? .14 : .38) + .1 * Math.sin(now / 300 + i);
+    tile(ctx, blockRef(L, Bn.kristall, K.x0 + c, K.y0 + r), (K.x0 + c) * TS, (K.y0 + r) * TS);
+  }
+  // the star glimmers faintly over the dark even before it is lit, since it sits above the crystal's own light (2026-11-30)
+  if (star){
     ctx.globalAlpha = fade;
-    const g = ctx.createRadialGradient(sx, sy - rise, 0, sx, sy - rise, 10 + lit * 3); g.addColorStop(0, 'rgba(190,230,255,.55)'); g.addColorStop(1, 'rgba(190,230,255,0)');
+    const g = ctx.createRadialGradient(sx, sy - rise, 0, sx, sy - rise, 10 + lit * 3); g.addColorStop(0, `rgba(190,230,255,${lit ? .55 : .22 + .06 * Math.sin(now / 500)})`); g.addColorStop(1, 'rgba(190,230,255,0)');
     ctx.fillStyle = g; ctx.fillRect(sx - 30, sy - rise - 30, 60, 60);
-    ctx.globalCompositeOperation = 'source-over'; drawStarPix(STAR_BIG, sx, sy - rise, lit, true);
+    ctx.globalCompositeOperation = 'source-over'; drawStarPix(STAR_BIG, sx, sy - rise, lit, false);
   }
   ctx.restore();
 }
 // The finds he carries, to drop in the pool
 function brunnChoose(){
-  const Bn = LEVEL.def.brunn, finds = S.saker.filter(id => SAKER[id] && SAKER[id].typ === 'fynd');
+  // only the finds with star power are offered, since nothing else does anything (Peter 2026-11-30)
+  const Bn = LEVEL.def.brunn, finds = S.saker.filter(id => Bn.stjarnfynd.includes(id));
   if (!finds.length) return startDialog([{ p: null, t: Bn.inget }], () => [{ label: 'Tillbaka', alt: true, run: toNode }]);
   startDialog([{ p: null, t: Bn.fraga }], () => [
     ...finds.map(id => ({ label: `${esc(SAKER[id].namn)}<small>${esc(SAKER[id].text)}</small>`, run: () => dropIn(id) })),
@@ -1405,7 +1429,7 @@ function brunnChoose(){
 function dropIn(id){
   const L = LEVEL, Bn = L.def.brunn, name = SAKER[id].bestamd || SAKER[id].namn, [px, py] = L.pos[Bn.bokstav];
   sparkle(px * TS + 16, py * TS + 12, 10, '#9fdcff');
-  if (S.brunnen || !Bn.stjarnfynd.includes(id)) return startDialog([{ p: null, t: (S.brunnen ? Bn.flyterEfter : Bn.flyter).replace('{namn}', name) }], () => [{ label: 'Tillbaka', alt: true, run: toNode }]);
+  if (S.brunnen || !Bn.stjarnfynd.includes(id)) return toNode();
   // the star is lit: the find is gone for good, and what the crystal gives is his at once (the scene only shows it)
   S.saker = S.saker.filter(x => x !== id);
   S.brunnen = { fynd: id };
@@ -1416,8 +1440,8 @@ function dropIn(id){
 }
 function brunnStep(i, name){
   const Sc = BRUNN_SCENE; if (!Sc || LEVEL !== Sc.L) return;
-  const Bn = Sc.L.def.brunn, [kx, ky] = Sc.L.pos[Bn.kristall[0]], sx = kx * TS + 16, sy = ky * TS - 6;
-  if (i < 3){ Sc.ljus = i + 1; sparkle(sx, (ky + 3 - i) * TS - 8, 14, '#9fdcff'); buzz([60]); }
+  const Bn = Sc.L.def.brunn, K = blockAt(Sc.L, Bn.kristall), sx = K.cx, sy = K.y0 * TS - 6;
+  if (i < 3){ Sc.ljus = i + 1; sparkle(sx, (K.y0 + K.h) * TS - 8 - i * K.h * TS / 3, 14, '#9fdcff'); buzz([60]); }
   if (i === 2) setTimeout(() => {
     Musik.trad('stjarna');
     Musik.tradToner('stjarna').forEach((t, k) => setTimeout(() => { if (BRUNN_SCENE !== Sc) return; Sc.spetsar = k + 1; sparkle(sx, sy, 6, '#ffffff'); }, t * 1000 + 60));
@@ -1712,9 +1736,11 @@ function levelFlute(dur){
     for (const l of near) l.ring = now + dur * 1000;
     Musik.tradToner('eko').forEach((t, i) => setTimeout(() => { if (LEVEL !== L) return; const l = near[i % near.length]; sparkle(l.x, l.y - 3, 2, '#9fdcff'); }, t * 1000 + 90));
   }
-  const port = Object.entries(L.def.portar || {}).find(([ch, p]) => !S.hittat.includes(p.id) && L.pos[ch] && Math.hypot(L.pos[ch][0] * TS + 8 - bx, L.pos[ch][1] * TS + 8 - by) < 1.6 * TS);
+  // close to any cell of the port (a big port covers several)
+  const closeTo = ch => { const B = blockAt(L, ch); for (let y = B.y0; y < B.y0 + B.h; y++) for (let x = B.x0; x < B.x0 + B.w; x++) if (Math.hypot(x * TS + 8 - bx, y * TS + 8 - by) < 1.6 * TS) return true; return false; };
+  const port = Object.entries(L.def.portar || {}).find(([ch, p]) => !S.hittat.includes(p.id) && L.pos[ch] && closeTo(ch));
   if (!port) return;
-  const [ch, p] = port, lamp = L.lamps.find(l => l.ch === ch), [px, py] = L.pos[ch];
+  const [ch, p] = port, lamp = L.lamps.find(l => l.ch === ch), B = blockAt(L, ch);
   flojtTill += 60000;   // no flute while the crystals answer
   setTimeout(() => {
     if (LEVEL !== L){ flojtTill = 0; return; }
@@ -1723,7 +1749,7 @@ function levelFlute(dur){
     times.forEach((t, i) => setTimeout(() => {
       if (LEVEL !== L) return;
       if (lamp){ lamp.glow = i + 1; lamp.ring = performance.now() + 300; }
-      sparkle(px * TS + 8, py * TS + 6, 4 + i * 2, '#9fdcff');
+      sparkle(B.cx, B.cy - 2, 4 + i * 2, '#9fdcff');
       if (i === times.length - 1) setTimeout(() => openPort(L, ch, p), 500);
     }, t * 1000 + 50));
   }, dur * 1000 + 600);
@@ -1731,8 +1757,8 @@ function levelFlute(dur){
 function openPort(L, ch, p){
   if (LEVEL !== L || S.hittat.includes(p.id)) return;
   S.hittat.push(p.id); saveSoon(); renderRumors();
-  const [px, py] = L.pos[ch];
-  sparkle(px * TS + 8, py * TS + 8, 40, '#c0eaff'); setTimeout(() => sparkle(px * TS + 8, py * TS + 12, 24, '#ffffff'), 200);
+  const B = blockAt(L, ch);
+  sparkle(B.cx, B.cy, 40 * B.w, '#c0eaff'); setTimeout(() => sparkle(B.cx, B.cy + 4, 24 * B.w, '#ffffff'), 200);
   buzz([60, 40, 60, 40, 220]);
   L.lamps = L.lamps.filter(l => l.ch !== ch);
   L.img = levelPicture();
@@ -1756,6 +1782,45 @@ setInterval(() => {
   if (here) Musik.trad('vind');
   windNotes();
   windNext = now + Musik.tradToner('vind').slice(-1)[0] * 1000 + 20000;
+}, 500);
+// A port that is still shut hums the beginning of the oak's melody now and then (Peter 2026-11-30: without it nobody guesses that the
+// flute opens it). When he is within six tiles the crystals ring it softly, flicker, and a white note rises from one of the three
+// crystals with each of its notes. The notes are seen even with the sound off.
+const GATE_NOTES = [[.19, .3], [.5, .05], [.81, .25]];   // the tips of the three crystals, as parts of the block
+let gateNear = false, gateNext = 0;
+setInterval(() => {
+  const L = LEVEL;
+  if (!L || document.hidden || !window.Musik || !Musik.trad || BRUNN_SCENE){ gateNear = false; return; }
+  const ch = Object.keys(L.def.portar || {}).find(c => L.pos[c] && !portOpen(L.def, c));
+  if (!ch){ gateNear = false; return; }
+  const B = blockAt(L, ch), now = performance.now(), near = Math.hypot(B.cx - boy.x - 8, B.cy - boy.y - 8) < 6 * TS;
+  if (near && !gateNear) gateNext = Math.max(gateNext, now + 2500);   // soon after he comes close
+  gateNear = near;
+  if (!near || now < gateNext || now < flojtTill) return;
+  Musik.trad('sang');
+  const times = Musik.tradToner('sang'), lamp = L.lamps.find(l => l.ch === ch);
+  if (lamp) lamp.ring = now + times.slice(-1)[0] * 1000 + 500;
+  times.forEach((t, i) => setTimeout(() => {
+    if (LEVEL !== L || portOpen(L.def, ch)) return;
+    const [fx, fy] = GATE_NOTES[i % GATE_NOTES.length];
+    FX.push({ k: 'not', x: (B.x0 + fx * B.w) * TS - 3 + Math.random() * 4, y: (B.y0 + fy * B.h) * TS, vx: 0, vy: -9, t: 0, life: 2.6 });
+  }, t * 1000));
+  gateNext = now + times.slice(-1)[0] * 1000 + 14000;
+}, 500);
+// Bjällra's bell (Peter 2026-11-30): by day, until he has met Bjällra in the day adventure on the beach behind the mountain,
+// a small bell clinks up on the mountain about every 25 seconds and a white note rises from there (berattelse.json bjallra).
+// It is heard only when he stands on the beach, like the wind in the oak, and the note is seen wherever he has seen the mountain.
+const BELL = berattelse.bjallra;
+let bellNode = '', bellNext = performance.now() + 8000;
+setInterval(() => {
+  if (!BELL || S.natt || S.stopp[BELL.stopp] || LEVEL || document.hidden || !window.Musik || !Musik.trad) return;
+  const now = performance.now(), here = S.node === BELL.plats && !boy.route;
+  if (here && bellNode !== S.node && bellNext - now > 2500) bellNext = now + 2500;   // soon after he arrives
+  bellNode = here ? S.node : '';
+  if (now < bellNext) return;
+  if (here) Musik.trad('bjallra');
+  FX.push({ k: 'not', x: BELL.x * TS + Math.random() * 8, y: BELL.y * TS, vx: 0, vy: -9, t: 0, life: 3.2 });
+  bellNext = now + 25000;
 }, 500);
 function useItem(id){
   const it = SAKER[id]; if (!it) return;
@@ -2115,10 +2180,10 @@ function renderPanel(view){
     // In a level: what is around him (levelSpot), a way back out, and how to walk
     const L = LEVEL, d = L.def, T = d.texter, sp = L.spot || levelSpot();
     const advs = Object.keys(d.aventyr || {}).filter(ch => sp.includes(ch)), done = ch => S.stopp[`bana:${L.id}:${ch}`];
-    const text = sp.includes('!') ? T.ljusAv : advs.length ? T[advs[0] + (done(advs[0]) ? 'Klar' : '')] : sp.includes('*') ? (S.brunnen ? d.brunn.textEfter : d.brunn.text) : sp.includes('~') ? T.vatten : sp.includes('E') ? T.E : sp.includes('X') ? T.X : d.text;
+    const text = sp.includes('!') ? T.ljusAv : advs.length ? T[advs[0] + (done(advs[0]) ? 'Klar' : '')] : sp.includes('*') ? (S.brunnen ? d.brunn.textEfter : d.brunn.text) : sp.includes('^') ? T.port : sp.includes('~') ? T.vatten : sp.includes('E') ? T.E : sp.includes('X') ? T.X : d.text;
     h = `<span class="tag">Du är här</span><h2>${esc(d.namn)}</h2><p>${esc(text)}</p><div class="panel-body">`;
     for (const ch of advs) h += stopBlock(`bana:${L.id}:${ch}`);
-    if (sp.includes('*') && !sp.includes('!')) h += `<div class="plot"><div><b>${esc(d.brunn.rubrik)}</b></div>${BRUNN_SCENE ? '' : `<button class="btn" type="button" data-brunn="1">${esc(d.brunn.knapp)}</button>`}</div>`;
+    if (sp.includes('*') && !sp.includes('!')) h += `<div class="plot"><div><b>${esc(d.brunn.rubrik)}</b></div>${BRUNN_SCENE || S.brunnen ? '' : `<button class="btn" type="button" data-brunn="1">${esc(d.brunn.knapp)}</button>`}</div>`;
     if (sp.includes('~')) h += fishBlock(d.fiske);
     h += `<div class="roads"><button class="btn alt" type="button" data-banaut="1">${esc(T.tillbaka)}</button></div><p class="sub" style="text-transform:none;letter-spacing:0">${esc(T.styr)}</p></div>`;
   } else if (view.type === 'gate'){

@@ -502,6 +502,8 @@ const TRAD = { step: .22,
   kristall: .62, spets: .45 };   // the crystals in the mine answer the beginning one note at a time, this far apart (Kristallporten, Peter 2026-11-17)
 const beginning = () => TRAD.mel.slice(0, TRAD.vind).filter(tok => tok !== '-');
 const STJARNA = ['E6', 'G6', 'A6', 'C7', 'E7'];
+// Bjällra's bell up on the mountain behind the beach (Peter 2026-11-30): a few small, uneven clinks, as when a goat moves its head
+const BJALLRA = [['B6', 0], ['A6', .17], ['B6', .31], ['G#6', .74], ['A6', .9]];
 // tradPa(ctx, dest, t0, sort) schedules it on any AudioContext: 'flojt' (the flute with the guitar), 'fiol' (Näcken's fiddle
 // over a low drone), 'vind' (the beginning, whistled by the wind) or 'borjan' (the beginning on the flute, all he can play
 // before he has learnt it, Peter 2026-10-26). Returns its length in seconds.
@@ -512,12 +514,16 @@ function tradPa(ctx, dest, t0, sort) {
     STJARNA.forEach((n, i) => tone(ctx, dest, { f: freq(n), t: t0 + i * TRAD.spets, len: .6, vol: .1, kind: 'klocka' }));
     return STJARNA.length * TRAD.spets + 1.2;
   }
+  if (sort === 'bjallra') {
+    BJALLRA.forEach(([n, at], i) => tone(ctx, dest, { f: freq(n), t: t0 + at, len: .35, vol: i === 3 ? .035 : .05, kind: 'klocka' }));
+    return 1.6;
+  }
   if (sort === 'kristall') {
     const notes = beginning();
     notes.forEach((tok, i) => tone(ctx, dest, { f: freq(tok) * 2, t: t0 + i * TRAD.kristall, len: .5, vol: .08 + i * .012, kind: 'klocka' }));
     return notes.length * TRAD.kristall + 1.2;
   }
-  const st = TRAD.step, toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' ? TRAD.mel.slice(0, TRAD.vind) : TRAD.mel;
+  const st = TRAD.step, toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' || sort === 'sang' ? TRAD.mel.slice(0, TRAD.vind) : TRAD.mel;
   toks.forEach((tok, i) => {
     if (tok === '-') return;
     let n = 1; while (i + n < toks.length && toks[i + n] === '-') n++;
@@ -525,6 +531,7 @@ function tradPa(ctx, dest, t0, sort) {
     if (sort === 'fiol') tone(ctx, dest, { f, t, len: len + .05, vol: .14, kind: 'strak' });
     else if (sort === 'vind') tone(ctx, dest, { f: f * 2, t, len: len * 1.2, vol: .05, kind: 'flojt' });
     else if (sort === 'eko') tone(ctx, dest, { f: f * 2, t: t + .09, len: .3, vol: .025, kind: 'klocka' });
+    else if (sort === 'sang') tone(ctx, dest, { f: f * 2, t, len: Math.max(.45, len), vol: .045, kind: 'klocka' });   // the shut crystal gate hums (2026-11-30)
     else tone(ctx, dest, { f, t, len, vol: .16, kind: 'flojt' });
   });
   if (sort === 'flojt') TRAD.ack.forEach((ch, b) => [0, 1, 2, 3, 2, 1].forEach((k, q) =>
@@ -536,18 +543,19 @@ function tradPa(ctx, dest, t0, sort) {
 function tradToner(sort) {
   if (sort === 'kristall') return beginning().map((tok, i) => i * TRAD.kristall);
   if (sort === 'stjarna') return STJARNA.map((n, i) => i * TRAD.spets);
-  const toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' ? TRAD.mel.slice(0, TRAD.vind) : TRAD.mel;
+  if (sort === 'bjallra') return BJALLRA.map(([, at]) => at);
+  const toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' || sort === 'sang' ? TRAD.mel.slice(0, TRAD.vind) : TRAD.mel;
   return toks.map((tok, i) => tok === '-' ? null : i * TRAD.step).filter(t => t !== null);
 }
 // Musik.trad(sort) plays it now and returns its length. It is a sound effect: it plays when the sound effects are on, whether
 // the music is on or not. The music is turned down while it plays.
 function trad(sort) {
-  if (!P.fx) return sort === 'vind' ? 0 : tradToner(sort).slice(-1)[0] + 1;   // silent, but the flute and Näcken still take their time
+  if (!P.fx) return sort === 'vind' || sort === 'bjallra' || sort === 'sang' ? 0 : tradToner(sort).slice(-1)[0] + 1;   // silent, but the flute and Näcken still take their time
   if (!ctxFx()) return 0;
   const ctx = P.ctx, out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination);
   const dur = tradPa(ctx, out, ctx.currentTime + .05, sort);
   setTimeout(() => out.disconnect(), (dur + 3) * 1000);
-  if (P.on) { const t = ctx.currentTime, low = sort === 'vind' ? .5 : .2; P.master.gain.cancelScheduledValues(t); P.master.gain.setValueAtTime(P.master.gain.value, t); P.master.gain.linearRampToValueAtTime(P.vol * low, t + .3); P.master.gain.setValueAtTime(P.vol * low, t + dur); P.master.gain.linearRampToValueAtTime(P.vol, t + dur + 1); }
+  if (P.on) { const t = ctx.currentTime, low = sort === 'vind' || sort === 'bjallra' || sort === 'sang' ? .5 : .2; P.master.gain.cancelScheduledValues(t); P.master.gain.setValueAtTime(P.master.gain.value, t); P.master.gain.linearRampToValueAtTime(P.vol * low, t + .3); P.master.gain.setValueAtTime(P.vol * low, t + dur); P.master.gain.linearRampToValueAtTime(P.vol, t + dur + 1); }
   return dur;
 }
 
