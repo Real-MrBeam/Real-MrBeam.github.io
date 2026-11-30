@@ -3152,7 +3152,8 @@ function pull(){
     renderPack();
     sparkle(boy.x + 8, boy.y + 2, 20, '#2ce8f5');
     buzz([120, 60, 120, 60, 350]);
-    stopFishing(); giveAnimal(rule.djur, rule.text, () => showNode());
+    // a lure can have its own text (textAgn), like Linnea's cheese, which does not shine (Peter 2026-11-30)
+    stopFishing(); giveAnimal(rule.djur, (rule.textAgn || {})[fz.agn] || rule.text, () => showNode());
     return saveSoon();
   }
   const finds = (FISKE.fynd || []).filter(id => !fyndUppe(id) && (!FISKE.fyndPlatser || !FISKE.fyndPlatser[id] || FISKE.fyndPlatser[id].includes(fz.plats)));

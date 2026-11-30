@@ -784,7 +784,7 @@
       "text": "En bit av en grå kappa som har fastnat på en sten. Den luktar regn.",
       "typ": "fynd",
       "varde": 2,
-      "rykte": "En bit av Gråskuggans kappa satt fast i den gamla gruvan under berget.",
+      "rykte": "En bit av Gråskuggans kappa satt fast i den gamla gruvan under bergen.",
       "bestamd": "Den grå tygbiten"
     },
     "grottparla": {
@@ -2691,6 +2691,9 @@
           "ostbitar"
         ],
         "text": "Ljuset sjunker ner i det mörka vattnet under bron. Där nere glittrar fjäll, och en smal ormdrake ringlar upp mot ljuset och lägger sig i din hand.",
+        "textAgn": {
+          "ostbitar": "Du släpper ner ostbitarna i det mörka vattnet under bron. En stund händer ingenting. Sedan glittrar fjäll i djupet, och en smal ormdrake ringlar upp mot osten och slukar den i ett enda nafs. Efteråt lägger den sig i din hand och nosar på dina fingrar, som fortfarande luktar ost."
+        },
         "rykten": [
           "sak:hav",
           "sak:snorkel",
@@ -2793,7 +2796,7 @@
       },
       "stjarnruda": {
         "namn": "Stjärnruda",
-        "text": "En ruda med en liten stjärna på sidan. Den har simmat i dammen sedan natten då stjärnorna föll.",
+        "text": "En ruda med en liten stjärna på sidan. Den har simmat i dammen sedan stjärnregnet.",
         "vikt": [
           0.2,
           1.2
@@ -3289,7 +3292,7 @@
       "fran": "drottningen",
       "stycken": [
         "EFTERLYSES: GRÅSKUGGAN. Härmed kungöres att en gestalt i lång grå kappa, med huvan uppdragen, har setts i riket om nätterna.",
-        "Gråskuggan har iakttagits kring den gamla gruvan, under berget mellan Sjöviken och Södra bron.",
+        "Gråskuggan har iakttagits kring den gamla gruvan, under bergen mellan Sjöviken och Södra bron.",
         "Envar som fångar Gråskuggan, eller vet något om var han håller till, skall få en stor belöning av Hennes Majestät. Underrätta vakterna vid slottet.\n\nDrottningen av Glimmerdal"
       ],
       "rykte": "rykte:efterlyst"
@@ -4028,13 +4031,13 @@
   "rykten": {
     "stalle": "Nattfiskaren har ett eget ställe vid sjön. Han visar det för den som har fångat tre olika sorters fisk.",
     "hatt": "Nattfiskaren tappade sin gamla fiskehatt, den med en röd fluga på brättet, i sjön natten då skeppet kom. Den som hittar den får se hans ställe.",
-    "graskuggan": "Vira säger att Gråskuggan smyger genom gruvan under berget om nätterna, ner till vattnet på andra sidan.",
+    "graskuggan": "Vira säger att Gråskuggan smyger genom gruvan under bergen om nätterna, ner till vattnet på andra sidan.",
     "skeppet": "Nattfiskaren säger att konstiga nya fiskar har dykt upp i sjön sedan det lysande skeppet började segla där om nätterna. Den största, Månkungen, hugger bara på det som blänker.",
     "flojt": "Nattfiskaren skar vassen till flöjten vid Forsstranden. Där spelar någon fiol om nätterna, samma melodi varje gång.",
     "gammelgaddan": "Nattfiskaren säger att Gammelgäddan vid Udden bara hugger på det som blänker.",
     "mansik": "Vira säger att månsiken i Vassen bara nappar på hennes månbete.",
     "sjoodjur": "Bertil säger att något stort simmar runt i sjön och gömmer sig i Vassen.",
-    "efterlyst": "Drottningen lovar en belöning till den som fångar Gråskuggan. Han har setts runt den gamla gruvan under berget.",
+    "efterlyst": "Drottningen lovar en belöning till den som fångar Gråskuggan. Han har setts runt den gamla gruvan under bergen.",
     "gruvan": "Holger såg en gråklädd gestalt smita in i gruvan en natt.",
     "tornet": "Stjärnväktarna vill träffa dig i tornet vid slottet en natt, när vägen dit är öppen.",
     "sjunger": "Holger säger att berget sjunger om nätterna, några toner och sedan tystnar det.",
