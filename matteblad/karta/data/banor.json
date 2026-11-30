@@ -153,9 +153,10 @@
                 {
                   "label": "Låt den känna",
                   "kostnad": 0,
-                  "text": "En kall beröring, lätt som en fjäder, och sedan glider den bleka varelsen ner i det svarta djupet. I sanden vid dina fingrar glittrar en sten.",
+                  "text": "En kall beröring, lätt som en fjäder. Sedan kryper en liten vit salamander upp ur vattnet och lägger sig i din hand. I sanden där den låg glittrar en sten. Den får heta Olle.",
                   "till": {
-                    "fynd": "glittersten"
+                    "djur": "olm",
+                    "extra": "glittersten"
                   }
                 },
                 {
