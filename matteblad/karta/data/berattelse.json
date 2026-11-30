@@ -457,7 +457,7 @@
     },
     "duvanpip": {
       "namn": "Stjärnduva",
-      "text": "Duvan Pip landar på din keps med ett nöjt kurrande och följer med.",
+      "text": "Duvan Pip landar på ditt huvud med ett nöjt kurrande och följer med.",
       "typ": "djur",
       "djur": "pip"
     },
@@ -465,7 +465,7 @@
       "namn": "Lysande blåbär",
       "text": "Blåbär som lyser svagt i mörkret.",
       "typ": "lock",
-      "rykte": "Det stora som simmar i sjön kommer bara in i Vassen för lysande bär."
+      "rykte": "Det stora som simmar i sjön sägs komma in i Vassen för lysande bär."
     },
     "lysmask": {
       "namn": "Lysmaskar",
@@ -639,7 +639,7 @@
     },
     "flaskat": {
       "namn": "Flaskat irrbloss",
-      "text": "En liten burk där ett blått ljus svävar runt och studsar mot glaset.",
+      "text": "En liten glasflaska där ett blått ljus svävar runt och studsar mot glaset.",
       "typ": "verktyg"
     },
     "hastsko": {
@@ -656,7 +656,7 @@
     },
     "rodcape": {
       "namn": "Röd cape",
-      "text": "En röd cape som någon har glömt i vassen. Den fladdrar bakom dig när du går.",
+      "text": "En röd cape som någon har glömt i vassen. En remsa saknas i kanten, men den fladdrar bakom dig när du går.",
       "typ": "klader",
       "plats": "rygg",
       "varde": 4
@@ -796,7 +796,7 @@
     },
     "kompass": {
       "namn": "Kompass",
-      "text": "Nålen pekar inte mot norr. Den pekar alltid mot Stjärnsvalan, var hon än seglar.",
+      "text": "En gammal kompass i mässing, repig efter många år på sjön. Glaset är immigt, men nålen hittar alltid norr.",
       "typ": "fynd",
       "varde": 3,
       "bestamd": "Kompassen"
@@ -904,7 +904,7 @@
     },
     "lappbyxor": {
       "namn": "Lappade byxor",
-      "text": "Ett par blöta byxor med lappar på knäna. De torkar fort i solen.",
+      "text": "Ett par blöta byxor med en lapp på ena knät. De torkar fort i solen.",
       "typ": "klader",
       "plats": "ben",
       "varde": 2
@@ -1318,7 +1318,7 @@
             "seglarmossa",
             "kompass"
           ],
-          "gavaHej": "Ta min gamla seglarmössa och kompassen som tack. Jag behöver dem inte längre. Kompassen pekar alltid mot Stjärnsvalan. Kanske hittar du henne, nu när jag har slutat leta.",
+          "gavaHej": "Ta min gamla seglarmössa och kompassen som tack. Kompassen har fört mig hem genom dimma och storm fler gånger än jag kan räkna. Utan Stjärnsvalan har jag ingen kurs att hålla längre.",
           "gavaAlla": true,
           "gavaKnapp": "Ta emot gåvorna"
         }
@@ -1344,7 +1344,7 @@
               {
                 "label": "Sätt dig och titta på stjärnorna",
                 "kostnad": 0,
-                "text": "Du sätter dig och tittar upp, och duvorna kurar ihop sig vid dina fötter. Stella, astronomen, kommer upp med en kikare runt halsen: ”Med kikarna här uppe ser jag bara de närmaste stjärnorna. Med en kupol och en riktigt stor kikare skulle jag kunna se vart de andra tog vägen.”",
+                "text": "Du sätter dig och tittar upp, och duvorna kurar ihop sig vid dina fötter. Stella, astronomen, kommer upp med en kikare runt halsen. Innan hon säger något ser hon sig om över axeln, ner mot trappan. Sedan talar hon lite högre än hon behöver, som om orden inte bara är till dig: ”Med kikarna här uppe ser jag bara de närmaste stjärnorna. Med en kupol och en riktigt stor kikare skulle jag kunna se vart de andra tog vägen.”",
                 "till": {
                   "bygg": "observatorium"
                 }
@@ -1365,7 +1365,7 @@
           "gava": [
             "stjarnuggla"
           ],
-          "gavaHej": "Mitt i natten flög en liten uggla in genom kupolen, och nu vägrar den flytta. Jag tror att den hellre vill följa med dig."
+          "gavaHej": "Vi hann knappt få kupolen på plats förrän en liten uggla flög in genom luckan. Nu sitter den uppe vid kikaren och vägrar flytta. Fast jag tror att den hellre vill följa med dig."
         },
         {
           "id": "duvslag",
@@ -1390,11 +1390,15 @@
     "intro": [
       {
         "p": null,
-        "t": "En natt föll stjärnorna från himlen över Glimmerdal. De blev till stjärnstoft som lade sig likt rimfrost över ängar och hustak, och de gamla stjärnportarna mellan byarna slog igen."
+        "t": "En natt föll stjärnorna från himlen över Glimmerdal. De blev till stjärnstoft som lade sig likt rimfrost över ängar och hustak."
       },
       {
         "p": "drottningen",
         "t": "Till dig som läser detta. Sedan stjärnorna föll har mina undersåtar sett något smyga omkring om nätterna, en grå skepnad som ingen hinner se ordentligt. De kallar den Gråskuggan, och många tror att det var den som tog ner stjärnorna i något ont syfte."
+      },
+      {
+        "p": "drottningen",
+        "t": "Till mitt folks skydd har jag låtit stänga de gamla stjärnportarna mellan byarna, så att Gråskuggan inte kan ströva fritt i riket. Portarna öppnas endast för stjärnljus, och stjärnorna är borta."
       },
       {
         "p": "drottningen",
@@ -1856,9 +1860,9 @@
                 }
               },
               {
-                "label": "Knyt en röd tygbit i vassen",
+                "label": "Knyt en tygbit i vassen",
                 "kostnad": 0,
-                "text": "Du knyter fast en röd tygbit i ett vasstrå och märker ut platsen på kartan. Längre in bland stråna hänger en hel röd cape som någon har glömt.",
+                "text": "Du letar efter något att knyta fast i vassen, så att du hittar tillbaka. Längre in bland stråna hänger en röd cape som någon har glömt. Kanten har gått upp i trådar. Du river loss en smal remsa, knyter den kring ett vasstrå och märker ut platsen på kartan. Capen tar du med dig.",
                 "till": {
                   "fiskeplats": "vassen",
                   "extra": "rodcape"
@@ -2098,7 +2102,7 @@
               {
                 "label": "Fråga om den vill följa med",
                 "kostnad": 0,
-                "text": "Flimmer blir dubbelt så stor av glädje. Som tack stänger den in en liten blå låga åt dig i en gammal burk som ligger i mossen, och sedan svävar den efter dig.",
+                "text": "Flimmer blir dubbelt så stor av glädje. Som tack stänger den in en liten blå låga åt dig i en gammal glasflaska som ligger halvt nedsjunken i mossen, och sedan svävar den efter dig.",
                 "till": {
                   "djur": "flimmer",
                   "extra": "flaskat"
@@ -3702,8 +3706,8 @@
             ],
             "fyndVal": {
               "fynd": "kompass",
-              "label": "Håll fram kompassen",
-              "text": "Nålen snurrar och stannar. Den pekar rakt ut mot det blå ljuset. Det är Stjärnsvalan, Siris skepp, och någon seglar henne om nätterna. Fågeln simmar fram och lämnar en sjöpärla vid dina fötter. Sedan kliver den upp på stranden och sätter sig bredvid dig. Den får heta Lova.",
+              "label": "Pejla ljuset med kompassen",
+              "text": "Du lägger kompassen platt i handen och siktar mot det blå ljuset. Nålen darrar och stannar. Nordost. Ljuset slocknar och tänds igen, och varje gång ligger det lite närmare berget. Där finns ingen hamn, bara branta klippor. Vart är skeppet på väg? Fågeln simmar fram och lämnar en sjöpärla vid dina fötter. Sedan kliver den upp på stranden och sätter sig bredvid dig. Den får heta Lova.",
               "till": {
                 "djur": "lom",
                 "extra": "sjoparla"
@@ -3872,7 +3876,7 @@
               {
                 "label": "Följ stövelspåren",
                 "kostnad": 0,
-                "text": "Spåren går upp mot gruvan och tar slut vid berget. Där ligger repbiten, en blå glaskula som har fallit ur den grå kappan och en hopvikt lapp: ”Lita inte på drottningen. Jag är inte fienden.” Nu förstår du att repet aldrig slets av. Gråskuggan brände av det och tog Stjärnsvalan. Månen lyser upp berget, och du ser en smal stig slingra sig över krönet, nött av klövar.",
+                "text": "Du stoppar repbiten i fickan och följer spåren. De leder upp mot gruvan, djupa och hastiga, som om någon har sprungit. Vid bergets fot tar de slut. I gruset blänker en blå glaskula som måste ha fallit ur den grå kappan, och under en sten bredvid sticker en hopvikt lapp fram: ”Lita inte på drottningen. Jag är inte fienden.” Nu förstår du att repet aldrig slets av. Gråskuggan brände av det och tog Stjärnsvalan. Månen lyser upp berget, och du ser en smal stig slingra sig över krönet, nött av klövar.",
                 "till": {
                   "fynd": "brantrep",
                   "extra": "glaskula",
