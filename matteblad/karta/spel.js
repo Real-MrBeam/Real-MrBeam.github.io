@@ -1890,7 +1890,7 @@ function useItem(id){
   if (S.pa[it.plats] === id) delete S.pa[it.plats]; else S.pa[it.plats] = id;
   buildBoy(S.pa); renderPack(); saveSoon();
 }
-$('#pack').addEventListener('click', ev => { const li = ev.target.closest('li[data-use]'); if (li) useItem(li.dataset.use); });
+$('#pack').addEventListener('click', ev => { const f = ev.target.closest('[data-fall]'); if (f) return toggleFold(f.dataset.fall); const li = ev.target.closest('li[data-use]'); if (li) useItem(li.dataset.use); });
 $('#pack').addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' '){ const li = ev.target.closest('li[data-use]'); if (li){ ev.preventDefault(); useItem(li.dataset.use); } } });
 
 /* ---------- musik ---------- */
@@ -2770,6 +2770,17 @@ function gainJingle(){
   haveCount = n; animalCount = d;
 }
 const FLOJT_TEXT = SAKER.flojt && SAKER.flojt.text;
+// The categories he has folded away in the bag (Peter 2026-12-01). Only this browser remembers them, and never in the test modes.
+const FALL_KEY = 'glimmerdal:hopfallda';
+let FOLDED = null;
+const foldedKats = () => FOLDED || (FOLDED = (() => { try { const v = JSON.parse(localStorage.getItem(FALL_KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } })());
+function toggleFold(k){
+  const f = foldedKats(), i = f.indexOf(k);
+  if (i >= 0) f.splice(i, 1); else f.push(k);
+  try { if (!TEST) localStorage.setItem(FALL_KEY, JSON.stringify(f)); } catch (e) { /* only this time */ }
+  renderPack();
+  const b = $(`#pack [data-fall="${k}"]`); if (b) b.focus();
+}
 function renderPack(){
   gainJingle();
   if (SAKER.flojt) SAKER.flojt.text = S.melodi ? MELODI.flojtText : FLOJT_TEXT;   // the flute knows the tree's melody
@@ -2787,9 +2798,11 @@ function renderPack(){
         const lit = light && S.tant && S.tant[id];
         const title = it.typ === 'klader' ? (on ? 'Ta av' : 'Ta på') : light ? (lit ? 'Släck' : 'Tänd') : id === 'flojt' ? 'Spela' : '';
         const state = on ? 'på' : lit ? 'tänd' : it.antal ? `${S.agnLager[id]} st` : '';
-        const k = katOf(id);
-        // a small heading with a thin line where a new category starts (Peter 2026-10-22)
-        const head = i === 0 || katOf(own[i - 1]) !== k ? `<li class="kat-rubrik"><span>${KAT[k].namn}</span></li>` : '';
+        const k = katOf(id), folded = foldedKats().includes(k);
+        // a small heading with a thin line where a new category starts (Peter 2026-10-22); a tap on it folds the category away
+        // and shows how many things are in it (Peter 2026-12-01)
+        const head = i === 0 || katOf(own[i - 1]) !== k ? `<li class="kat-rubrik"><button type="button" class="kat-knapp" data-fall="${k}" aria-expanded="${!folded}">${KAT[k].namn}${folded ? ` (${own.filter(x => katOf(x) === k).length})` : ''}</button></li>` : '';
+        if (folded) return head;
         return head + `<li${usable ? ` class="readable" data-use="${id}" role="button" tabindex="0" title="${title}"` : ''}><img class="pix" src="${katIcon(k)}" alt="${KAT[k].namn}" title="${KAT[k].namn}"><span><b>${esc(it.namn)}</b> ${esc(it.text)}</span>${state ? `<span class="st">${state}</span>` : ''}</li>`; }).join('')
     : '<li><span>Inget ännu. Bygg något och få en gåva!</span></li>';
 }
