@@ -538,6 +538,7 @@
       "typ": "fynd",
       "varde": 6,
       "sort": "skatt",
+      "leder": true,
       "bestamd": "Den gyllene fjädern"
     },
     "stjarnkristall": {
@@ -562,6 +563,7 @@
       "typ": "fynd",
       "varde": 8,
       "sort": "skatt",
+      "leder": true,
       "bestamd": "Guldringen"
     },
     "stovel": {
@@ -845,6 +847,7 @@
       "typ": "fynd",
       "varde": 3,
       "sort": "skatt",
+      "leder": true,
       "bestamd": "Grodkronan"
     },
     "stjarnskarva": {
