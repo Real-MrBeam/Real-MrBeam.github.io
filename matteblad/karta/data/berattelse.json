@@ -513,6 +513,7 @@
       "text": "En sten klar som en vattendroppe. Den glittrar fast det är mörkt.",
       "typ": "fynd",
       "varde": 4,
+      "sort": "skatt",
       "bestamd": "Glitterstenen"
     },
     "silvermynt": {
@@ -520,6 +521,7 @@
       "text": "Ett nött silvermynt med en krona på ena sidan. Ingen vet vem som tappade det.",
       "typ": "fynd",
       "varde": 4,
+      "sort": "skatt",
       "bestamd": "Det gamla silvermyntet"
     },
     "sjoparla": {
@@ -527,6 +529,7 @@
       "text": "En blank pärla från sjön, stor som en ärta.",
       "typ": "fynd",
       "varde": 5,
+      "sort": "skatt",
       "bestamd": "Sjöpärlan"
     },
     "guldfjader": {
@@ -534,6 +537,7 @@
       "text": "En fjäder som skimrar i blått och guld.",
       "typ": "fynd",
       "varde": 6,
+      "sort": "skatt",
       "bestamd": "Den gyllene fjädern"
     },
     "stjarnkristall": {
@@ -541,6 +545,7 @@
       "text": "En liten kristall formad som en stjärna. Kanske föll den från himlen.",
       "typ": "fynd",
       "varde": 5,
+      "sort": "skatt",
       "bestamd": "Stjärnkristallen"
     },
     "kopparkanna": {
@@ -548,6 +553,7 @@
       "text": "En gammal kanna av koppar, tung och blank under dammet.",
       "typ": "fynd",
       "varde": 6,
+      "sort": "skatt",
       "bestamd": "Kopparkannan"
     },
     "guldring": {
@@ -555,6 +561,7 @@
       "text": "En ring av guld som har legat gömd sedan stjärnorna föll.",
       "typ": "fynd",
       "varde": 8,
+      "sort": "skatt",
       "bestamd": "Guldringen"
     },
     "stovel": {
@@ -569,6 +576,7 @@
       "text": "En stor, rostig nyckel. Vad den går till vet ingen.",
       "typ": "fynd",
       "varde": 2,
+      "sort": "skrot",
       "bestamd": "Den rostiga nyckeln"
     },
     "metspo": {
@@ -621,6 +629,7 @@
       "text": "En rostig burk, tom så när som på ett litet räkdjur som simmar runt i den.",
       "typ": "fynd",
       "varde": 1,
+      "sort": "skrot",
       "bestamd": "Konservburken"
     },
     "glasflaska": {
@@ -628,6 +637,7 @@
       "text": "En grön glasflaska utan kork. Den tutar dovt som en mistlur när man blåser i den.",
       "typ": "fynd",
       "varde": 1,
+      "sort": "skrot",
       "bestamd": "Glasflaskan"
     },
     "drakfjall": {
@@ -635,6 +645,7 @@
       "text": "Ett litet varmt fjäll som skimrar i rött och guld.",
       "typ": "fynd",
       "varde": 5,
+      "sort": "skatt",
       "bestamd": "Drakfjället"
     },
     "flaskat": {
@@ -647,6 +658,7 @@
       "text": "En hästsko av silver, blank som bäckvatten.",
       "typ": "fynd",
       "varde": 6,
+      "sort": "skatt",
       "bestamd": "Silverhästskon"
     },
     "flojt": {
@@ -673,6 +685,7 @@
       "text": "En blå glaskula med en liten stjärna inuti.",
       "typ": "fynd",
       "varde": 2,
+      "sort": "skatt",
       "bestamd": "Den blå glaskulan"
     },
     "bjallra": {
@@ -680,6 +693,7 @@
       "text": "En liten mässingsbjällra som plingar när man skakar den.",
       "typ": "fynd",
       "varde": 3,
+      "sort": "skatt",
       "bestamd": "Kvarnbjällran"
     },
     "eldflugor": {
@@ -693,6 +707,7 @@
       "text": "En glödande kolbit från Ihåliga eken. Den slocknar aldrig helt.",
       "typ": "fynd",
       "varde": 3,
+      "sort": "skatt",
       "bestamd": "Det glödande kolet"
     },
     "daggparla": {
@@ -700,6 +715,7 @@
       "text": "En droppe dagg som har stelnat till en liten pärla i månljuset.",
       "typ": "fynd",
       "varde": 2,
+      "sort": "skatt",
       "bestamd": "Daggpärlan"
     },
     "manort": {
@@ -707,6 +723,8 @@
       "text": "En knippa grå örter som Vira har torkat i månljus. De luktar regn.",
       "typ": "fynd",
       "varde": 3,
+      "sort": "skatt",
+      "leder": true,
       "bestamd": "Den torkade månörten"
     },
     "mask": {
@@ -784,6 +802,7 @@
       "text": "En bit av en grå kappa som har fastnat på en sten. Den luktar regn.",
       "typ": "fynd",
       "varde": 2,
+      "sort": "skrot",
       "rykte": "En bit av Gråskuggans kappa satt fast i den gamla gruvan under bergen.",
       "bestamd": "Den grå tygbiten"
     },
@@ -792,6 +811,7 @@
       "text": "En vit, rund sten som har vuxit droppe för droppe i gruvans vatten. Sedan växte en kristall runt den.",
       "typ": "fynd",
       "varde": 4,
+      "sort": "skatt",
       "bestamd": "Grottpärlan"
     },
     "forstenad": {
@@ -799,6 +819,7 @@
       "text": "En snäcka som blev sten för tusentals år sedan. Kristallen hade vuxit runt den som is runt ett löv.",
       "typ": "fynd",
       "varde": 4,
+      "sort": "skatt",
       "bestamd": "Den förstenade snäckan"
     },
     "kompass": {
@@ -806,6 +827,7 @@
       "text": "En gammal kompass i mässing, repig efter många år på sjön. Glaset är immigt, men nålen hittar alltid norr.",
       "typ": "fynd",
       "varde": 3,
+      "sort": "skatt",
       "bestamd": "Kompassen"
     },
     "brantrep": {
@@ -813,6 +835,7 @@
       "text": "En bit av Stjärnsvalans förtöjningsrep. Ena änden är svart och bränd.",
       "typ": "fynd",
       "varde": 1,
+      "sort": "skrot",
       "rykte": "Repet slets aldrig av. Gråskuggan brände av det och rodde ut till skeppet.",
       "bestamd": "Den brända repbiten"
     },
@@ -821,6 +844,7 @@
       "text": "En liten guldkrona, lagom stor för en groda. Den är lite slemmig.",
       "typ": "fynd",
       "varde": 3,
+      "sort": "skatt",
       "bestamd": "Grodkronan"
     },
     "stjarnskarva": {
@@ -828,6 +852,7 @@
       "text": "En liten skärva som fortfarande glimmar. Den föll med stjärnregnet över Ängen.",
       "typ": "fynd",
       "varde": 4,
+      "sort": "skatt",
       "bestamd": "Stjärnskärvan"
     },
     "flaskpost": {
@@ -835,6 +860,7 @@
       "text": "Ett brev i en flaska. Det mesta har bleknat bort, men längst ner står det: Stjärnsvalan.",
       "typ": "fynd",
       "varde": 2,
+      "sort": "skrot",
       "rykte": "Någon har skrivit ett brev om Stjärnsvalan och kastat det i sjön.",
       "bestamd": "Flaskposten"
     },
@@ -843,6 +869,8 @@
       "text": "En sträng som har lossnat från en fiol. Den klingar när vinden tar i den.",
       "typ": "fynd",
       "varde": 2,
+      "sort": "skatt",
+      "leder": true,
       "bestamd": "Fiolsträngen"
     },
     "hackhuvud": {
@@ -850,6 +878,7 @@
       "text": "Ett gammalt hackhuvud, brunt av rost, från tiden då man bröt malm i gruvan.",
       "typ": "fynd",
       "varde": 2,
+      "sort": "skrot",
       "bestamd": "Det rostiga hackhuvudet",
       "rykte": "Ett hackhuvud utan skaft gör ingen nytta. Den som arbetar med trä har säkert ett skaft över."
     },
@@ -863,6 +892,7 @@
       "text": "En åra som har gått av på mitten, grå av ålder. Vems båt var den från?",
       "typ": "fynd",
       "varde": 1,
+      "sort": "skrot",
       "bestamd": "Den avbrutna åran"
     },
     "fiskmedalj_brons": {
@@ -885,6 +915,8 @@
       "text": "En gammal karta över ett land långt bortom Sjöviken. I hörnet står ett namn du aldrig har hört: Strac.",
       "typ": "fynd",
       "varde": 4,
+      "sort": "skatt",
+      "leder": true,
       "bestamd": "Den gamla kartan"
     },
     "vaktarmarke": {
@@ -892,6 +924,8 @@
       "text": "En liten silverstjärna med ett öga. Stella fäste den på din jacka. Visa den aldrig på dagen.",
       "typ": "fynd",
       "varde": 3,
+      "sort": "skatt",
+      "leder": true,
       "bestamd": "Stjärnväktarnas märke"
     },
     "kristallkrona": {

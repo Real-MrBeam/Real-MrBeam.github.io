@@ -2676,11 +2676,36 @@ const KAT = {
   agn: { namn: 'Agn', ico: sprite(["........", "pp......", "ppp...pp", ".ppp.ppp", "..ppppp.", "...ppp..", "........", "........"], { p:'#f6757a' }) },
   lockbete: { namn: 'Lockbeten', ico: sprite(["........", "..oooo..", ".owwwwo.", ".oyyyyo.", ".oyYyyo.", ".oyyyyo.", "..oooo..", "........"], { o:'#8b5a3c', w:'#ead4aa', y:'#feae34', Y:'#fee761' }) },
   klader: { namn: 'Kläder', ico: sprite(["........", "...yy...", "..yyyy..", "..yyyy..", "..RRRR..", "yyyyyyyy", ".yyyyyy.", "........"], { y:'#f4d27a', R:'#e43b44' }) },
-  fynd: { namn: 'Fynd', ico: sprite(["........", ".cccccc.", "cwCccCcc", "cCccccCc", ".cCccCc.", "..cCCc..", "...cc...", "........"], { c:'#2ce8f5', C:'#0e5cae', w:'#ffffff' }) },
+  // Finds come in three sorts (Peter 2026-12-01): a magnifying glass while a find can still be used for something, and when
+  // it only can be sold the sort it has in the data (sort): Skatter, the blue stone all finds had before, or Skrot, a rusty can
+  fynd: { namn: 'Fynd', ico: sprite([".gggg...", "gwlllg..", "glllLg..", "gllLLg..", ".gggg...", "....hh..", ".....hh.", "......hh"], { g:'#feae34', w:'#ffffff', l:'#c0cbdc', L:'#8b9bb4', h:'#8b5a3c' }) },
+  skatt: { namn: 'Skatter', ico: sprite(["........", ".cccccc.", "cwCccCcc", "cCccccCc", ".cCccCc.", "..cCCc..", "...cc...", "........"], { c:'#2ce8f5', C:'#0e5cae', w:'#ffffff' }) },
+  skrot: { namn: 'Skrot', ico: sprite(["tt......", ".tt.....", ".mtmmmm.", ".rRrrrd.", "..Rrkrd.", ".rRrrkd.", ".rRkrrd.", ".mmmmmm."], { t:'#c0cbdc', m:'#5a6988', r:'#d77643', R:'#e4a672', d:'#733e39', k:'#be4a2f' }) },
 };
 KAT.medalj = { namn: 'Medaljer', ico: sprite(["bb....bb", ".bb..bb.", "..bbbb..", "..oooo..", ".oYYyyo.", ".oYyyko.", ".oyykko.", "..oooo.."], { b:'#0e5cae', o:'#733e39', y:'#feae34', Y:'#fee761', k:'#f77622' }) };
-const KAT_ORDER = ['sarskilt', 'medalj', 'redskap', 'agn', 'lockbete', 'klader', 'fynd'];
-const katOf = id => SPECIAL.includes(id) ? 'sarskilt' : SAKER[id].typ === 'lock' ? 'lockbete' : SAKER[id].typ === 'verktyg' ? 'redskap' : SAKER[id].typ;
+const KAT_ORDER = ['sarskilt', 'medalj', 'redskap', 'agn', 'lockbete', 'klader', 'fynd', 'skatt', 'skrot'];
+// The adventure steps where a find opens a choice (fyndVal), as the stop each one belongs to: a find there is still useful
+// until that adventure has been played
+let FYND_VAL = null;
+const fyndValStops = () => FYND_VAL || (FYND_VAL = [
+  ...Object.entries(STOPP).map(([id, s]) => [id, s.aventyr]), ...Object.entries(NATTSTOPP).map(([id, s]) => ['natt:' + id, s.aventyr]),
+  ...Object.entries(BANOR).flatMap(([lid, d]) => Object.entries(d.aventyr || {}).map(([ch, a]) => [`bana:${lid}:${ch}`, a.aventyr])),
+].flatMap(([key, ad]) => Object.values((ad && ad.steg) || {}).filter(st => st.fyndVal).map(st => [key, st.fyndVal.fynd])));
+// A find leads to something while the plan saves it for later (leder), its rumour is open, a fisherman or a shop still swaps
+// it, Vira swaps it for bait, someone who has built or can still build swaps it, an adventure not yet played has a choice for
+// it, the star well has no star yet, or the shaft can still be fitted
+function fyndLeder(id){
+  const s = SAKER[id];
+  if (s.leder || (s.rykte && !rumorSolved('sak:' + id))) return true;
+  if ([...Object.keys(FISKE.platser), ...Object.keys(BUTIKER)].map(LAN).some(L => L && L.fynd === id && !S.saker.includes(L.ger))) return true;
+  if (VIRA && Object.values(VIRA.agn).some(o => o.byt === id)) return true;
+  if (PLOTS.some(p => BYGG[p.bygg] && (BYGG[p.bygg].val || []).some(v => v.byte && v.byte.fynd === id && !S.bytt[p.id] && (!S.built[p.id] || S.valda[p.id] === v.id)))) return true;
+  if (fyndValStops().some(([key, f]) => f === id && !S.stopp[key])) return true;
+  if (!S.brunnen && Object.values(BANOR).some(d => d.brunn && d.brunn.stjarnfynd.includes(id))) return true;
+  return !!SKAFT && SKAFT.har === id && !S.saker.includes(SKAFT.ger) && (!S.built[SKAFT.tomt] || !!SKAFT.val[S.valda[SKAFT.tomt]]);
+}
+const katOf = id => SPECIAL.includes(id) ? 'sarskilt' : SAKER[id].typ === 'lock' ? 'lockbete' : SAKER[id].typ === 'verktyg' ? 'redskap'
+  : SAKER[id].typ === 'fynd' ? (fyndLeder(id) ? 'fynd' : SAKER[id].sort) : SAKER[id].typ;
 let KAT_URL = null;
 const katIcon = k => { if (!KAT_URL) KAT_URL = Object.fromEntries(Object.entries(KAT).map(([key, v]) => [key, iconURL(v.ico, 3)])); return KAT_URL[k]; };
 // Rumours: the hints that used to be in the texts of things. A thing's rumour (saker rykte) is heard when he gets it, a place's
