@@ -82,7 +82,7 @@
       "namn": "Södra bron",
       "text": "En bro över älven där strömmen går lugn. Ett bra ställe att fiska på.",
       "rykte": "Under Södra bron står abborrarna i stim, och längre ner lurar gäddan.",
-      "natt": "Bron är bara en svart skugga över älven. Under den lyser det grönt i leran."
+      "natt": "Bron är bara en svart skugga över älven. Långt nere i vattnet glittrar något, som fjäll."
     },
     "norrabron": {
       "namn": "Forsstranden",
@@ -723,7 +723,8 @@
       "typ": "fynd",
       "varde": 2,
       "sort": "skatt",
-      "bestamd": "Daggpärlan"
+      "bestamd": "Daggpärlan",
+      "leder": true
     },
     "manort": {
       "namn": "Torkad månört",
@@ -979,11 +980,6 @@
       "plats": "ben",
       "varde": 3
     },
-    "lyskristall": {
-      "namn": "Lyskristall",
-      "text": "En bit av den jättelika kristallen. Den lyser klart och blått, längre in i mörkret än lyktan.",
-      "typ": "verktyg"
-    },
     "spade": {
       "namn": "Spade",
       "text": "En gammal spade med blankslitet skaft och torkad jord kvar på bladet.",
@@ -1002,6 +998,27 @@
       "typ": "klader",
       "plats": "kropp",
       "varde": 3
+    },
+    "kristallmantel": {
+      "namn": "Kristallmantel",
+      "text": "En mantel av tunt, blått kristalltyg som klirrar svagt när den fladdrar. Kanten glittrar vit.",
+      "typ": "klader",
+      "plats": "rygg",
+      "varde": 5
+    },
+    "kristallskor": {
+      "namn": "Kristallskor",
+      "text": "Ett par skor av blå kristall. De är lätta som fjädrar och klingar lite för varje steg.",
+      "typ": "klader",
+      "plats": "fotter",
+      "varde": 5
+    },
+    "kristallrustning": {
+      "namn": "Kristallrustning",
+      "text": "En rustning av små blå kristallfjäll som sitter tätt som på en fisk. Den väger nästan ingenting.",
+      "typ": "klader",
+      "plats": "kropp",
+      "varde": 5
     }
   },
   "bygg": {
@@ -2030,7 +2047,7 @@
               {
                 "label": "Behåll lysmaskarna",
                 "kostnad": 0,
-                "text": "Du stoppar asken i fickan. Lysmaskar är bra agn när vattnet är mörkt.",
+                "text": "Du stoppar asken i fickan. Lysmaskar sägs vara ett bra lockbete där vattnet är mörkt.",
                 "till": {
                   "agn": "lysmask"
                 }
@@ -2410,7 +2427,7 @@
             "t": "Snäckorna glimmar när du håller dem mot ljuset. Det sägs att djuren i djupet älskar dem.",
             "val": [
               {
-                "label": "Spara snäckorna som agn",
+                "label": "Spara snäckorna som lockbete",
                 "kostnad": 0,
                 "text": "Du lägger snäckorna i en liten påse och knyter igen den.",
                 "till": {
@@ -3284,8 +3301,7 @@
       "agn": [
         "lykta",
         "flaskat",
-        "eldflugor",
-        "lyskristall"
+        "eldflugor"
       ],
       "rubrik": "Ett blått sken fladdrar över ängen",
       "knapp": "Håll upp något som lyser",
@@ -3849,90 +3865,6 @@
         }
       }
     },
-    "sodrabron": {
-      "rubrik": "Det lyser grönt under bron",
-      "knapp": "Klättra ner under bron",
-      "aventyr": {
-        "start": "a",
-        "steg": {
-          "a": {
-            "t": "Under bron är det mörkt och rått, och det luktar gyttja. I leran längs kanten lyser små gröna prickar som rör sig.",
-            "val": [
-              {
-                "label": "Titta närmare på prickarna",
-                "kostnad": 0,
-                "text": "Du sätter dig på huk i leran.",
-                "till": "b"
-              },
-              {
-                "label": "Lyssna på vattnet",
-                "kostnad": 0,
-                "text": "Strömmen porlar runt brostöden.",
-                "till": "c"
-              }
-            ]
-          },
-          "b": {
-            "t": "Det är lysmaskar. De kryper långsamt genom leran och lyser som stjärnor som har fallit för djupt.",
-            "val": [
-              {
-                "label": "Samla några i en näve mossa",
-                "kostnad": 0,
-                "text": "Lysmaskarna kryper in i mossan och lyser grönt mellan dina fingrar.",
-                "till": {
-                  "agn": "lysmask"
-                }
-              },
-              {
-                "label": "Gräv där de är flest",
-                "kostnad": 0,
-                "text": "Ju djupare du gräver, desto fler lysmaskar.",
-                "till": "d"
-              }
-            ]
-          },
-          "c": {
-            "t": "Långt nere i det svarta vattnet glittrar något. Det ser ut som fjäll, men när du lutar dig fram är det borta.",
-            "val": [
-              {
-                "label": "Leta efter något som lyser",
-                "kostnad": 0,
-                "text": "Bakom dig, i leran, lyser det grönt.",
-                "till": "b"
-              },
-              {
-                "label": "Gräv i leran vid brostödet",
-                "kostnad": 0,
-                "text": "Leran är kall och sluter sig om fingrarna.",
-                "till": "d"
-              }
-            ]
-          },
-          "d": {
-            "t": "Under leran ligger något hårt och blankt. Runt det kryper fler lysmaskar än du kan räkna.",
-            "val": [
-              {
-                "label": "Gräv fram det",
-                "kostnad": 0,
-                "text": "Det är en gammal glasflaska. Lysmaskarna kryper in i den, och nu lyser hela flaskan grönt.",
-                "till": {
-                  "agn": "lysmask",
-                  "extra": "glasflaska"
-                }
-              },
-              {
-                "label": "Låt det ligga, ta maskarna",
-                "kostnad": 0,
-                "text": "Du fyller fickan med lysmaskar. De lyser grönt genom tyget.",
-                "till": {
-                  "agn": "lysmask"
-                }
-              }
-            ]
-          }
-        }
-      }
-    },
     "bakom": {
       "rubrik": "En roddbåt på stranden",
       "knapp": "Smyg närmare",
@@ -4123,12 +4055,10 @@
     "knapp": "Prata med Vira",
     "hej": "Kommer du för månbetet? Jag rullar det av månört och mjöl, i månens sken.",
     "tack": "Här. Lägg det på kroken när månen är uppe.",
-    "tackByt": "En daggpärla, stelnad i månljus. Den gör kulorna blankare än någonsin.",
     "agn": {
       "manbete": {
         "pris": 3,
-        "antal": 5,
-        "byt": "daggparla"
+        "antal": 5
       }
     }
   },

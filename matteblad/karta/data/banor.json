@@ -21,7 +21,7 @@
       "#######..R.r######....###########...####",
       "####.....R..s.##.k...q.k#########...####",
       "####.s...R............~~#########PPP####",
-      "###r.....RRRRRRRRRRRRR.~#########PPP####",
+      "###r.....RRRRRRRRRRRRRL~#########PPP####",
       "###.b....R....##q.q....................#",
       "####.....R.s.r####....########.s.....q.#",
       "########.R.####################.....r.##",
@@ -104,6 +104,12 @@
         0.3,
         "90,170,255",
         "kristall"
+      ],
+      "L": [
+        1.5,
+        0.55,
+        "120,255,140",
+        "mask"
       ]
     },
     "saker": {
@@ -178,6 +184,75 @@
           }
         },
         "syns": "olm"
+      },
+      "L": {
+        "rubrik": "Det lyser grönt i leran",
+        "knapp": "Gå närmare",
+        "aventyr": {
+          "start": "a",
+          "steg": {
+            "a": {
+              "t": "Vid den lilla pölen är det rått, och det luktar gyttja. I leran längs kanten lyser små gröna prickar som rör sig.",
+              "val": [
+                {
+                  "label": "Titta närmare på prickarna",
+                  "kostnad": 0,
+                  "text": "Du sätter dig på huk i leran.",
+                  "till": "b"
+                },
+                {
+                  "label": "Lyssna på vattnet",
+                  "kostnad": 0,
+                  "text": "Det droppar från taket ner i pölen. Plopp. Plopp.",
+                  "till": "c"
+                }
+              ]
+            },
+            "b": {
+              "t": "Det är lysmaskar. De kryper långsamt genom leran och lyser som stjärnor som har fallit för djupt.",
+              "val": [
+                {
+                  "label": "Samla några i en näve mossa",
+                  "kostnad": 0,
+                  "text": "Du river loss lite fuktig mossa från väggen. Lysmaskarna kryper in i den och lyser grönt mellan dina fingrar.",
+                  "till": {
+                    "agn": "lysmask"
+                  }
+                },
+                {
+                  "label": "Fyll fickan",
+                  "kostnad": 0,
+                  "text": "Du fyller fickan med lysmaskar. De lyser grönt genom tyget.",
+                  "till": {
+                    "agn": "lysmask"
+                  }
+                }
+              ]
+            },
+            "c": {
+              "t": "Där dropparna slår ner lyser det grönt. Några gröna maskar har ramlat i och slingrar sig mot kanten.",
+              "val": [
+                {
+                  "label": "Fiska upp dem med handen",
+                  "kostnad": 0,
+                  "text": "Vattnet är iskallt, men du får upp dem. Det är lysmaskar, och bland dem ligger ett gammalt silvermynt som någon i gruvan måste ha tappat för länge sedan.",
+                  "till": {
+                    "agn": "lysmask",
+                    "extra": "silvermynt"
+                  }
+                },
+                {
+                  "label": "Plocka dem från leran",
+                  "kostnad": 0,
+                  "text": "Du låter dem i vattnet vara och plockar lysmaskarna som kryper i leran i stället. De är kalla och kittlas i handen.",
+                  "till": {
+                    "agn": "lysmask"
+                  }
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "texter": {
@@ -209,7 +284,9 @@
       "hackatTom": "Kristallen spricker med en ljus smäll, och skärvorna regnar ner på stengolvet. Inuti fanns bara mer kristall.",
       "hackatFynd": "Kristallen spricker med en ljus smäll. Bland skärvorna på golvet ligger något som har suttit inneslutet i den.",
       "rosaKnapp": "Hacka i de rosa kristallerna",
-      "rosa": "Hackan studsar så att det sjunger i armarna. Inte en skråma. De rosa kristallerna är för hårda."
+      "rosa": "Hackan studsar så att det sjunger i armarna. Inte en skråma. De rosa kristallerna är för hårda.",
+      "L": "I leran vid den lilla pölen lyser det grönt.",
+      "LKlar": "Leran vid den lilla pölen är mörk och stilla. Inte en enda lysmask är kvar."
     },
     "hinder": "kqsrtPfm",
     "rals": "R",
@@ -226,28 +303,30 @@
       "rubrik": "En liten pool framför en jättelik kristall",
       "knapp": "Släpp något i vattnet",
       "text": "En liten pool, så stilla och klar att du ser varje sten på botten. Bakom den reser sig en jättelik kristall, och på toppen sitter en kristall formad som en stjärna.",
-      "textEfter": "Poolen ligger stilla och klar. Den jättelika kristallen lyser svagt, och toppen är tom där stjärnan satt.",
+      "textEfter": "Där poolen var ligger nu blank kristall som du kan gå på. Den jättelika kristallen lyser svagt, och toppen är tom där stjärnan satt.",
       "fraga": "Vad vill du släppa i vattnet?",
       "inget": "Du har inget med stjärnkraft att släppa i vattnet.",
       "stjarnfynd": [
         "stjarnkristall",
         "stjarnskarva",
         "glaskula",
-        "glittersten",
-        "daggparla"
+        "glittersten"
       ],
-      "ger": [
-        "kristallkrona",
-        "lyskristall"
-      ],
+      "pris": {
+        "stjarnskarva": "kristallkrona",
+        "glittersten": "kristallmantel",
+        "glaskula": "kristallskor",
+        "stjarnkristall": "kristallrustning"
+      },
       "steg": [
-        "{namn} sjunker långsamt och fyller hela poolen med ljus. Ljuset glider över till den jättelika kristallen, och dess nedersta del börjar glöda. Något klirrar mot stenen vid din fot.",
-        "Ljuset kryper upp till kristallens mitt. En liten bit lossnar och faller ner i din hand. Den lyser klart och blått.",
+        "{namn} sjunker i poolen. Vattnet blir vitt som mjölk och stelnar sedan till blank, hård kristall.",
+        "Ljuset stiger i den jättelika kristallen, nerifrån och upp, som när någon fyller ett glas.",
         "Ljuset når toppen. Stjärnans fem spetsar tänds en i taget, med var sin klockton.",
         "Stjärnan lossnar från kristallen och stiger sakta rakt upp genom berget."
       ],
       "landat": "Långt borta stannar ljuset och svävar ovanför det smala stentornet mellan sjön och älven. Från och med nu heter det Ruintornet.",
-      "tillbaka": "Tillbaka i gruvan"
+      "tillbaka": "Tillbaka i gruvan",
+      "textPris": "Där poolen var ligger nu blank kristall, och mitt på den ligger något och glittrar."
     },
     "stora": {
       "f": [
