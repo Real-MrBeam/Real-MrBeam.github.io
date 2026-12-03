@@ -3409,8 +3409,9 @@ function drawJumps(now, L){
 const bites = fz => {
   const b = SAKER[fz.agn];
   if (b && b.typ === 'lock') return [];
-  // a fish can bite only on one bait (bara) and be rare (sallan), like Gammelgäddan (2026-10-25)
-  return catchList(fz).filter(id => !FISKE.fiskar[id].bara || FISKE.fiskar[id].bara === fz.agn)
+  // a fish can bite only on one bait (bara) and be rare (sallan), like Gammelgäddan (2026-10-25). A fish of its own kind
+  // (max, Gammelgäddan and Månkungen) never bites again once it is in the book (Peter 2026-12-03)
+  return catchList(fz).filter(id => (!FISKE.fiskar[id].bara || FISKE.fiskar[id].bara === fz.agn) && !(FISKE.fiskar[id].max && (S.fiskbok[id] || 0) >= FISKE.fiskar[id].max))
     .map(id => ({ id, w: (!b ? 1 : (b.nej || []).includes(id) ? 0 : (b.gillar || {})[id] || 1) * (FISKE.fiskar[id].sallan || 1) })).filter(e => e.w > 0);
 };
 const pickW = l => { let x = Math.random() * l.reduce((a, e) => a + e.w, 0); for (const e of l){ x -= e.w; if (x < 0) return e.id; } return l[l.length - 1].id; };
