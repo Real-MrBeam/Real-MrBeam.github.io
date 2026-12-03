@@ -235,10 +235,10 @@
                 {
                   "label": "Fiska upp dem med handen",
                   "kostnad": 0,
-                  "text": "Vattnet är iskallt, men du får upp dem. Det är lysmaskar, och bland dem ligger ett gammalt silvermynt som någon i gruvan måste ha tappat för länge sedan.",
+                  "text": "Vattnet är iskallt, men du får upp dem. Det är lysmaskar. Bland dem i handflatan ligger en liten vit pärla, och långt inne i den skimrar det grönt.",
                   "till": {
                     "agn": "lysmask",
-                    "extra": "silvermynt"
+                    "extra": "lysparla"
                   }
                 },
                 {

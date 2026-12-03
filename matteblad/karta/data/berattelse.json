@@ -986,7 +986,7 @@
       "typ": "verktyg"
     },
     "sydvast": {
-      "namn": "Sydväst",
+      "namn": "Gul sydväst",
       "text": "En gul regnhatt med brätte som är längre i nacken. Den luktar tjära och hav.",
       "typ": "klader",
       "plats": "huvud",
@@ -1019,6 +1019,15 @@
       "typ": "klader",
       "plats": "kropp",
       "varde": 5
+    },
+    "lysparla": {
+      "namn": "Lyspärla",
+      "text": "En liten vit pärla. Långt inne i den skimrar det grönt, som från en lysmask som har somnat.",
+      "typ": "fynd",
+      "varde": 3,
+      "sort": "skatt",
+      "bestamd": "Lyspärlan",
+      "leder": true
     }
   },
   "bygg": {
