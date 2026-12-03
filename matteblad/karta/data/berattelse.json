@@ -28,7 +28,12 @@
     "sjo": {
       "namn": "Sjöviken",
       "text": "En vik där vattnet ligger blankt och stilla. Vassen vajar längs stranden.",
-      "natt": "Ute på sjön glider ett blått ljus, närmare land än det brukar. Något ropar därute."
+      "natt": "Kyrktornets fönster lyser svagt rosa, och sjön ligger svart och stilla nedanför kyrkogården."
+    },
+    "kyrkogarden": {
+      "namn": "Kyrkogården",
+      "text": "Gamla gravstenar lutar åt alla håll i det höga gräset. Mossan har ätit upp de flesta namnen, och det luktar blöt jord.",
+      "natt": "Kyrktornets fönster lyser rosa över gravarna. Det är så tyst att du hör en uggla långt borta i skogen."
     },
     "fiske": {
       "namn": "Fiskeläget",
@@ -127,7 +132,7 @@
     "barsnaret|sjo": {
       "stjarnor": 8
     },
-    "sodrabron|fiske": {
+    "fiske|kvarnen": {
       "stjarnor": 12
     },
     "torn|slott": {
@@ -830,6 +835,7 @@
       "typ": "fynd",
       "varde": 3,
       "sort": "skatt",
+      "leder": true,
       "bestamd": "Kompassen"
     },
     "brantrep": {
@@ -977,6 +983,25 @@
       "namn": "Lyskristall",
       "text": "En bit av den jättelika kristallen. Den lyser klart och blått, längre in i mörkret än lyktan.",
       "typ": "verktyg"
+    },
+    "spade": {
+      "namn": "Spade",
+      "text": "En gammal spade med blankslitet skaft och torkad jord kvar på bladet.",
+      "typ": "verktyg"
+    },
+    "sydvast": {
+      "namn": "Sydväst",
+      "text": "En gul regnhatt med brätte som är längre i nacken. Den luktar tjära och hav.",
+      "typ": "klader",
+      "plats": "huvud",
+      "varde": 2
+    },
+    "fiskartroja": {
+      "namn": "Stickad fiskartröja",
+      "text": "En tjock tröja i oblekt ull. Den sticks lite i halsen men håller värmen även när den är blöt.",
+      "typ": "klader",
+      "plats": "kropp",
+      "varde": 3
     }
   },
   "bygg": {
@@ -1646,11 +1671,11 @@
       "text": "En liten vit salamander utan ögon, med fjäderlika rosa gälar vid huvudet. Den hittar fram i mörkret med känseln.",
       "hur": "Bodde i den svarta sjön i den gamla gruvan."
     },
-    "lom": {
-      "namn": "Lova",
-      "art": "Storlom",
-      "text": "En svart och vit fågel med röda ögon och vita rutor på ryggen. Den ropar långt och ensamt om nätterna, men inte när du är med.",
-      "hur": "Kom simmande från det blå ljuset på sjön en natt."
+    "zombie": {
+      "namn": "Mylla",
+      "art": "Zombie",
+      "text": "En snäll zombie med jord i håret och en kostym som har sett bättre dagar. Den tappar ett finger ibland, men sätter alltid tillbaka det.",
+      "hur": "Grävdes upp ur en grav på kyrkogården vid Sjöviken."
     },
     "get": {
       "namn": "Bjällra",
@@ -2522,6 +2547,82 @@
                 "till": {
                   "fynd": "stjarnkristall",
                   "stig": "getstigen"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kyrkogarden": {
+      "rubrik": "En arm sticker upp ur en grav",
+      "knapp": "Gå fram till graven",
+      "alltid": true,
+      "syns": "zombie",
+      "aventyr": {
+        "start": "a",
+        "steg": {
+          "a": {
+            "t": "Ur den mittersta graven sticker en arm upp, grön och mager, ända till armbågen. Den har ingen hand. På gravstenen bredvid sitter den gröna handen och trummar otåligt med fingrarna. Jorden runt armen är hårt packad.",
+            "val": [
+              {
+                "label": "Gräv upp graven",
+                "kostnad": 0,
+                "kraver": [
+                  "spade"
+                ],
+                "text": "Du sätter spaden i jorden. Först är den hård som sten, sedan lös och mörk. Armen vinkar ivrigt medan du gräver, och handen hoppar upp och ner på gravstenen.",
+                "till": "c"
+              },
+              {
+                "label": "Dra i armen",
+                "kostnad": 0,
+                "text": "Du tar tag i armen och drar så hårt du kan. Den sitter fast som en gammal rot. Handen på gravstenen skakar på sig, pekar på dig och gör en grävande rörelse.",
+                "till": "b"
+              }
+            ]
+          },
+          "b": {
+            "t": "Armen sjunker ihop och väntar. Handen pekar envist på jorden och sedan bort mot älven, som om den vet var det finns något att gräva med.",
+            "val": [
+              {
+                "label": "Gräv försiktigt runt armen",
+                "kostnad": 0,
+                "kraver": [
+                  "spade"
+                ],
+                "text": "Du gräver försiktigt runt armen, spadtag för spadtag. Jorden släpper till slut, och armen börjar röra på sig.",
+                "till": "c"
+              },
+              {
+                "label": "Gräv fort och djupt",
+                "kostnad": 0,
+                "kraver": [
+                  "spade"
+                ],
+                "text": "Du gräver så att jorden yr. Handen håller för ögonen, om den nu har några. Efter en stund rör sig något därnere.",
+                "till": "c"
+              }
+            ]
+          },
+          "c": {
+            "t": "Till slut sitter någon i graven och blinkar mot dig. Grön i ansiktet, med jord i håret och en kostym som har sett bättre dagar. Handen hoppar upp på axeln, kryper ner längs armen och skruvar fast sig där den ska sitta. Det säger klick. Stjärnorna som föll den natten måste ha väckt något här nere.",
+            "val": [
+              {
+                "label": "Hjälp den upp",
+                "kostnad": 0,
+                "text": "Du tar den i handen och drar. Den kliver upp, borstar av sig jorden och bugar djupt. Ett finger trillar av och sätts snabbt tillbaka. Ur kavajfickan plockar den ett gammalt silvermynt och ger dig det som tack. Den får heta Mylla.",
+                "till": {
+                  "djur": "zombie",
+                  "extra": "silvermynt"
+                }
+              },
+              {
+                "label": "Backa ett steg",
+                "kostnad": 0,
+                "text": "Du backar. Den tittar ledset på dig, sedan på spaden, och nickar tacksamt. Den kravlar upp av egen kraft och ställer sig bakom dig, som om den alltid har hört till dig. Den får heta Mylla.",
+                "till": {
+                  "djur": "zombie"
                 }
               }
             ]
@@ -3679,93 +3780,71 @@
       }
     },
     "sjo": {
-      "rubrik": "Ett blått ljus långt ute på sjön",
-      "knapp": "Gå ner till vattnet",
+      "rubrik": "Något grönt vid kyrkogårdens staket",
+      "knapp": "Gå närmare",
       "aventyr": {
         "start": "a",
         "steg": {
           "a": {
-            "t": "Långt ute på sjön lyser ett blått ljus, högt som en lykta i en mast. Ett skepp. Det kommer aldrig närmare land än så, och ingen vet vem som seglar det. Över vattnet hörs ett långt, sorgset rop.",
+            "t": "Kyrktornets fönster lyser svagt rosa över gravarna. Uppe på staketet sitter en hand. Bara en hand, utan arm, grön och skrynklig som ett gammalt äpple. Den vinkar åt dig.",
             "val": [
               {
-                "label": "Ropa tillbaka",
+                "label": "Vinka tillbaka",
                 "kostnad": 0,
-                "text": "Du ropar så högt du kan. Någonstans i mörkret ropar det tillbaka.",
+                "text": "Du lyfter handen och vinkar. Den gröna handen blir alldeles till sig. Den trummar med fingrarna mot staketet, hoppar ner i gräset och springer några steg på fingertopparna. Sedan stannar den och väntar.",
                 "till": "b"
               },
               {
-                "label": "Vänta vid strandkanten",
+                "label": "Smyg närmare",
                 "kostnad": 0,
-                "text": "Du står alldeles stilla. Det blå ljuset glider sakta längs andra stranden utan att komma närmare.",
+                "text": "Gräset är blött av dagg, och dina skor blir kalla. Du är nästan framme när handen vänder sig mot dig, som om den har ögon någonstans. På ringfingret blänker en gammal guldring.",
                 "till": "c"
               }
             ]
           },
           "b": {
-            "t": "Ur mörkret simmar en svart och vit fågel mot dig. Den har röda ögon och vita rutor på ryggen, och den kommer från samma håll som ljuset.",
+            "t": "Handen pilar längs staketet och stannar där några brädor har ruttnat bort. Genom glipan går en smal stig ner mellan gravarna. Handen pekar, först på stigen och sedan på dig.",
             "val": [
               {
-                "label": "Sätt dig på huk vid vattnet",
+                "label": "Följ efter handen",
                 "kostnad": 0,
-                "text": "Fågeln kliver upp på stranden och lägger sig vid dina fötter. Den ropar igen, men nu låter det som ett löfte. Den får heta Lova.",
+                "text": "Du kryper genom glipan. Handen kilar före genom det höga gräset och försvinner in bland gravstenarna. Långt därinne knackar det tre gånger mot sten.",
                 "till": {
-                  "djur": "lom"
+                  "stig": "kyrkogarden"
                 }
               },
               {
-                "label": "Vada ut och möt den",
+                "label": "Fråga vad den vill",
                 "kostnad": 0,
-                "text": "Vattnet är kallt. Fågeln simmar ett varv runt dig och sedan en bit ut, mot det blå ljuset, som om den vill visa dig något.",
-                "till": "d"
+                "text": "Handen kan inte svara. Den knyter sig, pekar ner i marken och gör en grävande rörelse, om och om igen. Sedan drar den av sig guldringen, trycker den i din hand som betalning i förskott och kilar iväg ner mot gravarna.",
+                "till": {
+                  "fynd": "guldring",
+                  "stig": "kyrkogarden"
+                }
               }
             ]
           },
           "c": {
-            "t": "Skeppet är bara en mörk skugga under det blå ljuset. Vid rodret står någon, men det är för långt bort för att se vem. Sedan slocknar ljuset, och skuggan är borta.",
+            "t": "Ringen är tung och gammal, och på insidan står något ingraverat som inte går att läsa i mörkret. Bakom handen har några brädor i staketet ruttnat bort. Genom glipan går en smal stig ner mellan gravarna.",
             "val": [
               {
-                "label": "Spana ut över sjön",
+                "label": "Peka på ringen",
                 "kostnad": 0,
-                "text": "Du kisar ut i mörkret. Till slut tänds ljuset igen, ännu längre bort. Närmare stranden plaskar det till i vattnet.",
-                "till": "b"
+                "text": "Handen knyter sig hastigt och gömmer ringen bakom tummen. Den verkar sårad. Efter en stund pekar den ändå mot glipan i staketet och kilar iväg ner mot gravarna.",
+                "till": {
+                  "stig": "kyrkogarden"
+                }
               },
               {
-                "label": "Leta efter det som ropade",
+                "label": "Skaka hand",
                 "kostnad": 0,
-                "text": "Ropet kommer från vattnet, mycket närmare än skeppet.",
-                "till": "b"
+                "text": "Du tar försiktigt handen i din. Den är kall och torr och skakar din hand länge och ordentligt. När den släpper ligger guldringen kvar i din handflata. Handen pekar ner mot gravarna och kilar iväg längs stigen.",
+                "till": {
+                  "fynd": "guldring",
+                  "stig": "kyrkogarden"
+                }
               }
             ]
-          },
-          "d": {
-            "t": "Fågeln flyter stilla en bit ut och tittar på dig. Längst bort på sjön glimmar det blå ljuset. Vid dina fötter blänker något i strandkanten.",
-            "val": [
-              {
-                "label": "Räck ut handen mot fågeln",
-                "kostnad": 0,
-                "text": "Fågeln simmar fram och hoppar upp i dina händer. Den är blöt och varm och ropar lågt, som ett löfte. Den får heta Lova.",
-                "till": {
-                  "djur": "lom"
-                }
-              },
-              {
-                "label": "Plocka upp det som blänker",
-                "kostnad": 0,
-                "text": "Det är en guldring, kall av sjövattnet. När du reser dig har fågeln simmat ut i mörkret, mot det blå ljuset.",
-                "till": {
-                  "fynd": "guldring"
-                }
-              }
-            ],
-            "fyndVal": {
-              "fynd": "kompass",
-              "label": "Pejla ljuset med kompassen",
-              "text": "Du lägger kompassen platt i handen och siktar mot det blå ljuset. Nålen darrar och stannar. Nordost. Ljuset slocknar och tänds igen, och varje gång ligger det lite närmare berget. Där finns ingen hamn, bara branta klippor. Vart är skeppet på väg? Fågeln simmar fram och lämnar en sjöpärla vid dina fötter. Sedan kliver den upp på stranden och sätter sig bredvid dig. Den får heta Lova.",
-              "till": {
-                "djur": "lom",
-                "extra": "sjoparla"
-              }
-            }
           }
         }
       }
@@ -4461,6 +4540,10 @@
     "getstigen": {
       "namn": "Getstigen",
       "hittade": "Getstigen över berget syns nu på kartan."
+    },
+    "kyrkogarden": {
+      "namn": "Stigen till kyrkogården",
+      "hittade": "En smal stig ner till kyrkogården syns nu på kartan."
     }
   },
   "bjallra": {
@@ -4493,5 +4576,31 @@
         ]
       }
     }
+  },
+  "nisse": {
+    "person": "nisse",
+    "plats": "fiske",
+    "rubrik": "Nisse lagar nät på bryggan",
+    "knapp": "Prata med Nisse",
+    "rubrikNatt": "Näten hänger på tork",
+    "stangt": "Bryggan är tom. Nisse har gått hem för natten.",
+    "hej": "Goddag, goddag! Allt som flyter i land hamnar hos mig förr eller senare. Om nätterna faller det stjärnstoft i älven, och det fastnar i maskorna på mina nät. Så har du något fint att sälja, betalar jag bra.",
+    "hejIgen": "Där är du ju igen! Har du hittat något nytt?",
+    "saljer": {
+      "spade": 5,
+      "sydvast": 3,
+      "fiskartroja": 4
+    },
+    "kopt": {
+      "spade": "Den har jag grävt mask med i fyrtio år. Den biter i vilken jord som helst.",
+      "sydvast": "Nu ser du ut som en riktig fiskare. Regnet rinner rakt av.",
+      "fiskartroja": "Min syster stickade den. Den värmer fast den är blöt."
+    },
+    "bud": "{namn}, ja. Jag ger dig {n} stjärnstoft.",
+    "tack": "Affär! Det här får en fin plats på hyllan.",
+    "behallKnapp": "Nej tack",
+    "visaFynd": "Visa något under Fynd",
+    "behall": "Det där ska du nog ha kvar. Det ser ut att vara till något.",
+    "inget": "Du har inget jag vill köpa just nu. Kom tillbaka när du har hittat något!"
   }
 }

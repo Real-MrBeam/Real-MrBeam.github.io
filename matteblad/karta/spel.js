@@ -53,11 +53,13 @@ const HATS = {
   mjolnarmossa: { rows: ["................", "....ooooooo.....", "...ommmmmmmo....", "...ommmmmmmmo...", "...oMMMMMMMMo..."], pal: { m: '#f4f4f4', M: '#c0cbdc' } },
   // the brown felt hat from the skeleton in the mine (Peter 2026-11-18): a dent in the crown, a dark band and a wide brim
   aventyrshatt: { rows: ["................", ".....oo.oo......", "....oxxXxxxo....", "....ozzzzzzo....", ".ooxxxxxxxxxxoo."], pal: { x: '#9a6534', X: '#6e4524', z: '#2e1f16' } },
+  // Nisse's yellow sou'wester (2026-12-03): a round crown and a wide brim
+  sydvast: { rows: ["................", ".....oooooo.....", "....ouuuuuuo....", "...ouuuuuuuuo...", "..oUUUUUUUUUUo.."], pal: { u: '#f2c14e', U: '#c99a2e' } },
 };
 // A hat's own colours must not use the letters of the boy's palette (BOYPAL), or the shirt and the straps change colour with it.
 // A sweater (kropp) and trousers (ben) only change colours (Peter 2026-11-18): the shirt (b, B) with a stripe of its own colour (F)
 // across the middle row if it has one, and the trousers (p) with a patch (L) on one knee if they have one. Own colours.
-const TROJOR = { badtroja: { b: '#f4f4f4', B: '#c0cbdc', rand: '#0099db' } };
+const TROJOR = { badtroja: { b: '#f4f4f4', B: '#c0cbdc', rand: '#0099db' }, fiskartroja: { b: '#e8dcc0', B: '#b5a684' } };   // Nisse's knitted sweater in undyed wool (2026-12-03)
 const BYXOR = { lappbyxor: { p: '#7a5236', lapp: '#c9a06a' }, regnbyxor: { p: '#f2c14e' } };
 const BOOTS = { stovel: { k: '#6b3a20' } };
 // A cape on the back: seen behind the arms from the front, over the whole back from behind, flowing out behind from the side
@@ -419,7 +421,7 @@ let REAL = null; // { stars, stoft, handelser } once the locked events have been
 const START = () => ({
   stars: REAL ? REAL.stars : startData.stjarnor, coins: REAL ? REAL.stoft : startData.stjarnstoft, node: startData.plats,
   built: Object.fromEntries(startData.byggt.map(id => [id, true])),
-  valda: {}, saker: [], steg: {}, handlat: {}, djur: [], fram: [], stopp: {}, hittat: [], spent: 0, kistor: [], agnAnvant: [], agnLager: {}, fiskbok: {}, rekord: {}, namn: {}, bytt: {}, salt: {}, pa: {}, rykten: [],
+  valda: {}, saker: [], steg: {}, handlat: {}, djur: [], fram: [], stopp: {}, hittat: [], spent: 0, intjant: 0, kistor: [], agnAnvant: [], agnLager: {}, fiskbok: {}, rekord: {}, namn: {}, bytt: {}, salt: {}, pa: {}, rykten: [],
   sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, hackat: [],
   log: REAL ? REAL.handelser.slice() : startData.logg.map(r => ({ typ: 'runa', amne: r.amne, procent: Math.round(r.poang / r.max * 100), stjarnor: r.stjarnor, bonus: r.bonus })),
   testIdx: 0,
@@ -1960,7 +1962,8 @@ const plotLeft = p => { if (p.prebuilt) return false; if (!S.built[p.id]) return
 const newFishAt = id => { const tools = toolsAt(id); return placeFish(id).some(f => S.fiskbok[f] === undefined && (!FISKE.fiskar[f].bara || hasBait(FISKE.fiskar[f].bara)) && tools.some(t => (FISKE.fangar[t] || []).includes(f))); };
 const PLACE_PARTS = [
   { on: id => isDay() && plotsAt(id).length > 0, block: id => plotsAt(id).map(plotBlock).join(''), active: id => plotsAt(id).some(plotLeft) },
-  { on: id => isDay() && !!STOPP[id], block: id => stopBlock(id), active: id => !S.stopp[id] },
+  // a stop with alltid is there by night too (the arm in the grave at Kyrkogården, Peter 2026-12-03)
+  { on: id => !!STOPP[id] && (isDay() || !!STOPP[id].alltid), block: id => stopBlock(id), active: id => !S.stopp[id] },
   { on: id => !isDay() && !!NATTSTOPP[id] && villkorOk(NATTSTOPP[id]), block: id => stopBlock('natt:' + id), active: id => !S.stopp['natt:' + id] },
   // the way into a level: yellow while something is left there and he has a light he can take in
   { on: id => !!levelAt(id), block: id => levelEntryBlock(id), active: id => (guardHere(id) && !S.natt) || (Object.keys(LIGHTS).some(x => S.saker.includes(x)) && levelLeft(levelAt(id)[0])) },
@@ -1979,6 +1982,7 @@ const PLACE_PARTS = [
   { on: id => !!FISKE.platser[id] && !pondHidden(id), block: id => fishBlock(id), active: id => S.natt ? myTools().length > 0 : FISKE.djur.some(r => r.plats === id && !S.djur.includes(r.djur)) || newFishAt(id) },
   { on: id => isDay() && !!LAN(id), block: id => lanBlock(id), active: id => !S.saker.includes(LAN(id).ger) || !!LAN(id).agn || Object.keys(LAN(id).saljer || {}).some(x => !S.saker.includes(x)) },   // a shop
   { on: id => !isDay() && !!BUTIKER[id], block: id => `<div class="plot"><div><b>${esc(BUTIKER[id].rubrikNatt)}</b><span>${esc(BUTIKER[id].stangt)}</span></div></div>`, active: () => false },
+  { on: id => !!NISSE && id === NISSE.plats, block: () => nisseBlock(), active: () => isDay() && nisseVaror().length > 0 },   // Nisse on the jetty
   { on: id => LOCKA.some(r => r.plats === id && lureOn(r)), block: id => LOCKA.filter(r => r.plats === id).map(lureBlock).join(''), active: id => LOCKA.some(r => r.plats === id && lureOn(r) && !S.djur.includes(r.djur)) },
   { on: id => isDay() && id === CHEST_AT.node && pendingTickets().length > 0, block: () => `<div class="plot"><div><b>En guldkista står vid skolan</b></div><button class="btn" type="button" data-kista="1">Öppna kistan</button></div>`, active: () => true },
   // Ihåliga eken is yellow until the whole melody has been played there and the oak has opened, whether or not he has the flute
@@ -2125,6 +2129,59 @@ function buyFrom(id, n){
     { label: 'Något mer', run: () => startTrade(true) },
     { label: 'Tillbaka till kartan', alt: true, run: toNode },
   ]);
+}
+
+/* ---------- Nisse på bryggan ---------- */
+// Nisse in Fiskeläget mends nets on the jetty by day. He sells a spade and clothes, and he buys what lies under Skatter and Skrot
+// in the bag for the stardust he catches in his nets at night (Peter 2026-12-01 and 2026-12-03), never a find that still leads to
+// something. A sold thing is gone but counts as found (S.salt), so it never comes back and cannot be sold twice. What he has paid
+// is kept in S.intjant, since the stardust is otherwise counted from the scrolls.
+const NISSE = berattelse.nisse;
+const nisseKop = () => S.saker.filter(id => SAKER[id] && SAKER[id].typ === 'fynd' && ['skatt', 'skrot'].includes(katOf(id)));
+const nisseVaror = () => Object.entries(NISSE.saljer).filter(([id]) => !S.saker.includes(id));
+function nisseBlock(){
+  const here = S.node === NISSE.plats && !boy.route;
+  if (S.natt) return `<div class="plot"><div><b>${esc(NISSE.rubrikNatt)}</b><span>${esc(NISSE.stangt)}</span></div></div>`;
+  return `<div class="plot"><div><b>${esc(NISSE.rubrik)}</b></div>${here ? `<button class="btn" type="button" data-nisse="1">${esc(NISSE.knapp)}</button>` : ''}</div>`;
+}
+function startNisse(seen, line){
+  const wares = nisseVaror(), sell = nisseKop();
+  const finds = S.saker.some(id => SAKER[id] && SAKER[id].typ === 'fynd' && katOf(id) === 'fynd');
+  const met = (S.intjant || 0) > 0 || Object.keys(NISSE.saljer).some(id => S.saker.includes(id));
+  const hello = line || (!wares.length && !sell.length ? NISSE.inget : met ? NISSE.hejIgen : NISSE.hej);
+  startDialog([{ p: NISSE.person, t: hello }], () => [
+    ...(wares.length ? [{ rubrik: 'Köp' }] : []),
+    ...wares.map(([id, n]) => buyChoice(id, n, 0, () => nisseBuy(id, n))),
+    ...(sell.length || finds ? [{ rubrik: 'Sälj' }] : []),
+    ...sell.map(id => ({ label: wareLabel(id, price(SAKER[id].varde), 0, `Nisse ger ${SAKER[id].varde} stjärnstoft.`), cls: 'vara-btn', run: () => nisseOffer(id) })),
+    ...(finds ? [{ label: esc(NISSE.visaFynd), run: () => startNisse(true, NISSE.behall) }] : []),
+    { label: 'Tillbaka till kartan', alt: true, run: toNode },
+  ], seen);
+}
+function nisseOffer(id){
+  const n = SAKER[id].varde;
+  startDialog([{ p: NISSE.person, t: NISSE.bud.replace('{namn}', SAKER[id].bestamd || SAKER[id].namn).replace('{n}', n) }], () => [
+    { label: `Sälj ${price(n)}`, run: () => nisseSell(id) },
+    { label: esc(NISSE.behallKnapp), alt: true, run: () => startNisse(true) },
+  ]);
+}
+function nisseSell(id){
+  if (!nisseKop().includes(id)) return startNisse(true);
+  const n = SAKER[id].varde;
+  S.saker = S.saker.filter(x => x !== id); S.salt['fynd:' + id] = n;
+  S.intjant = (S.intjant || 0) + n; S.coins += n;
+  updateHud('coins'); renderPack(); renderRumors(); saveSoon();
+  sparkle(boy.x + 8, boy.y + 2, 18, '#2ce8f5');
+  toast(`Du sålde ${nameIn(id)} för ${n} stjärnstoft.`);
+  startNisse(true, NISSE.tack);
+}
+function nisseBuy(id, n){
+  if (S.saker.includes(id)) return;
+  if (S.coins < n){ toast(berattelse.dialog.ingaStoft.replace('{n}', n - S.coins)); return; }
+  spend(n); updateHud('coins'); S.saker.push(id); renderPack(); saveSoon();
+  sparkle(boy.x + 8, boy.y + 2, 18);
+  toast(`Du köpte ${nameIn(id)}!`);
+  startNisse(true, NISSE.kopt[id]);
 }
 // The kinds he has caught that are fish (a frog or a crayfish is no fish, fiske.fiskar ingenFisk)
 const fishKinds = () => Object.keys(S.fiskbok).filter(id => FISKE.fiskar[id] && !FISKE.fiskar[id].ingenFisk);
@@ -2332,6 +2389,7 @@ panel.addEventListener('click', ev => {
   else if (b.dataset.medalj) readMedalLetter(S.medaljer || 0, true);
   else if (b.dataset.mbrev) readMapLetter(b.dataset.mbrev);
   else if (b.dataset.handel) startTrade();
+  else if (b.dataset.nisse) startNisse();
   else if (b.dataset.vira) startVira();
   else if (b.dataset.granne) talkNeighbour();
   else if (b.dataset.skaft) fitShaft();
@@ -2460,9 +2518,10 @@ function runStep(ad, id, pre){
     ...st.val.map(o => {
       // a choice can need one of some things (kraver): without them it is greyed out and says what is missing
       const lacks = o.kraver && !o.kraver.some(x => S.saker.includes(x));
-      const need = lacks ? `<small>${esc(berattelse.dialog.kraverLjus && o.kraver.includes('lykta') ? berattelse.dialog.kraverLjus : 'Du har inget som passar än.')}</small>` : '';
+      const needText = lacks && berattelse.dialog.kraverLjus && o.kraver.includes('lykta') ? berattelse.dialog.kraverLjus : 'Du har inget som passar än.';
+      const need = lacks ? `<small>${esc(needText)}</small>` : '';
       const label = o.kostnad ? `${esc(o.label)} ${price(o.kostnad)}${missing(o.kostnad) ? `<small>${missing(o.kostnad)}</small>` : ''}` : `${esc(o.label)}${need}`;
-      return { label, poor: S.coins < o.kostnad || lacks, run: () => lacks ? toast(berattelse.dialog.kraverLjus) : takeStep(ad, o) };
+      return { label, poor: S.coins < o.kostnad || lacks, run: () => lacks ? toast(needText) : takeStep(ad, o) };
     }),
     // a step can have a third choice that only shows when he carries a certain find (fyndVal)
     ...(st.fyndVal && S.saker.includes(st.fyndVal.fynd) ? [{ label: `${esc(st.fyndVal.label)}<small>${esc(SAKER[st.fyndVal.fynd].namn)}</small>`, run: () => takeStep(ad, { kostnad: 0, ...st.fyndVal }) }] : []),
@@ -2512,12 +2571,13 @@ function rewardText(till){
   const path = till.stig && STIGAR[till.stig] ? ` ${STIGAR[till.stig].hittade}` : '';
   // an ending can give a thing and a secret place at once (Bärsnåret: Vassen is found on every ending, Peter 2026-11-29)
   const place = till.fiskeplats && (till.djur || till.agn || till.fynd) ? ` En hemlig fiskeplats syns nu på kartan: ${NODES[till.fiskeplats].name}.` : '';
-  return (till.extra ? `${main} ${itemFound(till.extra)}` : main) + place + letter + path;
+  return ((till.extra ? `${main} ${itemFound(till.extra)}` : main) + place + letter + path).trim();
 }
 function rewardMain(till){
   if (till.djur) return `${berattelse.djur[till.djur].art} skrevs in i djurboken.`;
   if (till.agn) return `Du fick ${SAKER[till.agn].namn.toLowerCase()}.`;
   if (till.fynd) return itemFound(till.fynd);
+  if (!till.fiskeplats) return '';   // an ending that only finds a path (the hand at Sjöviken, 2026-12-03)
   return `En hemlig fiskeplats syns nu på kartan: ${NODES[till.fiskeplats].name}.`;
 }
 function finishStop(id, till, out){
@@ -2865,7 +2925,7 @@ function tellNews(){
 // encrypted in the page (#lasNyckel) and opens with the password, like the portraits. Without the key nothing is saved.
 // Stars and stardust are never saved: they are counted from the runes and scrolls. Only what he has spent is saved.
 const SAVE = { repo: '', file: '', key: '', sha: null, timer: 0, off: false, loaded: false };
-const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'hackat'];
+const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'intjant', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'hackat'];
 const b64 = text => { const bytes = new TextEncoder().encode(text); let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
 const unb64 = data => new TextDecoder().decode(Uint8Array.from(atob(data.replace(/\s/g, '')), c => c.charCodeAt(0)));
 function spend(n){ S.coins -= n; S.spent += n; }
@@ -2921,7 +2981,7 @@ function applySaved(data){
   buildBoy(S.pa); musicSync(); renderLetters(); renderRumors();
   S.lasta = [...new Set([...(S.lasta || []), ...shownHere])];   // stories shown before the saved game had loaded stay seen
   if (typeof data.sett === 'string') S.sett = Uint8Array.from(atob(data.sett), c => c.charCodeAt(0));
-  S.coins = (REAL ? REAL.stoft : startData.stjarnstoft) - S.spent;
+  S.coins = (REAL ? REAL.stoft : startData.stjarnstoft) - S.spent + (S.intjant || 0);   // plus what Nisse has paid
   boy.route = null; placeBoy(S.node); plotAnim.clear(); petState.clear();
   lastRevealKey = ''; maskDirty = true; setPond(!!S.damm); buildTerrain();
   cam.follow = true; centerOn(boy.x + 8, boy.y + 8, true);
