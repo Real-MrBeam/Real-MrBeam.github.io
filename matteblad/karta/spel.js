@@ -260,7 +260,37 @@ const isPath = (x, y) => { const v = at(x, y); return v === 'p' || v === 'b'; };
 
 let WFIELD = null;
 function hex(c){ return [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)]; }
-const WC = { wetSand: hex('#c9a46c'), lip: hex('#3e8948'), foam: hex('#2ce8f5'), mid: hex('#0099db'), deep: hex('#0e86c8'), glint: hex('#ffffff') };
+const WC = { wetSand: hex('#c9a46c'), lip: hex('#3e8948'), foam: hex('#2ce8f5'), mid: hex('#0099db'), deep: hex('#0e86c8'), glint: hex('#ffffff'), skum: hex('#ffffff'), skum2: hex('#bff6ff') };
+// The rapids between Forsstranden and Väktarlägret (karta.json vatten.fors, Peter 2026-12-13): white foam that runs down the river
+// and a small stone with foam around it and a wake below. In tiles; y0 and y1 are where the foam fades out.
+const FORS = (karta.vatten || {}).fors || null;
+const hh = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return (n ^ (n >>> 16)) >>> 0; };
+function forsFoam(X, Y, d, frame){
+  const y0 = FORS.y0*TS, y1 = FORS.y1*TS;
+  if (Y < y0 || Y > y1 || d < 2.5) return null;
+  const sx = FORS.sten[0]*TS, sy = FORS.sten[1]*TS, dx = X + .5 - sx, dy = Y + .5 - sy;
+  // a thin wreath of foam round the stone, thicker on the side the water comes from
+  const e = Math.hypot(dx / 7, dy / 4.2);
+  if (e < 1.05) return (X + Y + frame) % 3 ? WC.skum : WC.skum2;
+  if (e < 1.45 && dy < 1 && (X + Y + frame) % 2 === 0) return WC.skum2;
+  // the wake: a V of broken foam below the stone
+  const below = dy - 3;
+  if (below > 0 && below < 24){
+    const arm = Math.abs(Math.abs(dx) - (2.5 + below * .45));
+    if (arm < .8 && ((Y - frame*4 + 120) % 4) < 2) return below < 12 ? WC.skum : WC.skum2;
+  }
+  // small white ripples that drift downstream, fewer towards the ends of the rapids (cells of 7 x 12 px that move 4 px a frame)
+  const fade = Math.max(0, Math.min(Y - y0, y1 - Y) / ((y1 - y0) / 2)), YY = Y - frame*4 + 1200;
+  const cx = Math.floor(X / 7), cy = Math.floor(YY / 12), h = hh(cx * 977 + cy * 131);
+  if (h % 100 > 70 * fade) return null;
+  const lx = X - cx*7, ly = YY - cy*12, ox = (h >>> 8) % 3, oy = (h >>> 12) % 10, len = 3 + (h >>> 16) % 2;
+  if (ly === oy && lx >= ox && lx < ox + len) return WC.skum;
+  if (ly === oy + 1 && lx >= ox + 1 && lx < ox + len - 1) return WC.skum2;
+  return null;
+}
+// the stone itself, drawn on top of the water (o outline, h light, g grey, d shadow)
+const STEN = ['...ooooo...', '..ohhhggoo.', '.ohhgggggdo', 'ohggggggddo', '.oggggdddo.', '..ooooooo..'];
+const STEN_C = { o: '#262b44', h: '#c0cbdc', g: '#8b9bb4', d: '#5a6988' };
 function waterLayer(frame){
   const w = MW*TS, h = MH*TS;
   if (!WFIELD){ WFIELD = new Float32Array(w*h); for (let Y = 0; Y < h; Y++) for (let X = 0; X < w; X++) WFIELD[Y*w + X] = waterD(X + .5, Y + .5); }
@@ -277,10 +307,15 @@ function waterLayer(frame){
       const band = Math.floor(Y / 6);
       if (d > 3 && Y % 6 === 2 && ((X + frame*2 + band*7) % 15) < 3) col = WC.foam;
       if (d > 4 && ((X*7 + Y*13 + frame*29) % 211) === 0) col = WC.glint;
+      if (FORS){ const f = forsFoam(X, Y, d, frame); if (f) col = f; }
     }
     const o = (Y*w + X) * 4; D[o] = col[0]; D[o+1] = col[1]; D[o+2] = col[2]; D[o+3] = 255;
   }
   x.putImageData(im, 0, 0);
+  if (FORS){
+    const ox = Math.round(FORS.sten[0]*TS) - 5, oy = Math.round(FORS.sten[1]*TS) - 3;
+    STEN.forEach((r, dy) => [...r].forEach((ch, dx) => { if (STEN_C[ch]){ x.fillStyle = STEN_C[ch]; x.fillRect(ox + dx, oy + dy, 1, 1); } }));
+  }
   return c;
 }
 function drawBridgeTile(ctx, x, y){
@@ -385,9 +420,13 @@ function buildTerrain(){
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (M[y][x] === 'b') drawBridgeTile(o, x, y);
   const tr = rng(99), stamps = [];
   const pick = t => tr() < .7 ? { i: t === 'F' ? 28 : 27 } : { i: t === 'F' ? 16 : 15, top: t === 'F' ? 4 : 3 };
-  const same = (x, y, t) => { const v = at(x, y); return v === null || v === t; };
+  // A hidden path through the forest (to Väktarlägret, Peter 2026-12-13) keeps its trees until it has been found
+  const hiddenTrees = new Map();
+  for (const e of EDGES) if (!edgeShown(e)) e.tiles.forEach(([x, y], i) => { const u = e.under[i]; if ((u === 'F' || u === 'A') && hiddenRoad.has(key(x, y))) hiddenTrees.set(key(x, y), u); });
+  const treeAt = (x, y) => hiddenTrees.get(key(x, y)) || at(x, y);
+  const same = (x, y, t) => { const v = treeAt(x, y); return v === null || v === t; };
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++){
-    const t = M[y][x]; if (t !== 'F' && t !== 'A') continue;
+    const t = treeAt(x, y); if (t !== 'F' && t !== 'A') continue;
     stamps.push({ x: x*TS, y: y*TS - (same(x, y-1, t) ? 3 : 0), ...(same(x, y-1, t) ? pick(t) : { i: t === 'F' ? 28 : 27 }) });
     if (same(x+1, y, t) && same(x, y+1, t) && same(x+1, y+1, t)) stamps.push({ x: x*TS + 8, y: y*TS + 5, ...pick(t) });
   }
@@ -430,7 +469,7 @@ const START = () => ({
   stars: REAL ? REAL.stars : startData.stjarnor, coins: REAL ? REAL.stoft : startData.stjarnstoft, node: startData.plats,
   built: Object.fromEntries(startData.byggt.map(id => [id, true])),
   valda: {}, saker: [], steg: {}, handlat: {}, djur: [], fram: [], stopp: {}, hittat: [], spent: 0, intjant: 0, kistor: [], agnAnvant: [], agnLager: {}, fiskbok: {}, rekord: {}, namn: {}, bytt: {}, salt: {}, pa: {}, rykten: [],
-  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, hackat: [],
+  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, hackat: [], alva: false,
   log: REAL ? REAL.handelser.slice() : startData.logg.map(r => ({ typ: 'runa', amne: r.amne, procent: Math.round(r.poang / r.max * 100), stjarnor: r.stjarnor, bonus: r.bonus })),
   testIdx: 0,
 });
@@ -2107,6 +2146,7 @@ const PLACE_PARTS = [
   { on: id => isDay() && !!LAN(id), block: id => lanBlock(id), active: id => !S.saker.includes(LAN(id).ger) || !!LAN(id).agn || Object.keys(LAN(id).saljer || {}).some(x => !S.saker.includes(x)) },   // a shop
   { on: id => !isDay() && !!BUTIKER[id], block: id => `<div class="plot"><div><b>${esc(BUTIKER[id].rubrikNatt)}</b><span>${esc(BUTIKER[id].stangt)}</span></div></div>`, active: () => false },
   { on: id => !!NISSE && id === NISSE.plats, block: () => nisseBlock(), active: () => isDay() && nisseVaror().length > 0 },   // Nisse on the jetty
+  { on: id => !!ALVA && id === ALVA.plats, block: () => alvaBlock(), active: () => alvaVaror().length > 0 },   // Alva in Väktarlägret, day and night
   { on: id => LOCKA.some(r => r.plats === id && lureOn(r)), block: id => LOCKA.filter(r => r.plats === id).map(lureBlock).join(''), active: id => LOCKA.some(r => r.plats === id && lureOn(r) && !S.djur.includes(r.djur)) },
   { on: id => isDay() && id === CHEST_AT.node && pendingTickets().length > 0, block: () => `<div class="plot"><div><b>En guldkista står vid skolan</b></div><button class="btn" type="button" data-kista="1">Öppna kistan</button></div>`, active: () => true },
   // Ihåliga eken is yellow until the whole melody has been played there and the oak has opened, whether or not he has the flute
@@ -2173,7 +2213,7 @@ function readMapLetter(k){
   if (!S.brevTagna.includes(k)){ S.brevTagna.push(k); saveSoon(); renderLetters(); }
   if (b.fran === 'stjarnvaktarna') sigilPortrait();
   if (b.fran === 'fiskesallskapet') emblemPortrait('fiskesallskapet', FISH_EMBLEM);
-  startDialog(b.stycken.map(t => ({ p: b.fran, t })), () => { if (b.rykte) hearRumor(b.rykte); return [{ label: LEVEL ? 'Tillbaka' : 'Tillbaka till kartan', alt: true, run: toNode }]; });
+  startDialog(b.stycken.map(t => ({ p: b.fran, t })), () => { if (b.stig && revealPath(b.stig) && STIGAR[b.stig]) toast(STIGAR[b.stig].hittade); if (b.rykte) hearRumor(b.rykte); return [{ label: LEVEL ? 'Tillbaka' : 'Tillbaka till kartan', alt: true, run: toNode }]; });
 }
 
 /* ---------- tältet och nattfiskaren ---------- */
@@ -2306,6 +2346,44 @@ function nisseBuy(id, n){
   sparkle(boy.x + 8, boy.y + 2, 18);
   toast(`Du köpte ${nameIn(id)}!`);
   startNisse(true, NISSE.kopt[id]);
+}
+/* ---------- Alva i Väktarlägret ---------- */
+// One of Stjärnväktarna camps by the rapids once their third letter has shown the path (Peter 2026-12-12). She has the parts of
+// the crystal suit he does not have yet (the prizes of Stjärnbrunnen, brunn.pris in banor.json) and sells each for stardust, or
+// swaps it for the find with star power that belongs to it. A find she has taken is gone for good (S.salt), like one sold to Nisse,
+// so fishing does not give it back. She is there day and night. S.alva: he has talked to her.
+const ALVA = berattelse.alva;
+const DRAKT = Object.entries((BANOR.grotta && BANOR.grotta.brunn && BANOR.grotta.brunn.pris) || {});   // [find, part]
+const alvaVaror = () => DRAKT.filter(([, del]) => SAKER[del] && !S.saker.includes(del));
+function alvaBlock(){
+  const here = S.node === ALVA.plats && !boy.route;
+  return `<div class="plot"><div><b>${esc(ALVA.rubrik)}</b></div>${here ? `<button class="btn" type="button" data-alva="1">${esc(ALVA.knapp)}</button>` : ''}</div>`;
+}
+function startAlva(seen, line){
+  // a part whose find he has is only swapped, so he never pays stardust for it by mistake
+  const first = !S.alva, wares = alvaVaror(), swaps = wares.filter(([f]) => S.saker.includes(f)), buys = wares.filter(([f]) => !S.saker.includes(f));
+  if (first){ S.alva = true; saveSoon(); }
+  const lines = line ? [line] : first ? ALVA.hej : [wares.length ? ALVA.hejIgen : ALVA.inget];
+  startDialog(lines.map(t => ({ p: ALVA.person, t })), () => { renderRumors(); return [
+    ...(buys.length ? [{ rubrik: 'Köp' }] : []),
+    ...buys.map(([, del]) => buyChoice(del, ALVA.pris, 0, () => alvaBuy(del))),
+    ...(swaps.length ? [{ rubrik: 'Byt' }] : []),
+    ...swaps.map(([f, del]) => swapChoice(del, f, 0, () => alvaSwap(del, f))),
+    { label: 'Tillbaka till kartan', alt: true, run: toNode },
+  ]; }, seen);
+}
+function alvaBuy(del){
+  if (S.saker.includes(del)) return startAlva(true);
+  if (S.coins < ALVA.pris){ toast(berattelse.dialog.ingaStoft.replace('{n}', ALVA.pris - S.coins)); return; }
+  spend(ALVA.pris); updateHud('coins'); S.saker.push(del); renderPack(); saveSoon();
+  sparkle(boy.x + 8, boy.y + 2, 18, '#9fdcff');
+  startAlva(true, ALVA.tack); itemModal(del);
+}
+function alvaSwap(del, f){
+  if (S.saker.includes(del) || !S.saker.includes(f)) return startAlva(true);
+  S.saker = S.saker.filter(x => x !== f); S.salt['fynd:' + f] = true; S.saker.push(del); renderPack(); saveSoon();
+  sparkle(boy.x + 8, boy.y + 2, 18, '#9fdcff');
+  startAlva(true, ALVA.tackByt); itemModal(del);
 }
 // The kinds he has caught that are fish (a frog or a crayfish is no fish, fiske.fiskar ingenFisk)
 const fishKinds = () => Object.keys(S.fiskbok).filter(id => FISKE.fiskar[id] && !FISKE.fiskar[id].ingenFisk);
@@ -2514,6 +2592,7 @@ panel.addEventListener('click', ev => {
   else if (b.dataset.mbrev) readMapLetter(b.dataset.mbrev);
   else if (b.dataset.handel) startTrade();
   else if (b.dataset.nisse) startNisse();
+  else if (b.dataset.alva) startAlva();
   else if (b.dataset.vira) startVira();
   else if (b.dataset.granne) talkNeighbour();
   else if (b.dataset.skaft) fitShaft();
@@ -2707,6 +2786,14 @@ function rewardMain(till){
   if (!till.fiskeplats) return '';   // an ending that only finds a path (the hand at Sjöviken, 2026-12-03)
   return `En hemlig fiskeplats syns nu på kartan: ${NODES[till.fiskeplats].name}.`;
 }
+// A hidden path is found (by an adventure, or a letter): it shows on the map and glitters along its length
+function revealPath(id){
+  if (S.hittat.includes(id)) return false;
+  S.hittat.push(id); buildTerrain(); saveSoon(); renderRumors();
+  const road = EDGES.find(e => e.dold === id);
+  if (road) road.tiles.forEach(([x, y], i) => setTimeout(() => sparkle(x*TS + 8, y*TS + 8, 10), 250 + i * 160));
+  return true;
+}
 function finishStop(id, till, out){
   S.stopp[id] = till; renderRumors(); delete S.steg['stopp:' + id];
   if (till.brev && BREV[till.brev] && !S.brevTagna.includes(till.brev)){ S.brevTagna.push(till.brev); renderLetters(); }
@@ -2716,11 +2803,7 @@ function finishStop(id, till, out){
   if (things.length){ renderPack(); sparkle(boy.x + 8, boy.y + 2, 18); }
   if (till.djur) giveAnimal(till.djur, out[out.length - 1].t, () => itemModal(things));
   if (till.fiskeplats){ S.hittat.push(till.fiskeplats); buildTerrain(); sparkle(NODES[till.fiskeplats].x*TS + 8, NODES[till.fiskeplats].y*TS + 8, 26); toast(rewardText(till)); }
-  if (till.stig && !S.hittat.includes(till.stig)){
-    S.hittat.push(till.stig); buildTerrain(); saveSoon();
-    const road = EDGES.find(e => e.dold === till.stig);
-    if (road) road.tiles.forEach(([x, y], i) => setTimeout(() => sparkle(x*TS + 8, y*TS + 8, 10), 250 + i * 160));
-  }
+  if (till.stig) revealPath(till.stig);
   startDialog([...out, { p: null, t: rewardText(till) }], () => [{ label: LEVEL ? 'Tillbaka' : 'Tillbaka till kartan', alt: true, run: toNode }]);
   if (!till.djur) itemModal(things);
 }
@@ -2923,7 +3006,7 @@ let MOON_URL = '', showDoneRumors = false;
 // A find is up (fynd:) when it is no longer in the water: in the pack, sold, or dropped in Stjärnbrunnen. Then fishing does not
 // give it again, and the rumour about it stays solved. gjort: is something done in the game that has its own flag: the whole
 // melody learnt at Forsstranden (melodi) or the oak opened with it (ekenOppen), 2026-11-20.
-const GJORT = ['melodi', 'ekenOppen'];
+const GJORT = ['melodi', 'ekenOppen', 'brunnen', 'alva'];   // brunnen: the star has risen; alva: he has talked to Alva
 const fyndUppe = id => S.saker.includes(id) || !!S.salt['fynd:' + id] || !!(S.brunnen && S.brunnen.fynd === id);
 function condOk(c){
   return c.split('|').some(x => {
@@ -2937,7 +3020,9 @@ const rumorSolved = k => { const c = rumorInfo(k).klar; return !!(c && c.length 
 function rumorItem(k){
   const info = rumorInfo(k), done = rumorSolved(k);
   if (!MOON_URL) MOON_URL = iconURL(MOON, 2);
-  const tag = info.pekar && NODES[info.pekar] ? `<span class="rtag">${info.natt ? `<img class="pix" src="${MOON_URL}" alt="På natten" title="På natten">` : ''}${esc(NODES[info.pekar].name)}</span>` : '';
+  // a hidden place he has not found yet goes by what he knows of it (okand, "Forsen" for Väktarlägret, Peter 2026-12-13)
+  const where = info.pekar && NODES[info.pekar] && (hiddenNode(info.pekar) && (berattelse.platser[info.pekar] || {}).okand || NODES[info.pekar].name);
+  const tag = where ? `<span class="rtag">${info.natt ? `<img class="pix" src="${MOON_URL}" alt="På natten" title="På natten">` : ''}${esc(where)}</span>` : '';
   return `<li class="rumor${done ? ' klar' : ''}"><span>${esc(rumorText(k))}</span>${tag}</li>`;
 }
 function renderRumors(){
@@ -3052,7 +3137,7 @@ function tellNews(){
 // encrypted in the page (#lasNyckel) and opens with the password, like the portraits. Without the key nothing is saved.
 // Stars and stardust are never saved: they are counted from the runes and scrolls. Only what he has spent is saved.
 const SAVE = { repo: '', file: '', key: '', sha: null, timer: 0, off: false, loaded: false };
-const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'intjant', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'hackat'];
+const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'intjant', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'hackat', 'alva'];
 const b64 = text => { const bytes = new TextEncoder().encode(text); let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
 const unb64 = data => new TextDecoder().decode(Uint8Array.from(atob(data.replace(/\s/g, '')), c => c.charCodeAt(0)));
 function spend(n){ S.coins -= n; S.spent += n; }

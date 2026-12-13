@@ -83,6 +83,7 @@
       "x": 32,
       "bredd": 15
     },
+    "fors": { "y0": 6.3, "y1": 12, "sten": [31.6, 10.5] },
     "kanal": {
       "y": 19,
       "x0": 26,
@@ -214,6 +215,13 @@
       "x": 26,
       "y": 28,
       "dold": true
+    },
+    {
+      "id": "forsen",
+      "x": 30,
+      "y": 9,
+      "dold": true,
+      "etikettOver": true
     }
   ],
   "vagar": [
@@ -358,6 +366,13 @@
       "stig": true,
       "dold": "kyrkogarden",
       "punkter": [[24, 24], [24, 26], [26, 26], [26, 28]]
+    },
+    {
+      "a": "host",
+      "b": "forsen",
+      "stig": true,
+      "dold": "forsen",
+      "punkter": [[25, 8], [27, 8], [27, 9], [30, 9]]
     }
   ],
   "tomter": [

@@ -87,8 +87,8 @@
     "norrabron": {
       "namn": "Forsstranden",
       "text": "En sandstrand vid älven, nära tornet. Här brusar forsen, och vattnet är mörkt och djupt.",
-      "natt": "En sandstrand vid älven, nära tornet. Från det mörka vattnet hörs något som liknar fiol.",
-      "rykteNatt": "På Forsstranden hörs någon spela fiol i älven om nätterna. Om man bara hade något som kunde bära en ut på vattnet.",
+      "natt": "En sandstrand vid älven, nära tornet. Från andra sidan forsen hörs något som liknar fiol.",
+      "rykteNatt": "Om nätterna spelar någon fiol ute i forsen. Ljudet kommer från andra sidan vattnet, men dit går ingen väg.",
       "rykte": "I forsen vid Forsstranden hoppar öringen, och ibland skymtar harrens lila glans."
     },
     "vassen": {
@@ -117,6 +117,12 @@
       "namn": "Bakom berget",
       "text": "En liten sandstrand mellan berget och vattnet. Någonstans uppe i berget klingar en bjällra.",
       "natt": "Stranden bakom berget ligger tyst, och vattnet blänker."
+    },
+    "forsen": {
+      "namn": "Väktarlägret",
+      "text": "Stigen slingrar sig mellan de orange träden och tar slut vid forsen. Här, gömt bland löven, har Stjärnväktarna sitt läger. På andra sidan det vita vattnet ligger Forsstranden.",
+      "natt": "Det är kolsvart mellan träden. Forsen brusar, och under bruset spelar någon fiol.",
+      "okand": "Forsen"
     }
   },
   "portar": {
@@ -357,6 +363,10 @@
     "ebbe": {
       "namn": "Ebbe",
       "yrke": "Fiskare"
+    },
+    "alva": {
+      "namn": "Alva",
+      "yrke": "Stjärnväktare"
     }
   },
   "saker": {
@@ -424,7 +434,7 @@
       "namn": "Flotte",
       "text": "En flotte av timmer, surrad med rep och stadig nog för en.",
       "typ": "verktyg",
-      "rykte": "Om nätterna hörs något som liknar fiolspel från älven vid Forsstranden."
+      "rykte": "Om nätterna hörs något som liknar fiolspel ute i forsen."
     },
     "snorkel": {
       "namn": "Snorkel",
@@ -519,7 +529,8 @@
       "typ": "fynd",
       "varde": 4,
       "sort": "skatt",
-      "bestamd": "Glitterstenen"
+      "bestamd": "Glitterstenen",
+      "leder": true
     },
     "silvermynt": {
       "namn": "Gammalt silvermynt",
@@ -552,7 +563,8 @@
       "typ": "fynd",
       "varde": 5,
       "sort": "skatt",
-      "bestamd": "Stjärnkristallen"
+      "bestamd": "Stjärnkristallen",
+      "leder": true
     },
     "kopparkanna": {
       "namn": "Kopparkanna",
@@ -693,7 +705,8 @@
       "typ": "fynd",
       "varde": 2,
       "sort": "skatt",
-      "bestamd": "Den blå glaskulan"
+      "bestamd": "Den blå glaskulan",
+      "leder": true
     },
     "bjallra": {
       "namn": "Kvarnbjällra",
@@ -863,7 +876,8 @@
       "typ": "fynd",
       "varde": 4,
       "sort": "skatt",
-      "bestamd": "Stjärnskärvan"
+      "bestamd": "Stjärnskärvan",
+      "leder": true
     },
     "flaskpost": {
       "namn": "Flaskpost",
@@ -2811,6 +2825,19 @@
           3000,
           6000
         ]
+      },
+      "forsen": {
+        "fiskar": [
+          "oring",
+          "oring",
+          "oring",
+          "harr",
+          "regnbage"
+        ],
+        "vanta": [
+          1200,
+          3000
+        ]
       }
     },
     "redskap": [
@@ -2823,15 +2850,14 @@
     "djur": [
       {
         "djur": "nacken",
-        "plats": "norrabron",
+        "plats": "forsen",
         "redskap": [
           "flotte"
         ],
         "agn": [],
         "text": "Bruset tystnar, och forsen blir blank som en spegel. Under ytan spelar någon fiol. Ur det sista skummet reser sig en gestalt med långt mörkt hår och fiolen under armen.",
         "rykten": [
-          "plats:norrabron:natt",
-          "sak:flotte"
+          "rykte:fiolen"
         ]
       },
       {
@@ -3382,7 +3408,7 @@
     "efterKop": [
       {
         "sak": "flojt",
-        "t": "Vassen till flöjten skar jag vid Forsstranden. Där spelar någon fiol om nätterna, samma melodi varje gång.",
+        "t": "Vassen till flöjten skar jag vid forsen. Där ute spelar någon fiol om nätterna, samma melodi varje gång.",
         "rykte": "rykte:flojt"
       },
       {
@@ -3514,6 +3540,27 @@
         "Jag stannar en natt till och lyssnar. Kanske förstår jag dem till sist. Min hatt får den ha som finner detta och vågar gå längre än jag. Hälsa Sjöviken från mig, om jag inte kommer hem. Anders Persson."
       ],
       "rykte": "rykte:gruvbrevet"
+    },
+    "vaktarna3": {
+      "plats": "hem",
+      "villkor": [
+        "stjarnor:10",
+        "gjort:brunnen",
+        "brev:vaktarna2"
+      ],
+      "rubrik": "Ett tredje brev ligger på trappan",
+      "text": "Det är förseglat med en silverstjärna med ett öga.",
+      "knapp": "Ta upp brevet",
+      "titel": "Stjärnväktarnas tredje brev",
+      "lista": "Alva har slagit läger vid forsen. Stigen dit går genom Höstskogen.",
+      "fran": "stjarnvaktarna",
+      "stycken": [
+        "Åter en hälsning till dig som läser runor. Vi såg stjärnan stiga ur berget och stanna över det gamla tornet vid sjön. Ingen har väckt en stjärna på mycket länge. Du gjorde det.",
+        "Därför sänder vi en av våra egna. Hon heter Alva och har slagit läger vid forsen, på andra sidan älven från Forsstranden. Hon bär med sig det som vi har vaktat i alla år.",
+        "På din karta har vi märkt ut den hemliga stigen dit. Den går österut genom Höstskogen, där löven alltid är orange.\n\nStjärnväktarna"
+      ],
+      "rykte": "rykte:lagret",
+      "stig": "forsen"
     }
   },
   "nattstopp": {
@@ -4101,7 +4148,7 @@
     "hatt": "Nattfiskaren tappade sin gamla fiskehatt, den med en röd fluga på brättet, i sjön natten då skeppet kom. Den som hittar den får se hans ställe.",
     "graskuggan": "Vira säger att Gråskuggan smyger genom gruvan under bergen om nätterna, ner till vattnet på andra sidan.",
     "skeppet": "Nattfiskaren säger att konstiga nya fiskar har dykt upp i sjön sedan det lysande skeppet började segla där om nätterna. Den största, Månkungen, hugger bara på det som blänker.",
-    "flojt": "Nattfiskaren skar vassen till flöjten vid Forsstranden. Där spelar någon fiol om nätterna, samma melodi varje gång.",
+    "flojt": "Nattfiskaren skar vassen till flöjten vid forsen. Om nätterna spelar någon fiol där ute i vattnet, samma melodi varje gång.",
     "gammelgaddan": "Nattfiskaren säger att Gammelgäddan vid Udden bara hugger på det som blänker.",
     "mansik": "Vira säger att månsiken i Vassen bara nappar på hennes månbete.",
     "sjoodjur": "Bertil säger att något stort simmar runt i sjön och gömmer sig i Vassen.",
@@ -4111,7 +4158,9 @@
     "sjunger": "Holger säger att berget sjunger om nätterna, några toner och sedan tystnar det.",
     "grodkrona": "Ebbe säger att något litet glimmar som guld i vattnet under Södra bron. Han har aldrig fått upp det.",
     "botten": "Grannen säger att något glimmar på botten av dammen på Ängen. Det föll nog ner med stjärnregnet.",
-    "gruvbrevet": "Ett gammalt brev i Gamla gruvan berättar om tre rosa kristaller längst bort i gången. De sjunger samma toner om och om igen, som om de väntade på att någon skulle svara."
+    "gruvbrevet": "Ett gammalt brev i Gamla gruvan berättar om tre rosa kristaller längst bort i gången. De sjunger samma toner om och om igen, som om de väntade på att någon skulle svara.",
+    "lagret": "Stjärnväktarna har skickat Alva till Väktarlägret, på andra sidan forsen. Stigen dit går österut genom Höstskogen.",
+    "fiolen": "Alva säger att någon spelar fiol ute i forsen vid Väktarlägret om nätterna, samma melodi varje gång. Den som vill se vem det är måste ta sig ut på vattnet."
   },
   "personRykten": {
     "vira": [
@@ -4123,6 +4172,9 @@
     ],
     "ebbe": [
       "rykte:grodkrona"
+    ],
+    "alva": [
+      "rykte:fiolen"
     ]
   },
   "ryktesInfo": {
@@ -4193,7 +4245,7 @@
       ]
     },
     "sak:flotte": {
-      "pekar": "norrabron",
+      "pekar": "forsen",
       "natt": true,
       "klar": [
         "djur:nacken"
@@ -4261,7 +4313,7 @@
       ]
     },
     "plats:norrabron:natt": {
-      "pekar": "norrabron",
+      "pekar": "forsen",
       "natt": true,
       "klar": [
         "djur:nacken"
@@ -4315,7 +4367,7 @@
       ]
     },
     "rykte:flojt": {
-      "pekar": "norrabron",
+      "pekar": "forsen",
       "natt": true,
       "klar": [
         "gjort:melodi"
@@ -4392,6 +4444,19 @@
       "klar": [
         "sak:hacka|bygg:fruktlund"
       ]
+    },
+    "rykte:lagret": {
+      "pekar": "forsen",
+      "klar": [
+        "gjort:alva"
+      ]
+    },
+    "rykte:fiolen": {
+      "pekar": "forsen",
+      "natt": true,
+      "klar": [
+        "djur:nacken"
+      ]
     }
   },
   "vakt": {
@@ -4441,7 +4506,7 @@
     "torrNatt": "En äng där gräset når till midjan. Över stråna dansar små ljus."
   },
   "melodi": {
-    "plats": "norrabron",
+    "plats": "forsen",
     "vind": "eken",
     "nastan": "Det susar till i eken, som om trädet känner igen tonerna. Det här är rätt plats, men du kan bara början av melodin. Vem kan resten?",
     "hor": "Under ytan börjar någon spela fiol.",
@@ -4483,6 +4548,10 @@
     "kyrkogarden": {
       "namn": "Stigen till kyrkogården",
       "hittade": "En smal stig ner till kyrkogården syns nu på kartan."
+    },
+    "forsen": {
+      "namn": "Stigen till Väktarlägret",
+      "hittade": "En hemlig stig genom Höstskogen syns nu på kartan."
     }
   },
   "bjallra": {
@@ -4541,5 +4610,21 @@
     "visaFynd": "Visa något under Fynd",
     "behall": "Det där ska du nog ha kvar. Det ser ut att vara till något.",
     "inget": "Du har inget jag vill köpa just nu. Kom tillbaka när du har hittat något!"
+  },
+  "alva": {
+    "person": "alva",
+    "plats": "forsen",
+    "rubrik": "Alva har slagit läger här",
+    "knapp": "Prata med Alva",
+    "pris": 15,
+    "hej": [
+      "Där är du ju. Du måste vara den som läser runor. Jag heter Alva, och jag är en av Stjärnväktarna.",
+      "Kristallen du fick i Stjärnbrunnen hör till en dräkt i fyra delar. Vi har vaktat de andra delarna längre än någon kan minnas och väntat på den som väcker stjärnan.",
+      "Nu är de dina. Betala med stjärnstoft, eller ge mig en sak med stjärnkraft, så blir den till sin del av dräkten."
+    ],
+    "hejIgen": "Välkommen tillbaka. Forsen sjunger högt i dag.",
+    "inget": "Nu har du hela dräkten. Den har inte varit hel på hundratals år. Bär den väl.",
+    "tack": "Här. Den är din nu.",
+    "tackByt": "Känner du hur den klingar? Stjärnkraften gick rakt in i kristallen."
   }
 }

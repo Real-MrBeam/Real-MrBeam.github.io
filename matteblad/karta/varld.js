@@ -75,6 +75,8 @@
         while (x !== x2 || y !== y2) { x += dx; y += dy; tiles.push([x, y]); }
       }
       e.tiles = tiles;
+      // what lay there before the road, so that a hidden path through the forest keeps its trees until it is found (spel.js)
+      e.under = tiles.map(([x, y]) => M[y][x]);
       // A tile can belong to two roads (a stop on a bridge), so a bridge stays a bridge
       // A path (stig) is a narrow, faint trail: "s", unless a road already lies there
       for (const [x, y] of tiles) M[y][x] = M[y][x] === "w" || M[y][x] === "b" ? "b" : e.stig ? (M[y][x] === "p" ? "p" : "s") : "p";
