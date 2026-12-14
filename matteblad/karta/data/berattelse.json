@@ -63,7 +63,8 @@
       "text": "En ek så gammal att ingen minns när den var ung. Stammen är ihålig, och när det blåser visslar vinden en melodi därinne.",
       "rykte": "Vinden visslar i Ihåliga eken, som om trädet väntar på att någon ska spela en melodi färdigt.",
       "natt": "Eken står svart mot himlen. Ur stammen glöder det svagt rött, och högt uppe hörs pip.",
-      "rykteNatt": "Från Ihåliga eken hörs pip om nätterna."
+      "rykteNatt": "Från Ihåliga eken hörs pip om nätterna.",
+      "textOppen": "En ek så gammal att ingen minns när den var ung. Vinden har tystnat i stammen, och mellan rötterna gapar ett hål ner i jorden."
     },
     "dimmossen": {
       "namn": "Dimmossen",
@@ -123,6 +124,11 @@
       "text": "Stigen slingrar sig mellan de orange träden och tar slut vid forsen. Här, gömt bland löven, har Stjärnväktarna sitt läger. På andra sidan det vita vattnet ligger Forsstranden.",
       "natt": "Det är kolsvart mellan träden. Forsen brusar, och under bruset spelar någon fiol.",
       "okand": "Forsen"
+    },
+    "rothalet": {
+      "namn": "Rothålet",
+      "text": "Under en mossig sten mitt i skogen gapar ett mörkt hål. Ekens rötter har letat sig ända hit, och ur hålet drar en sval luft.",
+      "natt": "Hålet under stenen är svartare än natten omkring. Ur det drar en sval luft som luktar mylla."
     }
   },
   "portar": {
@@ -1042,6 +1048,43 @@
       "sort": "skatt",
       "bestamd": "Lyspärlan",
       "leder": true
+    },
+    "ekollon": {
+      "namn": "Gyllene ekollon",
+      "text": "Ett ekollon av rent guld, ända ut i den lilla hatten. Det är varmt, som om det har legat i solen.",
+      "typ": "fynd",
+      "varde": 6,
+      "sort": "skatt",
+      "leder": true,
+      "bestamd": "Det gyllene ekollonet"
+    },
+    "guldkrona": {
+      "namn": "Guldkrona",
+      "text": "En krona av rent guld med en röd sten mitt fram. Den är tyngre än den ser ut.",
+      "typ": "klader",
+      "plats": "huvud",
+      "varde": 5
+    },
+    "fjadermantel": {
+      "namn": "Fjädermantel",
+      "text": "En mantel av gyllene fjädrar som ligger tätt som på en fågel. När vinden tar i den skimrar den i blått.",
+      "typ": "klader",
+      "plats": "rygg",
+      "varde": 5
+    },
+    "ringbrynja": {
+      "namn": "Gyllene ringbrynja",
+      "text": "En brynja av tusentals små guldringar. Den rasslar svagt när du går, som mynt i en ficka.",
+      "typ": "klader",
+      "plats": "kropp",
+      "varde": 5
+    },
+    "guldstovlar": {
+      "namn": "Gyllene stövlar",
+      "text": "Ett par stövlar som glänser som solsken på vatten. De är mjuka som läder fast de är av guld.",
+      "typ": "klader",
+      "plats": "fotter",
+      "varde": 5
     }
   },
   "bygg": {
@@ -4430,7 +4473,7 @@
     "rykte:grodkrona": {
       "pekar": "sodrabron",
       "klar": [
-        "sak:grodkrona"
+        "fynd:grodkrona"
       ]
     },
     "rykte:gruvbrevet": {
@@ -4513,7 +4556,8 @@
     "rubrik": "Trädets melodi",
     "svar": "Fiolen spelar din melodi färdigt, klart och tydligt över vattnet. Du känner igen den. Det är vindens melodi från Ihåliga eken, men nu hela vägen till slutet.",
     "lart": "Nu kan du hela trädets melodi. Men den vill bli spelad på rätt plats.",
-    "flojtText": "En liten flöjt av vass. Den kan trädets melodi, men spelar den hela bara på rätt plats."
+    "flojtText": "En liten flöjt av vass. Den kan trädets melodi, men spelar den hela bara på rätt plats.",
+    "oppnad": "Den sista tonen dröjer kvar i stammen. Sedan knakar det i rötterna, och vid foten av eken öppnar sig ett hål ner i mörkret."
   },
   "butiker": {
     "fiske": {
@@ -4625,6 +4669,12 @@
     "hejIgen": "Välkommen tillbaka. Forsen sjunger högt i dag.",
     "inget": "Nu har du hela dräkten. Den har inte varit hel på hundratals år. Bär den väl.",
     "tack": "Här. Den är din nu.",
-    "tackByt": "Känner du hur den klingar? Stjärnkraften gick rakt in i kristallen."
+    "tackByt": "Känner du hur den klingar? Stjärnkraften gick rakt in i den.",
+    "hejGuld": [
+      "Jag såg den, guldstjärnan. Den steg ur skogen vid Ihåliga eken och stannade bredvid den blå över Ruintornet.",
+      "Det finns en dräkt till, av guld. Vi har vaktat den lika länge som kristalldräkten.",
+      "Samma villkor som förut. Betala med stjärnstoft, eller ge mig den gyllene skatt som hör till delen."
+    ],
+    "ingetAlla": "Nu har du båda dräkterna, kristall och guld. Ingen har burit dem hela på hundratals år. Bär dem väl."
   }
 }

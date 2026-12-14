@@ -108,7 +108,7 @@
     }
     for (const f of [...karta.fasta, ...(karta.dekor || [])]) {
       if (f.block) block(f.block, f.x, f.y);
-      else if (f.put) put(...f.put);
+      else if (f.put) { put(...f.put); if (f.dold) OBJ[OBJ.length - 1].dold = f.dold; }   // dold: shown once that place is found (Rothålet, 2026-12-13)
       else throw new Error("Okänt objekt i karta.json fasta");
     }
     for (const [x0, y0, x1, y1] of karta.reserverat) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) occ.add(key(x, y));

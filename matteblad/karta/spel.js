@@ -50,6 +50,8 @@ const HATS = {
   seglarmossa: { rows: ["................", ".....oooooo.....", "....onnnnnno....", "...ovvvvvvvvo...", "...oNNNNNNNNNo.."], pal: { n: '#2a4a8a', N: '#1b2f5a', v: '#ffffff' } },
   nattmossa: { rows: ["...........uu...", "......ooooJJo...", ".....ojjjjjjjo..", "....oJJJJJJJJo..", "...oUUUUUUUUUo.."], pal: { J: '#3b5dc9', j: '#c0cbdc', u: '#ffffff', U: '#f4f4f4' } },
   kristallkrona: { rows: [".......cc.......", "....c.oCCo.c....", "...oCcoCCocCo...", "...oqqqzzqqqo...", "...ohhhhhhhho..."], pal: { c: '#dcf7f9', C: '#208ef8', q: '#c0cbdc', z: '#6fb1ff' } },
+  // the gold crown from the gold room under Ihåliga eken (2026-12-13): three points and a red stone in front
+  guldkrona: { rows: ["....u..uu..u....", "...oaooaaooao...", "...oaaarraaao...", "...oDDDDDDDDo...", "...ohhhhhhhho..."], pal: { a: '#ffd75e', u: '#fff2b0', D: '#c98a1e', r: '#e43b44' } },
   mjolnarmossa: { rows: ["................", "....ooooooo.....", "...ommmmmmmo....", "...ommmmmmmmo...", "...oMMMMMMMMo..."], pal: { m: '#f4f4f4', M: '#c0cbdc' } },
   // the brown felt hat from the skeleton in the mine (Peter 2026-11-18): a dent in the crown, a dark band and a wide brim
   aventyrshatt: { rows: ["................", ".....oo.oo......", "....oxxXxxxo....", "....ozzzzzzo....", ".ooxxxxxxxxxxoo."], pal: { x: '#9a6534', X: '#6e4524', z: '#2e1f16' } },
@@ -63,14 +65,16 @@ const TROJOR = {
   badtroja: { b: '#f4f4f4', B: '#c0cbdc', rand: '#0099db' },
   fiskartroja: { b: '#e8dcc0', B: '#b5a684' },   // Nisse's knitted sweater in undyed wool (2026-12-03)
   kristallrustning: { b: '#9fdcff', B: '#208ef8', rand: '#dcf7f9' },   // from Stjärnbrunnen (2026-12-03), in the crown's colours
+  ringbrynja: { b: '#ffd75e', B: '#c98a1e', rand: '#fff2b0' },   // from the gold room (2026-12-13), in the gold crown's colours
 };
 const BYXOR = { lappbyxor: { p: '#7a5236', lapp: '#c9a06a' }, regnbyxor: { p: '#f2c14e' } };
-const BOOTS = { stovel: { k: '#6b3a20' }, kristallskor: { k: '#6fb1ff' } };
+const BOOTS = { stovel: { k: '#6b3a20' }, kristallskor: { k: '#6fb1ff' }, guldstovlar: { k: '#f2c14e' } };
 // A cape on the back: seen behind the arms from the front, over the whole back from behind, flowing out behind from the side
 const CAPES = {
   rodcape: { V: '#e43b44', W: '#a22633' },
   blacape: { V: '#29366f', W: '#c0cbdc' },   // W is the edge: the blue one has a silver edge (2026-11-18)
   kristallmantel: { V: '#6fb1ff', W: '#dcf7f9' },   // from Stjärnbrunnen (2026-12-03)
+  fjadermantel: { V: '#f2c14e', W: '#fff2b0' },   // from the gold room (2026-12-13)
 };
 function addCape(rows, view){
   const set = (r, x, c) => r.slice(0, x) + c + r.slice(x + 1);
@@ -444,7 +448,7 @@ function buildTerrain(){
   }
   // The fires are out in the terrain (by day). At night drawNight puts the burning ones on top.
   // Ihåliga eken is a whole tree until the melody has opened it, then the trunk has its hollow (karta.json ekHal, Peter 2026-11-03)
-  for (const ob of OBJ) stamps.push({ x: ob.x*TS, y: ob.y*TS, i: (S.ekenOppen && karta.ekHal[ob.x + ',' + ob.y]) || FIRE_OUT[ob.i] || ob.i, obj: true });
+  for (const ob of OBJ) if (!ob.dold || DEBUG.mode || S.hittat.includes(ob.dold)) stamps.push({ x: ob.x*TS, y: ob.y*TS, i: (S.ekenOppen && karta.ekHal[ob.x + ',' + ob.y]) || FIRE_OUT[ob.i] || ob.i, obj: true });
   stamps.sort((a, b) => a.y - b.y || (a.obj ? 1 : 0) - (b.obj ? 1 : 0));
   for (const st of stamps){ if (st.top !== undefined) tile(o, st.top, st.x, st.y - TS); tile(o, st.i, st.x, st.y); }
   o.fillStyle = '#262b44'; o.fillRect(CASTLE_X + 3*TS + 6, CASTLE_Y + 2*TS + 6, 20, 26);
@@ -469,7 +473,7 @@ const START = () => ({
   stars: REAL ? REAL.stars : startData.stjarnor, coins: REAL ? REAL.stoft : startData.stjarnstoft, node: startData.plats,
   built: Object.fromEntries(startData.byggt.map(id => [id, true])),
   valda: {}, saker: [], steg: {}, handlat: {}, djur: [], fram: [], stopp: {}, hittat: [], spent: 0, intjant: 0, kistor: [], agnAnvant: [], agnLager: {}, fiskbok: {}, rekord: {}, namn: {}, bytt: {}, salt: {}, pa: {}, rykten: [],
-  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, hackat: [], alva: false,
+  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, guldbrunnen: null, hackat: [], alva: false, alvaGuld: false,
   log: REAL ? REAL.handelser.slice() : startData.logg.map(r => ({ typ: 'runa', amne: r.amne, procent: Math.round(r.poang / r.max * 100), stjarnor: r.stjarnor, bonus: r.bonus })),
   testIdx: 0,
 });
@@ -973,14 +977,21 @@ const LIGHT_TEXT = { lykta: ['Du tände lyktan.', 'Du släckte lyktan.'], eldflu
   flaskat: ['Irrblosset vaknar och lyser blått.', 'Irrblosset somnar i burken.'] };
 const litLight = () => Object.keys(LIGHTS).find(id => S.tant && S.tant[id] && S.saker.includes(id)) || null;
 const levelAt = id => Object.entries(BANOR).find(([, d]) => d.ingang === id || d.utgang === id) || null;
-const levelStops = lid => Object.keys(BANOR[lid].aventyr || {}).map(ch => `bana:${lid}:${ch}`);
+// a level that opens with something he has done (oppnas, one of GJORT): Guldgrottan with the oak (ekenOppen, Peter 2026-12-13)
+const levelOpen = d => !d.oppnas || !!S[d.oppnas];
+// an adventure in a level is over when it is played, or when he already has the animal he sees there (syns) from somewhere else:
+// Knaster in Guldgrottan, whom he can also get at the oak (2026-12-13)
+const lvAdvDone = (lid, ch) => { const a = BANOR[lid].aventyr[ch]; return !!S.stopp[`bana:${lid}:${ch}`] || (!!a.syns && S.djur.includes(a.syns)); };
 // something is left in a level while a thing lies there, an adventure is not played or a fish there is not in the book
-const levelLeft = lid => { const d = BANOR[lid]; return Object.values(d.saker || {}).some(id => !S.saker.includes(id)) || levelStops(lid).some(k => !S.stopp[k]) || (!!d.fiske && newFishAt(d.fiske))
+const levelLeft = lid => { const d = BANOR[lid]; return Object.values(d.saker || {}).some(id => !S.saker.includes(id)) || Object.keys(d.aventyr || {}).some(ch => !lvAdvDone(lid, ch)) || (!!d.fiske && newFishAt(d.fiske))
   || (!!d.hacka && S.saker.includes(d.hacka.verktyg) && d.hacka.kristaller.some(c => !S.hackat.includes(`${lid}:${c.x},${c.y}`) && crystalHolds(c)))
-  || (!!d.brunn && !S.brunnen && Object.keys(d.portar || {}).every(ch => portOpen(d, ch)) && d.brunn.stjarnfynd.some(id => S.saker.includes(id)))
+  || (!!d.brunn && !brunnStat(d) && Object.keys(d.portar || {}).every(ch => portOpen(d, ch)) && d.brunn.stjarnfynd.some(id => S.saker.includes(id)))
   || brunnPrisWaits(d); };
+// Each star room keeps its own state (brunn.stat, a field in S): Stjärnbrunnen S.brunnen and the gold room S.guldbrunnen
+// (2026-12-13), { fynd } once the star has risen
+const brunnStat = d => (d.brunn && S[d.brunn.stat || 'brunnen']) || null;
 // what the crystal pool gives for the find he dropped in it (brunn.pris, Peter 2026-12-03), and whether it still lies there
-const brunnPris = d => (d.brunn && S.brunnen && d.brunn.pris && d.brunn.pris[S.brunnen.fynd]) || null;
+const brunnPris = d => (d.brunn && brunnStat(d) && d.brunn.pris && d.brunn.pris[brunnStat(d).fynd]) || null;
 const brunnPrisWaits = d => { const id = brunnPris(d); return !!id && !!SAKER[id] && !S.saker.includes(id); };
 let LEVEL = null;   // { id, def, w, h, door, seen, held, path, move, spot, img, lamps, glints, pos }
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -1004,8 +1015,8 @@ function blockRef(L, ch, x, y){
 // Peter 2026-11-30). S.hackat holds "level:x,y".
 const lvHacked = (x, y) => !!(LEVEL.def.hacka && S.hackat.includes(`${LEVEL.id}:${x},${y}`));
 const lvCell = (x, y) => { if (!LEVEL || y < 0 || y >= LEVEL.h || x < 0 || x >= LEVEL.w) return '#'; const ch = LEVEL.def.rutor[y][x]; return portOpen(LEVEL.def, ch) ? '.' : lvHacked(x, y) ? LEVEL.def.hacka.skarvor : ch; };
-// the pool in Stjärnbrunnen is crystal he can walk on once the star is lit (S.brunnen, Peter 2026-12-03)
-const poolSolid = c => !!S.brunnen && !!LEVEL.def.brunn && c === LEVEL.def.brunn.bokstav;
+// the pool in Stjärnbrunnen is crystal he can walk on once the star is lit (S.brunnen, Peter 2026-12-03), in the gold room gold
+const poolSolid = c => !!LEVEL.def.brunn && !!brunnStat(LEVEL.def) && c === LEVEL.def.brunn.bokstav;
 const lvFree = (x, y) => { const c = lvCell(x, y); return c !== '#' && c !== '~' && (!(LEVEL.def.hinder || '').includes(c) || poolSolid(c)); };
 const lvTile = () => [Math.round(boy.x / TS), Math.round(boy.y / TS)];
 // without a lit light: only near an opening (L.near) or where he has seen with his light
@@ -1215,7 +1226,7 @@ function hackPink(){
 function levelSpot(){
   const [x, y] = lvTile(), near = lvNear;
   let sp = Object.keys(LEVEL.def.aventyr || {}).filter(ch => near(ch, 1)).join('');
-  if (LEVEL.def.fiske && Object.values(DIRS).some(([dx, dy]) => lvCell(x + dx, y + dy) === '~')) sp += '~';
+  if (Object.values(DIRS).some(([dx, dy]) => lvCell(x + dx, y + dy) === '~')) sp += '~';
   if (LEVEL.def.brunn && [...LEVEL.def.brunn.bokstav + LEVEL.def.brunn.kristall].some(ch => near(ch, 1))) sp += '*';
   // close to a port that is still shut (Peter 2026-11-30: the three crystals across the passage)
   if (Object.keys(LEVEL.def.portar || {}).some(ch => !portOpen(LEVEL.def, ch) && near(ch, 2))) sp += '^';
@@ -1268,7 +1279,7 @@ function arriveTile(){
     const [mx, my] = poolOf(L).mid, pid = brunnPris(L.def);
     if (x === mx && y === my){
       L.held = null; L.path = null;
-      S.saker.push(pid); renderPack(); saveSoon(); sparkle(boy.x + 8, boy.y + 2, 26, '#9fdcff'); buzz([40, 30, 90]);
+      S.saker.push(pid); renderPack(); saveSoon(); sparkle(boy.x + 8, boy.y + 2, 26, glansOf(L.def).gnista); buzz([40, 30, 90]);
       showNode(); itemModal(pid);
     }
   }
@@ -1307,7 +1318,8 @@ function levelFrame(now, dt){
   const sp = levelSpot();
   if (sp !== L.spot){ L.spot = sp; if (current && current.type === 'bana') showNode(); }
   // the camera follows him as on the big map
-  const [tx, ty] = cam.follow ? centerOn(boy.x + 8, boy.y + 8) : clampCam(cam.x, cam.y);
+  // ...or looks at something for a while (cam.focus: the crystal and its star while the star lights, 2026-12-14)
+  const [tx, ty] = cam.focus ? centerOn(cam.focus.x, cam.focus.y) : cam.follow ? centerOn(boy.x + 8, boy.y + 8) : clampCam(cam.x, cam.y);
   const k = 1 - Math.exp(-dt * 7);
   cam.x += (tx - cam.x) * k; cam.y += (ty - cam.y) * k;
   if (Math.abs(tx - cam.x) < .05) cam.x = tx; if (Math.abs(ty - cam.y) < .05) cam.y = ty;
@@ -1331,10 +1343,18 @@ function levelFrame(now, dt){
     const [ix, iy] = L.pos[ch], bob = Math.round(Math.sin(now / 380) * 1.5);
     ctx.drawImage(ENVELOPE, ix * TS + 8 - ENVELOPE.width / 2, iy * TS - 12 + bob);
   }
-  // the animal of an adventure (syns) swims in the water next to its letter until the adventure is played
+  // the animal of an adventure (syns) swims in the water next to its letter until the adventure is played, or sleeps in its bed
+  // (bo, a letter next to it: Knaster in his nest in Guldgrottan, 2026-12-13), breathing slowly with a wisp of smoke now and then
   for (const [ch, a] of Object.entries(L.def.aventyr || {})){
-    if (!a.syns || !PETS[a.syns] || S.stopp[`bana:${L.id}:${ch}`] || !L.pos[ch]) continue;
-    const [ax, ay] = L.pos[ch], wet = Object.values(DIRS).map(([dx, dy]) => [ax + dx, ay + dy]).find(([x, y]) => lvCell(x, y) === '~');
+    if (!a.syns || !PETS[a.syns] || lvAdvDone(L.id, ch) || !L.pos[ch]) continue;
+    const [ax, ay] = L.pos[ch];
+    if (a.bo && L.pos[a.bo]){
+      const [bx, by] = L.pos[a.bo], P = PETS[a.syns], breath = Math.sin(now / 900);
+      ctx.drawImage(P.left[0], bx * TS, by * TS - 5 + (breath > .3 ? 0 : 1));
+      if (Math.random() < .012) FX.push({ k: 'spark', x: bx * TS + 3, y: by * TS + 2, vx: -3, vy: -8, t: 0, life: 1.2, col: '#9a8f88' });
+      continue;
+    }
+    const wet = Object.values(DIRS).map(([dx, dy]) => [ax + dx, ay + dy]).find(([x, y]) => lvCell(x, y) === '~');
     if (!wet) continue;
     const t = now / 1400, P = PETS[a.syns], f = Math.floor(now / 300) % 2;
     ctx.save(); ctx.globalAlpha = .75;
@@ -1475,6 +1495,17 @@ function drawScene(now){
 // and lies there until he walks to it. Nothing here gives stardust.
 let BRUNN_SCENE = null, FLIGHT = null;
 const RUIN = karta.ruintornet;
+// The colours of a level's crystals and its star (glans in banor.json): blue crystal in Gruvgången, gold in Guldgrottan (2026-12-13).
+// pool: the three blues from the top left, the glare's edge, the glare, the specks, the lip and the dark sides.
+const GLANS = {
+  kristall: { kant: '#9fdcff', kantAv: '#1d2c33', ljus: '#f2fbff', mittAv: '#6fb1ff', av: '#3f78b0', gnista: '#9fdcff', gnista2: '#c0eaff', sken: '190,230,255', flyg: '200,235,255', strak: '235,250,255', mjolk: '#f4fbff', pris: '#dcf7f9', landa: '#e8f8ff', port: '#f0c8ff', portUpp: '#f4d4ff',
+    pool: ['#6fb1ff', '#4f9ae8', '#3a7fd0', '#9fdcff', '#e8fbff', '#dcf7f9', '#1d2c33', '#2a4f78'] },
+  guld: { kant: '#ffe08a', kantAv: '#3a2412', ljus: '#fffbe6', mittAv: '#f2c14e', av: '#b07a22', gnista: '#ffd75e', gnista2: '#ffe9a8', sken: '255,220,140', flyg: '255,226,150', strak: '255,246,214', mjolk: '#fff1c4', pris: '#fff2b0', landa: '#fff4d6', port: '#ffe08a', portUpp: '#fff0b8',
+    pool: ['#ffd75e', '#f2c14e', '#d9a23a', '#ffe9a8', '#fffbe6', '#fff2b0', '#3a2412', '#8a5a1c'] },
+};
+const glansOf = d => GLANS[(d && d.glans) || 'kristall'] || GLANS.kristall;
+// the star rooms in the order their stars stand over Ruintornet, left to right
+const BRUNNAR = Object.entries(BANOR).filter(([, d]) => d.brunn).map(([lid, d]) => ({ lid, d, key: d.brunn.stat || 'brunnen' }));
 // Is he in the star room? The room is every cell that can be reached from the pool without going through a port (worked out once
 // per visit, the same whether the port is open or not). Droppsten plays there (Peter 2026-11-18).
 function inBrunn(){
@@ -1513,12 +1544,12 @@ function makeStar(R, r){
 }
 const STAR_BIG = makeStar(7, 3.1), STAR_SMALL = makeStar(4, 1.9);
 // lit: how many points shine (0 to 5), only: draw only what shines (over the dark)
-function drawStarPix(st, cx, cy, lit, only){
+function drawStarPix(st, cx, cy, lit, only, G = GLANS.kristall){
   const x0 = Math.round(cx - st.n / 2), y0 = Math.round(cy - st.n / 2);
   for (const p of st.px){
     const on = p.part === 0 ? lit >= 5 : p.part <= lit;
     if (only && !on) continue;
-    ctx.fillStyle = p.edge ? (on ? '#9fdcff' : '#1d2c33') : on ? '#f2fbff' : p.part === 0 ? '#6fb1ff' : '#3f78b0';
+    ctx.fillStyle = p.edge ? (on ? G.kant : G.kantAv) : on ? G.ljus : p.part === 0 ? G.mittAv : G.av;
     ctx.fillRect(x0 + p.x, y0 + p.y, 1, 1);
   }
 }
@@ -1540,19 +1571,19 @@ function crystalPool(L){
   const P = poolOf(L);
   if (P.img) return P.img;
   const W = P.w * TS, H = P.h * TS, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), set = new Set(P.cells.map(([x, y]) => x + ',' + y));
+  const g = c.getContext('2d'), set = new Set(P.cells.map(([x, y]) => x + ',' + y)), C = glansOf(L.def).pool;
   const inP = (px, py) => px >= 0 && py >= 0 && px < W && py < H && set.has((P.x0 + Math.floor(px / TS)) + ',' + (P.y0 + Math.floor(py / TS)));
   const s1 = Math.round((W + H) * .3), s2 = s1 + 7;
   for (let py = 0; py < H; py++) for (let px = 0; px < W; px++){
     if (!inP(px, py)) continue;
     const t = (px / W + py / H) / 2, d = px + py;
-    let col = t < .28 ? '#6fb1ff' : t < .6 ? '#4f9ae8' : '#3a7fd0';
-    if ((d === s1 - 1 || d === s2 + 1) && t < .75) col = '#9fdcff';   // the soft edges of the glare
-    if ((d === s1 || d === s1 + 1 || d === s2) && t < .75) col = '#e8fbff';   // glare
-    if ((px * 7 + py * 13) % 97 === 0) col = '#dcf7f9';   // bright specks
-    if (!inP(px, py - 3)) col = !inP(px, py - 2) ? '#1d2c33' : '#dcf7f9';   // the lip and the light edge under it
-    else if (!inP(px - 2, py) || !inP(px + 2, py)) col = '#2a4f78';
-    else if (!inP(px, py + 1)) col = '#2a4f78';
+    let col = t < .28 ? C[0] : t < .6 ? C[1] : C[2];
+    if ((d === s1 - 1 || d === s2 + 1) && t < .75) col = C[3];   // the soft edges of the glare
+    if ((d === s1 || d === s1 + 1 || d === s2) && t < .75) col = C[4];   // glare
+    if ((px * 7 + py * 13) % 97 === 0) col = C[5];   // bright specks
+    if (!inP(px, py - 3)) col = !inP(px, py - 2) ? C[6] : C[5];   // the lip and the light edge under it
+    else if (!inP(px - 2, py) || !inP(px + 2, py)) col = C[7];
+    else if (!inP(px, py + 1)) col = C[7];
     g.fillStyle = col; g.fillRect(px, py, 1, 1);
   }
   return P.img = c;
@@ -1561,22 +1592,22 @@ const FILL_MS = 3200;
 const easeInOut = t => t * t * (3 - 2 * t);
 function drawBrunn(now, L, over){
   const Bn = L.def.brunn; if (!Bn || !L.pos[Bn.kristall]) return;
-  const Sc = BRUNN_SCENE && BRUNN_SCENE.L === L ? BRUNN_SCENE : null, done = !!S.brunnen && !Sc;
+  const Sc = BRUNN_SCENE && BRUNN_SCENE.L === L ? BRUNN_SCENE : null, lit0 = !!brunnStat(L.def), done = lit0 && !Sc, G = glansOf(L.def);
   const P = L.pos[Bn.bokstav] ? poolOf(L) : null, tPool = Sc ? now - Sc.t0 : Infinity;
   // the drop: the water turns white as milk (half a second), and under the white it has set to crystal, which shows as it fades
-  const white = !S.brunnen ? 0 : tPool < 500 ? tPool / 500 : tPool < 900 ? 1 : tPool < 2400 ? 1 - (tPool - 900) / 1500 : 0;
-  if (!over && P && S.brunnen){
+  const white = !lit0 ? 0 : tPool < 500 ? tPool / 500 : tPool < 900 ? 1 : tPool < 2400 ? 1 - (tPool - 900) / 1500 : 0;
+  if (!over && P && lit0){
     if (tPool > 700){
       ctx.drawImage(crystalPool(L), P.x0 * TS, P.y0 * TS);
       for (const g of L.glints){ if (lvCell(Math.floor(g.x / TS), Math.floor(g.y / TS)) !== Bn.bokstav) continue; const a = Math.sin(now / g.sp + g.ph); if (a > .6){ ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(g.x, g.y, a > .93 ? 2 : 1, 1); } }
     }
-    if (white > 0){ ctx.save(); ctx.globalAlpha = white; ctx.fillStyle = '#f4fbff'; for (const [x, y] of P.cells) ctx.fillRect(x * TS, y * TS, TS, TS); ctx.restore(); }
+    if (white > 0){ ctx.save(); ctx.globalAlpha = white; ctx.fillStyle = G.mjolk; for (const [x, y] of P.cells) ctx.fillRect(x * TS, y * TS, TS, TS); ctx.restore(); }
     // the prize lies in the middle of the crystal pool from when the star rises until he picks it up, bobbing like a thing in a level
     const pid = brunnPrisWaits(L.def) && (!Sc || Sc.stiger) ? brunnPris(L.def) : null;
     if (pid){
       const ico = KAT[katOf(pid)].ico, [ix, iy] = P.mid, bob = Math.round(Math.sin(now / 300));
       ctx.drawImage(ico, ix * TS + (TS - ico.width) / 2, iy * TS + (TS - ico.height) / 2 - 1 + bob);
-      if (Math.random() < .03) FX.push({ k: 'spark', x: ix * TS + 4 + Math.random() * 8, y: iy * TS + 4, vx: 0, vy: -10, t: 0, life: .5, col: Math.random() < .5 ? '#ffffff' : '#9fdcff' });
+      if (Math.random() < .03) FX.push({ k: 'spark', x: ix * TS + 4 + Math.random() * 8, y: iy * TS + 4, vx: 0, vy: -10, t: 0, life: .5, col: Math.random() < .5 ? '#ffffff' : G.gnista });
     }
   }
   const K = blockAt(L, Bn.kristall);
@@ -1589,15 +1620,15 @@ function drawBrunn(now, L, over){
   const sx = K.cx, sy = K.y0 * TS - 6;   // the star sits on the tip of the crystal
   let rise = 0, fade = 1;
   if (Sc && Sc.stiger){ const t = Math.min(1, (now - Sc.stiger) / 2600); rise = 150 * t * t; fade = 1 - t; }
-  const star = !S.brunnen || (Sc && fade > 0);
+  const star = !lit0 || (Sc && fade > 0);
   if (!over){
     const lamp = L.lamps.find(l => l.ch === Bn.ljus); if (lamp) lamp.glow = done ? 1 : fill * 4.2;
-    if (star) drawStarPix(STAR_BIG, sx, sy - rise, lit, false);
+    if (star) drawStarPix(STAR_BIG, sx, sy - rise, lit, false, G);
     return;
   }
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   // the white pool shines over the dark too while it is white, and the crystal pool glimmers faintly afterwards
-  if (P && S.brunnen){
+  if (P && lit0){
     if (white > 0){ ctx.globalAlpha = white * .7; ctx.fillStyle = '#ffffff'; for (const [x, y] of P.cells) ctx.fillRect(x * TS, y * TS, TS, TS); }
     if (tPool > 700){ ctx.globalAlpha = .1 + .05 * Math.sin(now / 700); ctx.drawImage(crystalPool(L), P.x0 * TS, P.y0 * TS); }
   }
@@ -1612,7 +1643,7 @@ function drawBrunn(now, L, over){
       ctx.save(); ctx.beginPath(); ctx.rect(K.x0 * TS, lvl - 1, K.w * TS, 3); ctx.clip();
       ctx.globalAlpha = 1; crystal(); crystal();
       ctx.restore();
-      if (Math.random() < .25) FX.push({ k: 'spark', x: sx + (Math.random() - .5) * K.w * TS * .5, y: lvl, vx: (Math.random() - .5) * 8, vy: -14 - Math.random() * 10, t: 0, life: .5, col: Math.random() < .5 ? '#ffffff' : '#c0eaff' });
+      if (Math.random() < .25) FX.push({ k: 'spark', x: sx + (Math.random() - .5) * K.w * TS * .5, y: lvl, vx: (Math.random() - .5) * 8, vy: -14 - Math.random() * 10, t: 0, life: .5, col: Math.random() < .5 ? '#ffffff' : G.gnista2 });
     }
   }
   // a point that lights sends out a short streak of light, like the lighthouse's but small, that fades (Peter 2026-12-03)
@@ -1621,15 +1652,15 @@ function drawBrunn(now, L, over){
     const ang = -Math.PI / 2 + (st.k - 1) * Math.PI * 2 / 5, tx = sx + Math.cos(ang) * 5, ty = sy - rise + Math.sin(ang) * 5;
     const len = 14 + 14 * Math.sqrt(a), w = .2 - .08 * a, al = (1 - a) * (1 - a);
     ctx.globalAlpha = fade;
-    const g = ctx.createRadialGradient(tx, ty, 0, tx, ty, len); g.addColorStop(0, `rgba(235,250,255,${.8 * al})`); g.addColorStop(1, 'rgba(235,250,255,0)');
+    const g = ctx.createRadialGradient(tx, ty, 0, tx, ty, len); g.addColorStop(0, `rgba(${G.strak},${.8 * al})`); g.addColorStop(1, `rgba(${G.strak},0)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.arc(tx, ty, len, ang - w, ang + w); ctx.closePath(); ctx.fill();
   }
   // the star glimmers faintly over the dark even before it is lit, since it sits above the crystal's own light (2026-11-30)
   if (star){
     ctx.globalAlpha = fade;
-    const g = ctx.createRadialGradient(sx, sy - rise, 0, sx, sy - rise, 10 + lit * 3); g.addColorStop(0, `rgba(190,230,255,${lit ? .55 : .22 + .06 * Math.sin(now / 500)})`); g.addColorStop(1, 'rgba(190,230,255,0)');
+    const g = ctx.createRadialGradient(sx, sy - rise, 0, sx, sy - rise, 10 + lit * 3); g.addColorStop(0, `rgba(${G.sken},${lit ? .55 : .22 + .06 * Math.sin(now / 500)})`); g.addColorStop(1, `rgba(${G.sken},0)`);
     ctx.fillStyle = g; ctx.fillRect(sx - 30, sy - rise - 30, 60, 60);
-    ctx.globalCompositeOperation = 'source-over'; drawStarPix(STAR_BIG, sx, sy - rise, lit, false);
+    ctx.globalCompositeOperation = 'source-over'; drawStarPix(STAR_BIG, sx, sy - rise, lit, false, G);
   }
   ctx.restore();
 }
@@ -1645,20 +1676,22 @@ function brunnChoose(){
 }
 function dropIn(id){
   const L = LEVEL, Bn = L.def.brunn, name = SAKER[id].bestamd || SAKER[id].namn, P = poolOf(L);
-  if (S.brunnen || !Bn.stjarnfynd.includes(id)) return toNode();
-  sparkle(P.cx, P.cy, 10, '#9fdcff');
+  if (brunnStat(L.def) || !Bn.stjarnfynd.includes(id)) return toNode();
+  sparkle(P.cx, P.cy, 10, glansOf(L.def).gnista);
   // the find is gone for good and the star is lit. What it gives (pris) appears on the pool when the star rises (arriveTile).
   S.saker = S.saker.filter(x => x !== id);
-  S.brunnen = { fynd: id };
+  S[Bn.stat || 'brunnen'] = { fynd: id };
   saveSoon(); renderPack(); renderRumors();
   const Sc = BRUNN_SCENE = { L, t0: performance.now(), fyll: 0, spetsar: 0, strak: [], stiger: 0 };
+  const K = blockAt(L, Bn.kristall);   // the camera shows the crystal and its star, also on a big screen (granskning 2026-12-14)
+  cam.follow = false; cam.focus = { x: K.cx, y: K.y0 * TS + 2 * TS, until: performance.now() + 600000 };
   setTimeout(() => { if (BRUNN_SCENE === Sc){ sparkle(P.cx, P.cy, 22, '#ffffff'); buzz([40, 30, 120]); } }, 480);
   brunnStep(0, name);
 }
 function brunnStep(i, name){
   const Sc = BRUNN_SCENE; if (!Sc || LEVEL !== Sc.L) return;
-  const L = Sc.L, Bn = L.def.brunn, K = blockAt(L, Bn.kristall), sx = K.cx, sy = K.y0 * TS - 6;
-  if (i === 1){ Sc.fyll = performance.now(); sparkle(sx, (K.y0 + K.h) * TS - 8, 14, '#9fdcff'); buzz([60]); }
+  const L = Sc.L, Bn = L.def.brunn, K = blockAt(L, Bn.kristall), sx = K.cx, sy = K.y0 * TS - 6, G = glansOf(L.def);
+  if (i === 1){ Sc.fyll = performance.now(); sparkle(sx, (K.y0 + K.h) * TS - 8, 14, G.gnista); buzz([60]); }
   // the points light when the crystal is full, one with each note of the star's tune
   if (i === 2) setTimeout(() => {
     if (BRUNN_SCENE !== Sc) return;
@@ -1667,7 +1700,7 @@ function brunnStep(i, name){
   }, Math.max(500, Sc.fyll + FILL_MS + 250 - performance.now()));
   if (i === 3){
     Sc.stiger = performance.now(); setTimeout(() => starFlight(Sc), 2800);
-    if (brunnPrisWaits(L.def)){ const [mx, my] = poolOf(L).mid; sparkle(mx * TS + 8, my * TS + 8, 24, '#dcf7f9'); }
+    if (brunnPrisWaits(L.def)){ const [mx, my] = poolOf(L).mid; sparkle(mx * TS + 8, my * TS + 8, 24, G.pris); }
   }
   startDialog([{ p: null, t: Bn.steg[i].replace('{namn}', name) }], () => i === 3 ? [] : [{ label: 'Fortsätt', run: () => brunnStep(i + 1, name) }]);
 }
@@ -1676,18 +1709,19 @@ function brunnStep(i, name){
 function starFlight(Sc){
   if (BRUNN_SCENE !== Sc || LEVEL !== Sc.L) return;
   const L = LEVEL, d = L.def, n = NODES[d.ingang], home = NODES[S.node];
-  const from = { x: n.x * TS + 8, y: (n.y - 3) * TS }, to = { x: RUIN.x * TS + 8, y: RUIN.y * TS - 8 };
+  const from = { x: n.x * TS + 8, y: (n.y - 3) * TS }, to = ruinSpot(d.brunn.stat || 'brunnen');
   const keep = { L, x: boy.x, y: boy.y, dir: boy.dir, trail: trail.slice() };
   LEVEL = null; $('#dpad').hidden = true; boy.x = home.x * TS; boy.y = home.y * TS;
   const t0 = performance.now(), dur = 7000;
-  FLIGHT = { t0, dur, from, to, keep, landed: false, next: 0 };
+  FLIGHT = { t0, dur, from, to, keep, landed: false, next: 0, key: d.brunn.stat || 'brunnen', G: glansOf(d) };
   lastRevealKey = ''; revealAround(from.x, from.y, 2); lastRevealKey = '';
-  cam.follow = false; cam.focus = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 - 8, until: t0 + 600000 };
+  // the camera follows the light (drawFlight), so the tower is seen when it lands also after a long flight (granskning 2026-12-14)
+  cam.follow = false; cam.focus = { x: from.x, y: from.y - 20, until: t0 + 600000 };
   centerOn(cam.focus.x, cam.focus.y, true);
   setTimeout(() => {
     if (!FLIGHT) return;
     FLIGHT.landed = true; lastRevealKey = ''; revealAround(to.x, to.y + 8, 3); lastRevealKey = '';
-    sparkle(to.x, to.y, 30, '#e8f8ff'); buzz([80, 60, 200]); saveSoon();
+    sparkle(to.x, to.y, 30, FLIGHT.G.landa); buzz([80, 60, 200]); saveSoon();
     setTimeout(() => startDialog([{ p: null, t: d.brunn.landat }], () => [{ label: esc(d.brunn.tillbaka), run: backToRoom }]), 900);
   }, dur);
 }
@@ -1704,24 +1738,33 @@ function drawFlight(now){
   const F = FLIGHT; if (!F || F.landed) return;
   const p = Math.min(1, (now - F.t0) / F.dur), rise = Math.min(1, p / .3), g = Math.max(0, (p - .3) / .7), e = g * g * (3 - 2 * g);
   const x = F.from.x + (F.to.x - F.from.x) * e, y = F.from.y - 40 * rise + (F.to.y - F.from.y + 40) * e;
-  if (now > F.next){ F.next = now + 70; FX.push({ k: 'spark', x: x + (Math.random() - .5) * 4, y: y + (Math.random() - .5) * 4, vx: (Math.random() - .5) * 6, vy: 4 + Math.random() * 6, t: 0, life: .6, col: Math.random() < .5 ? '#ffffff' : '#c0eaff' }); }
+  if (cam.focus){ cam.focus.x = x; cam.focus.y = y; }
+  if (now > F.next){ F.next = now + 70; FX.push({ k: 'spark', x: x + (Math.random() - .5) * 4, y: y + (Math.random() - .5) * 4, vx: (Math.random() - .5) * 6, vy: 4 + Math.random() * 6, t: 0, life: .6, col: Math.random() < .5 ? '#ffffff' : F.G.gnista2 }); }
   ctx.save(); ctx.globalAlpha = Math.min(1, p * 8);
   ctx.globalCompositeOperation = 'lighter';
-  const gr = ctx.createRadialGradient(x, y, 0, x, y, 16); gr.addColorStop(0, 'rgba(200,235,255,.8)'); gr.addColorStop(1, 'rgba(200,235,255,0)');
+  const gr = ctx.createRadialGradient(x, y, 0, x, y, 16); gr.addColorStop(0, `rgba(${F.G.flyg},.8)`); gr.addColorStop(1, `rgba(${F.G.flyg},0)`);
   ctx.fillStyle = gr; ctx.fillRect(x - 16, y - 16, 32, 32);
-  ctx.globalCompositeOperation = 'source-over'; drawStarPix(STAR_SMALL, x, y, 5, false);
+  ctx.globalCompositeOperation = 'source-over'; drawStarPix(STAR_SMALL, x, y, 5, false, F.G);
   ctx.restore();
 }
-// the star over Ruintornet: it bobs a little and shines brighter at night. Under the fog it is hidden like everything else.
+// Where a star stands over Ruintornet: alone in the middle, or side by side when both have risen (the blue one to the left, the gold
+// one to the right, 2026-12-13)
+function ruinSpot(key){
+  const lit = BRUNNAR.filter(b => S[b.key]), i = Math.max(0, lit.findIndex(b => b.key === key)), n = lit.length;
+  return { x: RUIN.x * TS + 8 + (n > 1 ? Math.round((i - (n - 1) / 2) * 12) : 0), y: RUIN.y * TS - 8 };
+}
+// the stars over Ruintornet: they bob a little and shine brighter at night. Under the fog they are hidden like everything else.
 function drawRuinStar(now){
-  if (!RUIN || !S.brunnen || (FLIGHT && !FLIGHT.landed)) return;
-  if (!DEBUG.mode && !seenAt(RUIN.x, RUIN.y)) return;
-  const x = RUIN.x * TS + 8, y = RUIN.y * TS - 8 + Math.round(Math.sin(now / 600) * 1.5), r = 9 + 7 * nightLevel;
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const gr = ctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(200,235,255,${.35 + .4 * nightLevel})`); gr.addColorStop(1, 'rgba(200,235,255,0)');
-  ctx.fillStyle = gr; ctx.fillRect(x - r, y - r, r * 2, r * 2);
-  ctx.restore();
-  drawStarPix(STAR_SMALL, x, y, 5, false);
+  if (!RUIN || (!DEBUG.mode && !seenAt(RUIN.x, RUIN.y))) return;
+  BRUNNAR.forEach((b, k) => {
+    if (!S[b.key] || (FLIGHT && !FLIGHT.landed && FLIGHT.key === b.key)) return;
+    const p = ruinSpot(b.key), G = glansOf(b.d), x = p.x, y = p.y + Math.round(Math.sin(now / 600 + k * 2.1) * 1.5), r = 9 + 7 * nightLevel;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const gr = ctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${G.flyg},${.35 + .4 * nightLevel})`); gr.addColorStop(1, `rgba(${G.flyg},0)`);
+    ctx.fillStyle = gr; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.restore();
+    drawStarPix(STAR_SMALL, x, y, 5, false, G);
+  });
 }
 
 /* ---------- natten då stjärnorna föll ---------- */
@@ -1924,8 +1967,8 @@ function playFlute(){
   // once he knows it, the whole melody is played only at Ihåliga eken; everywhere else just the beginning (Peter 2026-10-26)
   if (S.melodi && S.node === MELODI.vind && !LEVEL){
     const dur = Musik.trad('flojt'); flojtTill = performance.now() + dur * 1000; fluteNotes(dur, 14);
-    // the whole melody played at the oak: the oak opens (the cave behind it comes later) and the place has nothing left (Peter 2026-10-30)
-    if (!S.ekenOppen) setTimeout(() => { S.ekenOppen = true; saveSoon(); buildTerrain(); sparkle(NODES[MELODI.vind].x*TS + 16, NODES[MELODI.vind].y*TS - 10, 26); }, dur * 1000);
+    // the whole melody played at the oak: the oak opens, and a hole leads down to Guldgrottan (Peter 2026-10-30 and 2026-12-13)
+    if (!S.ekenOppen) setTimeout(() => { S.ekenOppen = true; saveSoon(); buildTerrain(); sparkle(NODES[MELODI.vind].x*TS + 16, NODES[MELODI.vind].y*TS - 10, 26); showNode(); if (MELODI.oppnad) toast(MELODI.oppnad); }, dur * 1000);
     return;
   }
   const dur = Musik.trad('borjan');
@@ -1952,10 +1995,11 @@ function playFlute(){
 function levelFlute(dur){
   const L = LEVEL, now = performance.now(), bx = boy.x + 8, by = boy.y + 8;
   const near = L.lamps.filter(l => l.k === 'kristall' && Math.hypot(l.x - bx, l.y - by) < 4.5 * TS);
+  const G = glansOf(L.def);
   if (near.length){
     Musik.trad('eko');
     for (const l of near) l.ring = now + dur * 1000;
-    Musik.tradToner('eko').forEach((t, i) => setTimeout(() => { if (LEVEL !== L) return; const l = near[i % near.length]; sparkle(l.x, l.y - 3, 2, '#9fdcff'); }, t * 1000 + 90));
+    Musik.tradToner('eko').forEach((t, i) => setTimeout(() => { if (LEVEL !== L) return; const l = near[i % near.length]; sparkle(l.x, l.y - 3, 2, G.gnista); }, t * 1000 + 90));
   }
   // close to any cell of the port (a big port covers several)
   const closeTo = ch => { const B = blockAt(L, ch); for (let y = B.y0; y < B.y0 + B.h; y++) for (let x = B.x0; x < B.x0 + B.w; x++) if (Math.hypot(x * TS + 8 - bx, y * TS + 8 - by) < 1.6 * TS) return true; return false; };
@@ -1970,7 +2014,7 @@ function levelFlute(dur){
     times.forEach((t, i) => setTimeout(() => {
       if (LEVEL !== L) return;
       if (lamp){ lamp.glow = i + 1; lamp.ring = performance.now() + 300; }
-      sparkle(B.cx, B.cy - 2, 4 + i * 2, '#f0c8ff');   // the gate's crystals are a touch pink (Peter 2026-11-30)
+      sparkle(B.cx, B.cy - 2, 4 + i * 2, G.port);   // the gate's crystals are a touch pink (Peter 2026-11-30), in gold gold
       if (i === times.length - 1) setTimeout(() => openPort(L, ch, p), 500);
     }, t * 1000 + 50));
   }, dur * 1000 + 600);
@@ -1979,7 +2023,7 @@ function openPort(L, ch, p){
   if (LEVEL !== L || S.hittat.includes(p.id)) return;
   S.hittat.push(p.id); saveSoon(); renderRumors();
   const B = blockAt(L, ch);
-  sparkle(B.cx, B.cy, 40 * B.w, '#f4d4ff'); setTimeout(() => sparkle(B.cx, B.cy + 4, 24 * B.w, '#ffffff'), 200);
+  sparkle(B.cx, B.cy, 40 * B.w, glansOf(L.def).portUpp); setTimeout(() => sparkle(B.cx, B.cy + 4, 24 * B.w, '#ffffff'), 200);
   buzz([60, 40, 60, 40, 220]);
   L.lamps = L.lamps.filter(l => l.ch !== ch);
   L.img = levelPicture();
@@ -2129,7 +2173,7 @@ const PLACE_PARTS = [
   { on: id => !!STOPP[id] && (isDay() || !!STOPP[id].alltid), block: id => stopBlock(id), active: id => !S.stopp[id] },
   { on: id => !isDay() && !!NATTSTOPP[id] && villkorOk(NATTSTOPP[id]), block: id => stopBlock('natt:' + id), active: id => !S.stopp['natt:' + id] },
   // the way into a level: yellow while something is left there and he has a light he can take in
-  { on: id => !!levelAt(id), block: id => levelEntryBlock(id), active: id => (guardHere(id) && !S.natt) || (Object.keys(LIGHTS).some(x => S.saker.includes(x)) && levelLeft(levelAt(id)[0])) },
+  { on: id => !!levelAt(id) && levelOpen(levelAt(id)[1]), block: id => levelEntryBlock(id), active: id => (guardHere(id) && !S.natt) || (Object.keys(LIGHTS).some(x => S.saker.includes(x)) && levelLeft(levelAt(id)[0])) },
   { on: id => !!viraHere() && id === VIRA.plats, block: () => viraBlock(), active: () => true },                       // a shop
   { on: id => !!neighbour() && id === GRANNE.plats, block: () => neighbourBlock(), active: () => !S.saker.includes(GRANNE.ger) },
   { on: id => !!shaftMaker() && id === shaftMaker().plats, block: () => shaftBlock(), active: () => true },   // a shaft for the pickaxe head
@@ -2353,8 +2397,12 @@ function nisseBuy(id, n){
 // swaps it for the find with star power that belongs to it. A find she has taken is gone for good (S.salt), like one sold to Nisse,
 // so fishing does not give it back. She is there day and night. S.alva: he has talked to her.
 const ALVA = berattelse.alva;
-const DRAKT = Object.entries((BANOR.grotta && BANOR.grotta.brunn && BANOR.grotta.brunn.pris) || {});   // [find, part]
-const alvaVaror = () => DRAKT.filter(([, del]) => SAKER[del] && !S.saker.includes(del));
+// The gold suit (the gold room in Guldgrottan, 2026-12-13) she has once its star has risen, and the first time after that she says
+// so (alva.hejGuld, S.alvaGuld).
+const DRAKT = () => Object.values(BANOR).filter(d => d.brunn && d.brunn.pris && brunnStat(d)).flatMap(d => Object.entries(d.brunn.pris));   // [find, part]
+const alvaVaror = () => DRAKT().filter(([, del]) => SAKER[del] && !S.saker.includes(del));
+const alvaGnista = del => glansOf(Object.values(BANOR).find(d => d.brunn && d.brunn.pris && Object.values(d.brunn.pris).includes(del))).gnista;
+const alvaNyGuld = () => !!S.guldbrunnen && !S.alvaGuld && !!ALVA.hejGuld;
 function alvaBlock(){
   const here = S.node === ALVA.plats && !boy.route;
   return `<div class="plot"><div><b>${esc(ALVA.rubrik)}</b></div>${here ? `<button class="btn" type="button" data-alva="1">${esc(ALVA.knapp)}</button>` : ''}</div>`;
@@ -2363,7 +2411,10 @@ function startAlva(seen, line){
   // a part whose find he has is only swapped, so he never pays stardust for it by mistake
   const first = !S.alva, wares = alvaVaror(), swaps = wares.filter(([f]) => S.saker.includes(f)), buys = wares.filter(([f]) => !S.saker.includes(f));
   if (first){ S.alva = true; saveSoon(); }
-  const lines = line ? [line] : first ? ALVA.hej : [wares.length ? ALVA.hejIgen : ALVA.inget];
+  // the gold suit the first time after its star (also on the very first visit, if he lit the gold star before he met her)
+  const guld = !line && alvaNyGuld();
+  if (guld){ S.alvaGuld = true; saveSoon(); }
+  const lines = line ? [line] : [...(first ? ALVA.hej : []), ...(guld ? ALVA.hejGuld : []), ...(first || guld ? [] : [wares.length ? ALVA.hejIgen : (S.guldbrunnen && ALVA.ingetAlla) || ALVA.inget])];
   startDialog(lines.map(t => ({ p: ALVA.person, t })), () => { renderRumors(); return [
     ...(buys.length ? [{ rubrik: 'Köp' }] : []),
     ...buys.map(([, del]) => buyChoice(del, ALVA.pris, 0, () => alvaBuy(del))),
@@ -2376,13 +2427,13 @@ function alvaBuy(del){
   if (S.saker.includes(del)) return startAlva(true);
   if (S.coins < ALVA.pris){ toast(berattelse.dialog.ingaStoft.replace('{n}', ALVA.pris - S.coins)); return; }
   spend(ALVA.pris); updateHud('coins'); S.saker.push(del); renderPack(); saveSoon();
-  sparkle(boy.x + 8, boy.y + 2, 18, '#9fdcff');
+  sparkle(boy.x + 8, boy.y + 2, 18, alvaGnista(del));
   startAlva(true, ALVA.tack); itemModal(del);
 }
 function alvaSwap(del, f){
   if (S.saker.includes(del) || !S.saker.includes(f)) return startAlva(true);
   S.saker = S.saker.filter(x => x !== f); S.salt['fynd:' + f] = true; S.saker.push(del); renderPack(); saveSoon();
-  sparkle(boy.x + 8, boy.y + 2, 18, '#9fdcff');
+  sparkle(boy.x + 8, boy.y + 2, 18, alvaGnista(del));
   startAlva(true, ALVA.tackByt); itemModal(del);
 }
 // The kinds he has caught that are fish (a frog or a crayfish is no fish, fiske.fiskar ingenFisk)
@@ -2508,7 +2559,7 @@ function renderPanel(view){
     const n = NODES[view.id];
     // No road buttons (Peter 2026-10-18): he walks by tapping the dots on the map, or with the arrow keys
     // a place can have its own text for the night (berattelse.json platser natt)
-    const ptext = pondHidden(n.id) ? (S.natt ? DAMM.torrNatt : DAMM.torrText) : S.natt && berattelse.platser[n.id] && berattelse.platser[n.id].natt || n.text;
+    const ptext = pondHidden(n.id) ? (S.natt ? DAMM.torrNatt : DAMM.torrText) : S.natt && berattelse.platser[n.id] && berattelse.platser[n.id].natt || (S.ekenOppen && n.id === MELODI.vind && berattelse.platser[n.id].textOppen) || n.text;
     if (!boy.route) setTimeout(() => hearRumor(`plats:${n.id}:${S.natt ? 'natt' : 'dag'}`), 600);
     h = `<span class="tag">Du är här</span><h2>${esc(n.name)}</h2><p>${esc(ptext)}</p><div class="panel-body">`;
     // Everything the place offers comes from PLACE_PARTS (the same list that colours the plate). At night everything is closed
@@ -2520,12 +2571,12 @@ function renderPanel(view){
   } else if (view.type === 'bana'){
     // In a level: what is around him (levelSpot), a way back out, and how to walk
     const L = LEVEL, d = L.def, T = d.texter, sp = L.spot || levelSpot();
-    const advs = Object.keys(d.aventyr || {}).filter(ch => sp.includes(ch)), done = ch => S.stopp[`bana:${L.id}:${ch}`];
-    const text = sp.includes('!') ? T.ljusAv : advs.length ? T[advs[0] + (done(advs[0]) ? 'Klar' : '')] : sp.includes('*') ? (S.brunnen ? (brunnPrisWaits(d) && !BRUNN_SCENE ? d.brunn.textPris : d.brunn.textEfter) : d.brunn.text) : sp.includes('^') ? T.port : sp.includes('~') ? T.vatten : sp.includes('E') ? T.E : sp.includes('X') ? T.X : d.text;
+    const advs = Object.keys(d.aventyr || {}).filter(ch => sp.includes(ch)), done = ch => lvAdvDone(L.id, ch), lit = brunnStat(d);
+    const text = sp.includes('!') ? T.ljusAv : advs.length ? T[advs[0] + (done(advs[0]) ? 'Klar' : '')] : sp.includes('*') ? (lit ? (brunnPrisWaits(d) && !BRUNN_SCENE ? d.brunn.textPris : d.brunn.textEfter) : d.brunn.text) : sp.includes('^') ? T.port : sp.includes('~') ? T.vatten : sp.includes('E') ? T.E : sp.includes('X') ? T.X : d.text;
     h = `<span class="tag">Du är här</span><h2>${esc(d.namn)}</h2><p>${esc(text)}</p><div class="panel-body">`;
-    for (const ch of advs) h += stopBlock(`bana:${L.id}:${ch}`);
-    if (sp.includes('*') && !sp.includes('!')) h += `<div class="plot"><div><b>${esc(d.brunn.rubrik)}</b></div>${BRUNN_SCENE || S.brunnen ? '' : `<button class="btn" type="button" data-brunn="1">${esc(d.brunn.knapp)}</button>`}</div>`;
-    if (sp.includes('~')) h += fishBlock(d.fiske);
+    for (const ch of advs) if (S.stopp[`bana:${L.id}:${ch}`] || !done(ch)) h += stopBlock(`bana:${L.id}:${ch}`);
+    if (sp.includes('*') && !sp.includes('!')) h += `<div class="plot"><div><b>${esc(d.brunn.rubrik)}</b></div>${BRUNN_SCENE || lit ? '' : `<button class="btn" type="button" data-brunn="1">${esc(d.brunn.knapp)}</button>`}</div>`;
+    if (sp.includes('~') && d.fiske) h += fishBlock(d.fiske);
     if (sp.includes('@') && !sp.includes('!')) h += levelLetters().map(k => `<div class="plot"><div><b>${esc(BREV[k].rubrik)}</b></div><button class="btn" type="button" data-mbrev="${k}">${esc(BREV[k].knapp)}</button></div>`).join('');
     if (sp.includes('H') && !sp.includes('!')) h += hackBlocks(T);
     if (sp.includes('^') && !sp.includes('!') && hasPick()) h += `<div><button class="btn" type="button" data-hackarosa="1">${esc(T.rosaKnapp)}</button></div>`;
@@ -2760,7 +2811,7 @@ const stopDef = key => key.startsWith('natt:') ? NATTSTOPP[key.slice(5)] : key.s
 function stopBlock(id){
   const s = stopDef(id), done = S.stopp[id], going = S.steg['stopp:' + id], here = (id.startsWith('bana:') ? !!LEVEL : S.node === id.replace('natt:', '')) && !boy.route;
   const btn = done || !here ? '' : `<button class="btn" type="button" data-stopp="${id}">${esc(going ? berattelse.dialog.stoppFortsatt : s.knapp)}</button>`;
-  return `<div class="plot"><div><b>${esc(s.rubrik)}</b>${done ? `<span>${esc(berattelse.dialog.stoppKlar)} ${esc(rewardText(done))}</span>` : ''}</div>${btn}</div>`;
+  return `<div class="plot"><div><b>${esc((done && s.rubrikKlar) || s.rubrik)}</b>${done ? `<span>${esc(berattelse.dialog.stoppKlar)} ${esc(rewardText(done))}</span>` : ''}</div>${btn}</div>`;
 }
 function startStop(id){
   if (S.stopp[id]) return;
@@ -2879,7 +2930,7 @@ function takeGift(p, id){
 // The name he has given an animal, or its own name until then (berattelse.json djur)
 const djurNamn = id => (S.namn && S.namn[id]) || berattelse.djur[id].namn;
 function giveAnimal(id, story, done){
-  if (S.djur.includes(id)) return;
+  if (S.djur.includes(id)) return done && done();
   S.djur.push(id);
   const D = berattelse.djur[id], fram = S.fram.length < MAX_FRAM;
   if (fram){ S.fram.push(id); petState.delete(id); }
@@ -2971,7 +3022,7 @@ function fyndLeder(id){
   if (VIRA && Object.values(VIRA.agn).some(o => o.byt === id)) return true;
   if (PLOTS.some(p => BYGG[p.bygg] && (BYGG[p.bygg].val || []).some(v => v.byte && v.byte.fynd === id && !S.bytt[p.id] && (!S.built[p.id] || S.valda[p.id] === v.id)))) return true;
   if (fyndValStops().some(([key, f]) => f === id && !S.stopp[key])) return true;
-  if (!S.brunnen && Object.values(BANOR).some(d => d.brunn && d.brunn.stjarnfynd.includes(id))) return true;
+  if (Object.values(BANOR).some(d => d.brunn && !brunnStat(d) && d.brunn.stjarnfynd.includes(id))) return true;
   return !!SKAFT && SKAFT.har === id && !S.saker.includes(SKAFT.ger) && (!S.built[SKAFT.tomt] || !!SKAFT.val[S.valda[SKAFT.tomt]]);
 }
 const katOf = id => SPECIAL.includes(id) ? 'sarskilt' : SAKER[id].typ === 'lock' ? 'lockbete' : SAKER[id].typ === 'verktyg' ? 'redskap'
@@ -3006,8 +3057,8 @@ let MOON_URL = '', showDoneRumors = false;
 // A find is up (fynd:) when it is no longer in the water: in the pack, sold, or dropped in Stjärnbrunnen. Then fishing does not
 // give it again, and the rumour about it stays solved. gjort: is something done in the game that has its own flag: the whole
 // melody learnt at Forsstranden (melodi) or the oak opened with it (ekenOppen), 2026-11-20.
-const GJORT = ['melodi', 'ekenOppen', 'brunnen', 'alva'];   // brunnen: the star has risen; alva: he has talked to Alva
-const fyndUppe = id => S.saker.includes(id) || !!S.salt['fynd:' + id] || !!(S.brunnen && S.brunnen.fynd === id);
+const GJORT = ['melodi', 'ekenOppen', 'brunnen', 'guldbrunnen', 'alva'];   // brunnen, guldbrunnen: the star has risen there; alva: he has talked to Alva
+const fyndUppe = id => S.saker.includes(id) || !!S.salt['fynd:' + id] || Object.values(BANOR).some(d => d.brunn && brunnStat(d) && brunnStat(d).fynd === id);
 function condOk(c){
   return c.split('|').some(x => {
     const i = x.indexOf(':'), k = x.slice(0, i), v = x.slice(i + 1);
@@ -3137,7 +3188,7 @@ function tellNews(){
 // encrypted in the page (#lasNyckel) and opens with the password, like the portraits. Without the key nothing is saved.
 // Stars and stardust are never saved: they are counted from the runes and scrolls. Only what he has spent is saved.
 const SAVE = { repo: '', file: '', key: '', sha: null, timer: 0, off: false, loaded: false };
-const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'intjant', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'hackat', 'alva'];
+const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'intjant', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'guldbrunnen', 'hackat', 'alva', 'alvaGuld'];
 const b64 = text => { const bytes = new TextEncoder().encode(text); let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
 const unb64 = data => new TextDecoder().decode(Uint8Array.from(atob(data.replace(/\s/g, '')), c => c.charCodeAt(0)));
 function spend(n){ S.coins -= n; S.spent += n; }

@@ -373,5 +373,249 @@
         }
       ]
     }
+  },
+  "ekgrotta": {
+    "namn": "Guldgrottan",
+    "text": "Ekens rötter slingrar sig genom taket som tjocka rep. Här och där glimmar det gult i väggarna.",
+    "in": "Du klättrar ner mellan rötterna. Under jorden öppnar sig en grotta som luktar mylla och gammal bark.",
+    "ut": "Du kryper ut ur grottan, och luften smakar skog igen.",
+    "ingang": "eken",
+    "utgang": "rothalet",
+    "oppnas": "ekenOppen",
+    "glans": "guld",
+    "utanLjus": 3,
+    "rutor": [
+      "################################E###",
+      "###############q.....q#########...##",
+      "##############..fffff..######abc.s##",
+      "##############..fffff..######.....##",
+      "##############..fffff..######.....##",
+      "X...##########..fffff..#####.....###",
+      "#...##########...mmm...#####..abq###",
+      "##...#########k..mmm..k#####.....###",
+      "##...##########.......#######...####",
+      "##..s############...#########...####",
+      "##...############...#########..#####",
+      "##ab.############PPP#########..#####",
+      "##..k...#########PPP#########..#####",
+      "###........................s...#####",
+      "########q...##s......q........######",
+      "########....s#########.abc...k######",
+      "#######......#########..~~~~~.######",
+      "#######.NK...##########.~~~~..######",
+      "#######...abc#######################",
+      "####################################"
+    ],
+    "bild": {
+      "golv": "d:1,13",
+      "vagg": "d:14,6",
+      "vatten": [
+        "d:0,5",
+        "d:1,5",
+        "d:2,5",
+        "d:0,6",
+        "d:1,6",
+        "d:2,6",
+        "d:0,7",
+        "d:1,7",
+        "d:2,7"
+      ],
+      "k": "o:5,21",
+      "q": "o:6,21",
+      "s": "o:7,21",
+      "a": "o:8,21",
+      "b": "o:9,21",
+      "c": "o:10,21",
+      "N": "o:5,22",
+      "P": "o:16,19",
+      "f": "o:11,19"
+    },
+    "ljus": {
+      "k": [
+        1.4,
+        0.55,
+        "255,198,96",
+        "kristall"
+      ],
+      "q": [
+        1.1,
+        0.45,
+        "255,198,96",
+        "kristall"
+      ],
+      "s": [
+        0.8,
+        0.35,
+        "255,198,96",
+        "kristall"
+      ],
+      "E": [
+        2.2,
+        0.8,
+        "255,255,230",
+        "dag"
+      ],
+      "X": [
+        2.2,
+        0.8,
+        "255,255,230",
+        "dag"
+      ],
+      "P": [
+        2.2,
+        0.6,
+        "255,206,110",
+        "kristall"
+      ],
+      "f": [
+        3.8,
+        0.6,
+        "255,210,120",
+        "kristall"
+      ]
+    },
+    "hinder": "kqsPfmN",
+    "portar": {
+      "P": {
+        "id": "guldporten",
+        "oppnad": "På sista tonen spricker guldkristallerna. De rasar ihop till glittrande damm som dalar ner över rötterna, och bakom dem öppnar sig ett rum som lyser gult."
+      }
+    },
+    "stora": {
+      "f": [
+        5,
+        4
+      ],
+      "P": [
+        3,
+        2
+      ]
+    },
+    "aventyr": {
+      "K": {
+        "rubrik": "Något sover i ett bo av kvistar",
+        "knapp": "Smyg fram till boet",
+        "syns": "knaster",
+        "bo": "N",
+        "aventyr": {
+          "start": "a",
+          "steg": {
+            "a": {
+              "t": "Längst in i kammaren ligger ett bo av kvistar och mossa. I boet sover en liten drake, inte större än en katt, med fjäll gröna som mossan på en gammal ek. Varje gång den andas ut pyser det rök ur näsborrarna.",
+              "val": [
+                {
+                  "label": "Sätt dig bredvid boet och vänta",
+                  "kostnad": 0,
+                  "text": "Du sätter dig på huk i mossan. Draken drar efter andan, nyser och vaknar med ett ryck.",
+                  "till": "b"
+                },
+                {
+                  "label": "Knacka försiktigt på en kvist",
+                  "kostnad": 0,
+                  "text": "Du knackar lätt på en kvist. Ett gult öga öppnar sig och stirrar på dig.",
+                  "till": "c"
+                }
+              ]
+            },
+            "b": {
+              "t": "Draken blinkar sömnigt mot ditt ljus. Sedan kryper den ur boet och nosar på dina skor. Där den låg glimmar något gult i mossan.",
+              "val": [
+                {
+                  "label": "Lyft försiktigt på mossan",
+                  "kostnad": 0,
+                  "text": "Under mossan ligger ett ekollon av rent guld. Draken har legat och ruvat på det som på ett ägg. Den nyser en liten rökpuff och kryper upp på din axel, som om ni just har gjort en affär. Den knastrar när den andas, så den får heta Knaster.",
+                  "till": {
+                    "djur": "knaster",
+                    "extra": "ekollon"
+                  }
+                },
+                {
+                  "label": "Klia draken bakom öronen",
+                  "kostnad": 0,
+                  "text": "Draken lutar huvudet mot din hand och börjar spinna som en katt. När du reser dig kryper den upp på din axel och vill inte gå ner igen. Den knastrar när den andas, så den får heta Knaster.",
+                  "till": {
+                    "djur": "knaster"
+                  }
+                }
+              ]
+            },
+            "c": {
+              "t": "Draken reser sig i boet och fräser. Ett litet moln av gnistor yr ut mellan tänderna. Sedan lägger den huvudet på sned och tittar nyfiket på dig.",
+              "val": [
+                {
+                  "label": "Sträck fram handen",
+                  "kostnad": 0,
+                  "text": "Draken luktar på din hand och slickar den med en varm, sträv tunga. Sedan klättrar den uppför din arm och lägger sig runt din nacke som en halsduk. Den knastrar när den andas, så den får heta Knaster.",
+                  "till": {
+                    "djur": "knaster"
+                  }
+                },
+                {
+                  "label": "Backa ett steg och vänta",
+                  "kostnad": 0,
+                  "text": "Du backar ett steg. Draken kliver ur boet och följer efter, och bakom den rasslar det i kvistarna. Ett ekollon av guld rullar ut och stannar vid din fot. Draken knuffar fram det med nosen, som en gåva. Den knastrar när den andas, så den får heta Knaster.",
+                  "till": {
+                    "djur": "knaster",
+                    "extra": "ekollon"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "rubrikKlar": "Ett tomt bo av kvistar"
+      }
+    },
+    "brunn": {
+      "bokstav": "m",
+      "kristall": "f",
+      "ljus": "f",
+      "stat": "guldbrunnen",
+      "rubrik": "En liten pool framför en jättelik guldklippa",
+      "knapp": "Släpp något i vattnet",
+      "text": "En liten pool, så stilla och klar att du ser varje sten på botten. Bakom den reser sig en klippa av rent guld, och på toppen sitter en guldkristall formad som en stjärna.",
+      "textEfter": "Där poolen var ligger nu blankt guld som du kan gå på. Guldklippan lyser svagt, och toppen är tom där stjärnan satt.",
+      "fraga": "Vad vill du släppa i vattnet?",
+      "inget": "Du har inget gyllene att släppa i vattnet.",
+      "stjarnfynd": [
+        "grodkrona",
+        "guldfjader",
+        "guldring",
+        "ekollon"
+      ],
+      "pris": {
+        "grodkrona": "guldkrona",
+        "guldfjader": "fjadermantel",
+        "guldring": "ringbrynja",
+        "ekollon": "guldstovlar"
+      },
+      "steg": [
+        "{namn} sjunker i poolen. Vattnet blir gult som honung och stelnar sedan till blankt, hårt guld.",
+        "Ljuset stiger i guldklippan, nerifrån och upp, som när någon fyller ett glas.",
+        "Ljuset når toppen. Stjärnans fem spetsar tänds en i taget, med var sin klockton.",
+        "Stjärnan lossnar från klippan och stiger sakta rakt upp mellan ekens rötter."
+      ],
+      "landat": "Långt borta stannar ljuset ovanför Ruintornet, bredvid den blå stjärnan. Vid forsen i Väktarlägret står någon och tittar upp mot himlen.",
+      "tillbaka": "Tillbaka i grottan",
+      "textPris": "Där poolen var ligger nu blankt guld, och mitt på det ligger något och glänser."
+    },
+    "texter": {
+      "rubrik": "Ett hål ner under rötterna",
+      "gaIn": "Klättra ner i hålet",
+      "bara": "Härifrån kommer du bara tillbaka genom grottan under eken.",
+      "ljusAv": "Längre in är det becksvart.",
+      "E": "Här går grottan upp mot hålet i ekens stam. Mellan rötterna drar frisk luft ner, och det doftar löv.",
+      "X": "Här tar grottan slut under en mossig sten. Utanför susar granarna, och det luktar myr.",
+      "vatten": "En liten källa ligger blank i mörkret. Ekens tunnaste rötter hänger ner i vattnet och dricker.",
+      "tillbaka": "Gå tillbaka ut",
+      "styr": "Gå med pilarna eller tryck där du vill gå.",
+      "dit": "Till Rothålet kommer du bara genom grottan under eken.",
+      "hittade": "Du har hittat ett hemligt hål i skogen vid Dimmossen.",
+      "inMorkt": "Du klättrar ner mellan rötterna. Längre in är det becksvart.",
+      "morkt": "Det är för mörkt för att gå längre.",
+      "port": "Tre guldkristaller står så tätt att inte ens en mus skulle slinka förbi, och bakom dem glimmar det gult. Då och då, när det är alldeles tyst, klingar de några ljusa toner. Samma toner som vinden en gång visslade i eken.",
+      "K": "I ett bo av kvistar och mossa ligger något och sover. En tunn rökslinga stiger ur boet.",
+      "KKlar": "Boet av kvistar och mossa är tomt. Det luktar fortfarande lite rök."
+    }
   }
 }
