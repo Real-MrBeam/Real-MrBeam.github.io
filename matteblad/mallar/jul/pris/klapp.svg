@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" overflow="visible">
+  <!-- Behållaren för priserna (jultemat, ritad själv 2026-12-14): en röd julklapp med guldband. Locket med rosetten lyfts av och pepparkakan poppar ut. -->
+  <g class="base">
+    <rect x="14" y="44" width="72" height="50" rx="3" fill="#c8202f" stroke="#7d1018" stroke-width="3"/>
+    <path d="M18 50 H30 M18 58 H24" stroke="#e8505c" stroke-width="3" stroke-linecap="round"/>
+    <rect x="44" y="44" width="12" height="50" fill="#f2c14e" stroke="#9a6d0c" stroke-width="2"/>
+    <rect x="47" y="44" width="3" height="50" fill="#fff3c4" opacity=".7"/>
+  </g>
+  <g class="lid">
+    <rect x="10" y="32" width="80" height="16" rx="3" fill="#d62839" stroke="#7d1018" stroke-width="3"/>
+    <rect x="44" y="32" width="12" height="16" fill="#f2c14e" stroke="#9a6d0c" stroke-width="2"/>
+    <path d="M50 33 C34 10 14 16 22 28 C27 35 40 35 50 33 Z" fill="#f2c14e" stroke="#9a6d0c" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M50 33 C66 10 86 16 78 28 C73 35 60 35 50 33 Z" fill="#f2c14e" stroke="#9a6d0c" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M28 24 C33 22 40 25 46 31 M72 24 C67 22 60 25 54 31" fill="none" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="50" cy="32" r="5.5" fill="#ffd75e" stroke="#9a6d0c" stroke-width="2"/>
+  </g>
+</svg>

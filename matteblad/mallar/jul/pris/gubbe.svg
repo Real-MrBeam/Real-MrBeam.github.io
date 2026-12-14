@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Pepparkaksgubben (jultemat, silver, ritad själv 2026-12-14): glasyrkrusiduller på armar och ben, knappar av godis -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- outline first, the dough on top -->
+    <g stroke="#6e3610">
+      <path d="M100 104 L46 90 M100 104 L154 90" stroke-width="40"/>
+      <path d="M100 128 L68 178 M100 128 L132 178" stroke-width="42"/>
+      <path d="M100 82 V136" stroke-width="64"/>
+      <circle cx="100" cy="50" r="33" fill="#6e3610" stroke-width="0"/>
+    </g>
+    <g stroke="#b8672c">
+      <path d="M100 104 L46 90 M100 104 L154 90" stroke-width="33"/>
+      <path d="M100 128 L68 178 M100 128 L132 178" stroke-width="35"/>
+      <path d="M100 82 V136" stroke-width="57"/>
+      <circle cx="100" cy="50" r="29.5" fill="#b8672c" stroke-width="0"/>
+    </g>
+    <!-- a little light on the dough -->
+    <path d="M84 34 C88 28 96 26 102 27" fill="none" stroke="#d68a4c" stroke-width="5"/>
+    <!-- icing -->
+    <g fill="none" stroke="#fff" stroke-width="4.5">
+      <path d="M44 80 l5 7 l5 -7 l5 7 l5 -7 M44 100 l5 -6"/>
+      <path d="M156 80 l-5 7 l-5 -7 l-5 7 l-5 -7 M156 100 l-5 -6"/>
+      <path d="M56 164 l7 4 l1 -8 l7 4 l1 -8"/>
+      <path d="M144 164 l-7 4 l-1 -8 l-7 4 l-1 -8"/>
+      <path d="M88 58 Q100 68 112 58"/>
+    </g>
+    <circle cx="90" cy="45" r="4.5" fill="#fff"/>
+    <circle cx="110" cy="45" r="4.5" fill="#fff"/>
+    <circle cx="90" cy="45" r="2" fill="#3a1a06"/>
+    <circle cx="110" cy="45" r="2" fill="#3a1a06"/>
+    <!-- sweets as buttons -->
+    <circle cx="100" cy="96" r="7" fill="#d62839" stroke="#7d1018" stroke-width="2"/>
+    <circle cx="100" cy="117" r="7" fill="#2f9a55" stroke="#174a2a" stroke-width="2"/>
+    <circle cx="97.5" cy="93.5" r="2" fill="#fff" opacity=".7"/>
+    <circle cx="97.5" cy="114.5" r="2" fill="#fff" opacity=".7"/>
+  </g>
+</svg>

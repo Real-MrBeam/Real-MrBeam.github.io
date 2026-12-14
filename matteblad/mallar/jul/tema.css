@@ -1,0 +1,53 @@
+/* Jultema (Peter 2026-12-14): Tomtens verkstad. A candy-cane frame with a green line inside, snowflakes in the top
+   corners, holly on the bottom corners, and a Christmas font for the title. Everything is drawn here, no copied pictures. */
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=block");
+
+:root {
+  --frame: #b3202a;
+  --frame-inner: #1f6b3a;
+  --accent: #b3202a;
+  --part-1: #2f7d4a; /* fir green */
+  --part-2: #b3202a; /* Santa red */
+  --part-3: #a2641c; /* gingerbread */
+  --grid: #f1e0e0;
+  --grid-edge: #d4a5a5;
+}
+
+/* Red and white stripes like a candy cane. The slice equals the border width, so the stripes are not stretched. */
+.frame {
+  border: 10px solid transparent;
+  border-radius: 0;
+  border-image: repeating-linear-gradient(45deg, #b3202a 0 9px, #fff 9px 18px) 10;
+  box-shadow: inset 0 0 0 .8mm #fff, inset 0 0 0 1.4mm #1f6b3a;
+}
+
+.corner.tl, .corner.tr { width: 14mm; height: 14mm; top: 9.5mm; }
+.corner.tl { left: 9.5mm; }
+.corner.tr { right: 9.5mm; }
+.corner.bl, .corner.br { width: 17mm; height: 17mm; bottom: 1mm; }
+.corner.br { transform: scaleX(-1); }
+
+.sheet-head h1 {
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-weight: 700;
+  font-size: 38pt;
+  color: #b3202a;
+  letter-spacing: .3mm;
+}
+.sheet-head.small h1 { font-size: 24pt; }
+.sheet-head .sub { color: #1f6b3a; }
+.sheet-head .icon { height: 17mm; }
+.sheet-head.small .icon { height: 10mm; }
+
+/* The name row: the long label may not push the date line out of the frame */
+.meta label { min-width: 0; }
+
+/* The greeting under the title */
+.halsning { margin: 1.5mm 0 0; text-align: center; font-style: italic; color: #444; }
+
+.part h2 .tag { border-radius: 2mm; }
+.num { box-shadow: inset 0 0 0 .45mm #fff; }
+
+.tips { background: #fbf1f1; border-color: #e1b7b7; }
+.feedback { border-color: var(--accent); }
+.foot { color: #1f6b3a; }

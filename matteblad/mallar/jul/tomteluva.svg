@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Tomteluva (jultemat, ritad själv 2026-12-14): röd luva som hänger åt höger, vit kant och vit tofs -->
+  <path d="M14 76 C18 46 34 20 60 17 C78 15 90 26 91 50 L82 51 C80 38 74 32 66 33 C64 48 70 62 84 76 Z" fill="#c8202f" stroke="#7d1018" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M30 70 C33 50 42 32 56 26" fill="none" stroke="#e8505c" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <rect x="7" y="68" width="86" height="20" rx="10" fill="#fff" stroke="#b9b9b9" stroke-width="2.5"/>
+  <path d="M16 74 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0" fill="none" stroke="#dcdcdc" stroke-width="2"/>
+  <circle cx="86" cy="52" r="10" fill="#fff" stroke="#b9b9b9" stroke-width="2.5"/>
+  <circle cx="83" cy="49" r="3" fill="#ececec"/>
+</svg>

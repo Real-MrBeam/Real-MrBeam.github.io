@@ -1,0 +1,28 @@
+{
+  "namn": "Jul",
+  "farg": "#b3202a",
+  "ram": "#1f6b3a",
+  "avslojning": {
+    "typ": "kista",
+    "hint": "Klicka på klappen!",
+    "behallare": "pris/klapp.svg",
+    "gnistor": {
+      "farger": [
+        "#ffffff",
+        "#ffd75e",
+        "#d62839",
+        "#2f9a55"
+      ],
+      "tecken": [
+        "❄",
+        "✦"
+      ]
+    }
+  },
+  "pris": [
+    { "minProcent": 100, "niva": "Julstjärna", "namn": "Pepparkaksslottet", "bild": "pris/slott.svg", "farg": "#b3202a", "text": "Alla rätt, julstjärnenivå! Öppna klappen och se vad tomten har bakat!" },
+    { "minProcent": 90, "niva": "Guld", "namn": "Pepparkakshuset", "bild": "pris/hus.svg", "farg": "#c49a1c", "text": "Nästan alla rätt! Öppna klappen och se vad tomten har bakat i guld!" },
+    { "minProcent": 70, "niva": "Silver", "namn": "Pepparkaksgubben", "bild": "pris/gubbe.svg", "farg": "#7d848c", "text": "Snyggt jobbat! Öppna klappen och se vad tomten har bakat i silver!" },
+    { "minProcent": 0, "niva": "Brons", "namn": "Pepparkakssmulan", "bild": "pris/smula.svg", "farg": "#b0682a", "text": "Bra kämpat! Öppna klappen och se vad tomten har kvar i brons! Kolla tipsen nedan." }
+  ]
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Pepparkaksslottet (jultemat, julstjärnenivå för alla rätt, ritad själv 2026-12-14): tre torn med snötak, glasyr, godisfönster och en guldstjärna på flaggan -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- flag with a gold star on the middle tower -->
+    <path d="M100 26 V8" stroke="#6e3610" stroke-width="3"/>
+    <path d="M100 8 L124 14 L100 20 Z" fill="#d62839" stroke="#7d1018" stroke-width="2"/>
+    <path d="M112 9.2 l1.4 3 l3.3 .3 l-2.5 2.2 l.8 3.2 l-3 -1.7 l-3 1.7 l.8 -3.2 l-2.5 -2.2 l3.3 -.3 Z" fill="#ffd75e" stroke="#9a6d0c" stroke-width="1" transform="translate(-1 -1.5) scale(.95)"/>
+    <!-- wall between the towers -->
+    <path d="M40 104 V96 h12 v8 h12 v-8 h12 v8 h12 v-8 h24 v8 h12 v-8 h12 v8 h12 v-8 h12 v8 V184 H40 Z" fill="#b8672c" stroke="#6e3610" stroke-width="4"/>
+    <!-- side towers -->
+    <rect x="18" y="74" width="34" height="110" fill="#a85a22" stroke="#6e3610" stroke-width="4"/>
+    <rect x="148" y="74" width="34" height="110" fill="#a85a22" stroke="#6e3610" stroke-width="4"/>
+    <path d="M14 76 L35 36 L56 76 Z" fill="#9c5320" stroke="#6e3610" stroke-width="4"/>
+    <path d="M144 76 L165 36 L186 76 Z" fill="#9c5320" stroke="#6e3610" stroke-width="4"/>
+    <!-- middle tower -->
+    <rect x="76" y="60" width="48" height="124" fill="#b8672c" stroke="#6e3610" stroke-width="4"/>
+    <path d="M70 62 L100 24 L130 62 Z" fill="#9c5320" stroke="#6e3610" stroke-width="4"/>
+    <!-- snow on the roofs -->
+    <path d="M14 76 L56 76 L52 82 Q46 76 40 82 Q34 76 28 82 Q22 76 18 82 Z M144 76 L186 76 L182 82 Q176 76 170 82 Q164 76 158 82 Q152 76 148 82 Z M70 62 L130 62 L126 68 Q120 62 114 68 Q107 62 100 68 Q93 62 86 68 Q80 62 74 68 Z" fill="#fff" stroke="#c9d6e3" stroke-width="2"/>
+    <path d="M27 54 L35 38 L43 54 M157 54 L165 38 L173 54 M88 40 L100 26 L112 40" fill="none" stroke="#fff" stroke-width="3.5"/>
+    <!-- candy windows -->
+    <path d="M28 110 V100 Q35 92 42 100 V110 Z M158 110 V100 Q165 92 172 100 V110 Z" fill="#ffd75e" stroke="#fff" stroke-width="3.5"/>
+    <path d="M28 146 V136 Q35 128 42 136 V146 Z M158 146 V136 Q165 128 172 136 V146 Z" fill="#ffd75e" stroke="#fff" stroke-width="3.5"/>
+    <circle cx="100" cy="86" r="10" fill="#d62839" stroke="#fff" stroke-width="3.5"/>
+    <path d="M100 76 V96 M90 86 H110" stroke="#fff" stroke-width="2.5"/>
+    <!-- gate -->
+    <path d="M84 184 V140 Q100 118 116 140 V184 Z" fill="#6e3610" stroke="#fff" stroke-width="4"/>
+    <path d="M92 184 V140 M100 184 V132 M108 184 V140" stroke="#9c5320" stroke-width="2.5"/>
+    <!-- icing scallops and sweets on the wall -->
+    <path d="M78 112 q5.5 6 11 0 q5.5 6 11 0 q5.5 6 11 0 q5.5 6 11 0" fill="none" stroke="#fff" stroke-width="3.5"/>
+    <path d="M54 112 q5 5 10 0 M136 112 q5 5 10 0" fill="none" stroke="#fff" stroke-width="3.5"/>
+    <circle cx="64" cy="140" r="5" fill="#2f9a55" stroke="#174a2a" stroke-width="2"/>
+    <circle cx="64" cy="160" r="5" fill="#d62839" stroke="#7d1018" stroke-width="2"/>
+    <circle cx="136" cy="140" r="5" fill="#d62839" stroke="#7d1018" stroke-width="2"/>
+    <circle cx="136" cy="160" r="5" fill="#2f9a55" stroke="#174a2a" stroke-width="2"/>
+    <!-- snow on the ground -->
+    <path d="M8 186 Q54 176 100 186 Q146 176 192 186 L192 192 L8 192 Z" fill="#fff" stroke="#c9d6e3" stroke-width="2.5"/>
+  </g>
+</svg>

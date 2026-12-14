@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Pepparkakssmulan (jultemat, brons, ritad själv 2026-12-14): en avbruten bit av ett pepparkakshjärta och några smulor. Tomten åt resten. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M58 78 C58 52 92 46 104 70 L112 86 L98 96 L114 110 L100 122 L112 136 L100 150 Z" fill="#b8672c" stroke="#6e3610" stroke-width="5"/>
+    <path d="M64 84 C66 64 88 60 98 76" fill="none" stroke="#fff" stroke-width="4.5"/>
+    <path d="M74 66 C78 62 84 60 90 62" fill="none" stroke="#d68a4c" stroke-width="5"/>
+    <circle cx="84" cy="104" r="6" fill="#d62839" stroke="#7d1018" stroke-width="2"/>
+    <circle cx="82" cy="102" r="1.8" fill="#fff" opacity=".7"/>
+    <!-- crumbs -->
+    <path d="M128 120 l7 -3 l4 6 l-6 4 Z" fill="#b8672c" stroke="#6e3610" stroke-width="3"/>
+    <path d="M140 146 l5 -2 l3 4 l-5 3 Z" fill="#b8672c" stroke="#6e3610" stroke-width="3"/>
+    <path d="M122 162 l6 1 l-1 6 l-6 -2 Z" fill="#b8672c" stroke="#6e3610" stroke-width="3"/>
+    <circle cx="150" cy="128" r="2.5" fill="#9c5320"/>
+    <circle cx="134" cy="172" r="2.5" fill="#9c5320"/>
+    <circle cx="116" cy="146" r="2" fill="#9c5320"/>
+  </g>
+</svg>
