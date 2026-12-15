@@ -17,8 +17,8 @@
 //   Musik.jingel(sort)   a short tune when he gets something, 'djur' a longer one for a new animal, 'fisk' one for a new fish
 //                        in the fish book, 'stjarnor' or 'stoft' for stars and stardust (the same) (only when the sound is on)
 //   Musik.plopp(vol)   a small plop when a fish jumps and lands in the water, vol 0 to 1 (only when the sound is on)
-//   Musik.trad(sort)   the tree's melody: 'flojt', 'fiol' (Näcken), 'vind' (the wind in the oak) or 'borjan' (the flute
-//                      before he has learnt it), returns its length
+//   Musik.trad(sort, mel)   the tree's melody: 'flojt', 'fiol' (Näcken), 'vind' (the wind in the oak) or 'borjan' (the flute
+//                      before he has learnt it), returns its length. mel 'visa' plays Näckens visa instead (Peter 2026-12-15)
 //   Musik.spela(ctx, dest, index, t0)   schedules one whole song on any AudioContext (also an OfflineAudioContext), returns its length
 (function (root) {
 'use strict';
@@ -499,8 +499,21 @@ const TRAD = { step: .22,
   ack: [['A2', 'E3', 'A3', 'C4'], ['E2', 'B2', 'E3', 'G3'], ['A2', 'E3', 'A3', 'C4'], ['E2', 'B2', 'E3', 'G3'],
     ['D3', 'A3', 'D4', 'F4'], ['A2', 'E3', 'A3', 'C4'], ['C3', 'G3', 'C4', 'E4'], ['A2', 'E3', 'A3', 'C4']],
   vind: 16,   // the wind (and the flute away from the oak) only gets this far (Peter 2026-10-26: three more notes, the first phrase), and stops, as if it waits for the rest
-  kristall: .62, spets: .45 };   // the crystals in the mine answer the beginning one note at a time, this far apart (Kristallporten, Peter 2026-11-17)
-const beginning = () => TRAD.mel.slice(0, TRAD.vind).filter(tok => tok !== '-');
+  kristall: .62, spets: .45,   // the crystals in the mine answer the beginning one note at a time, this far apart (Kristallporten, Peter 2026-11-17)
+  dron: [['A2', 0, 32], ['D3', 32, 8], ['A2', 40, 24]] };   // the low string under Näcken's fiddle: note, from which step, how many steps
+// Näckens visa (Peter 2026-12-15): the song Näcken plays when he gets his fiddle string back, and that opens Pärlporten. Slower
+// and sadder than the tree's melody, in D minor, 64 eighths, with the same parts (the flute with the guitar, the fiddle, the
+// beginning that the gate hums and the pearls answer).
+const VISA = { step: .26,
+  mel: ('D5 - - - A4 - D5 E5 F5 - - - E5 - D5 - C5 - - - D5 - E5 F5 E5 - - - - - - - '
+    + 'A5 - - - G5 - F5 E5 F5 - - - E5 - D5 - C5 - A4 - C5 D5 E5 - D5 - - - - - - -').trim().split(' '),
+  ack: [['D3', 'A3', 'D4', 'F4'], ['A#2', 'F3', 'A#3', 'D4'], ['C3', 'G3', 'C4', 'E4'], ['A2', 'E3', 'A3', 'C#4'],
+    ['F2', 'C3', 'F3', 'A3'], ['D3', 'A3', 'D4', 'F4'], ['C3', 'G3', 'C4', 'E4'], ['D3', 'A3', 'D4', 'F4']],
+  vind: 16, kristall: .7, spets: .45,
+  dron: [['D3', 0, 24], ['A2', 24, 8], ['D3', 32, 32]] };
+const MEL = { trad: TRAD, visa: VISA };
+const melOf = mel => MEL[mel] || TRAD;
+const beginning = (M = TRAD) => M.mel.slice(0, M.vind).filter(tok => tok !== '-');
 const STJARNA = ['E6', 'G6', 'A6', 'C7', 'E7'];
 // Bjällra's bell up on the mountain behind the beach (Peter 2026-11-30): a few small, uneven clinks, as when a goat moves its head
 const BJALLRA = [['B6', 0], ['A6', .17], ['B6', .31], ['G#6', .74], ['A6', .9]];
@@ -509,7 +522,8 @@ const BJALLRA = [['B6', 0], ['A6', .17], ['B6', .31], ['G#6', .74], ['A6', .9]];
 // before he has learnt it, Peter 2026-10-26). Returns its length in seconds.
 // 'kristall' is the crystals in the mine answering the beginning one note at a time, ringing like bells and a little louder for
 // each note, and 'eko' the crystals ringing faintly along with the flute's beginning, an octave up (Peter 2026-11-17).
-function tradPa(ctx, dest, t0, sort) {
+function tradPa(ctx, dest, t0, sort, mel) {
+  const M = melOf(mel);
   if (sort === 'stjarna') {   // the star's five points light up one at a time in Stjärnbrunnen, each with a bell, higher and higher
     STJARNA.forEach((n, i) => tone(ctx, dest, { f: freq(n), t: t0 + i * TRAD.spets, len: .6, vol: .1, kind: 'klocka' }));
     return STJARNA.length * TRAD.spets + 1.2;
@@ -519,11 +533,11 @@ function tradPa(ctx, dest, t0, sort) {
     return 1.6;
   }
   if (sort === 'kristall') {
-    const notes = beginning();
-    notes.forEach((tok, i) => tone(ctx, dest, { f: freq(tok) * 2, t: t0 + i * TRAD.kristall, len: .5, vol: .08 + i * .012, kind: 'klocka' }));
-    return notes.length * TRAD.kristall + 1.2;
+    const notes = beginning(M);
+    notes.forEach((tok, i) => tone(ctx, dest, { f: freq(tok) * 2, t: t0 + i * M.kristall, len: .5, vol: .08 + i * .012, kind: 'klocka' }));
+    return notes.length * M.kristall + 1.2;
   }
-  const st = TRAD.step, toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' || sort === 'sang' ? TRAD.mel.slice(0, TRAD.vind) : TRAD.mel;
+  const st = M.step, toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' || sort === 'sang' ? M.mel.slice(0, M.vind) : M.mel;
   toks.forEach((tok, i) => {
     if (tok === '-') return;
     let n = 1; while (i + n < toks.length && toks[i + n] === '-') n++;
@@ -534,26 +548,27 @@ function tradPa(ctx, dest, t0, sort) {
     else if (sort === 'sang') tone(ctx, dest, { f: f * 2, t, len: Math.max(.45, len), vol: .045, kind: 'klocka' });   // the shut crystal gate hums (2026-11-30)
     else tone(ctx, dest, { f, t, len, vol: .16, kind: 'flojt' });
   });
-  if (sort === 'flojt') TRAD.ack.forEach((ch, b) => [0, 1, 2, 3, 2, 1].forEach((k, q) =>
+  if (sort === 'flojt') M.ack.forEach((ch, b) => [0, 1, 2, 3, 2, 1].forEach((k, q) =>
     tone(ctx, dest, { f: freq(ch[k]), t: t0 + (b * 8 + [0, 1, 2, 3, 5, 6][q]) * st, len: st * 2.5, vol: .07, kind: 'gitarr' })));
-  if (sort === 'fiol') [['A2', 0, 32], ['D3', 32, 8], ['A2', 40, 24]].forEach(([n, a, l]) => tone(ctx, dest, { f: freq(n), t: t0 + a * st, len: l * st, vol: .06, kind: 'strak' }));
-  return toks.length * st + (toks.length < TRAD.mel.length ? .8 : 1.2);
+  if (sort === 'fiol') M.dron.forEach(([n, a, l]) => tone(ctx, dest, { f: freq(n), t: t0 + a * st, len: l * st, vol: .06, kind: 'strak' }));
+  return toks.length * st + (toks.length < M.mel.length ? .8 : 1.2);
 }
 // tradToner(sort): when each note of it starts, in seconds from the beginning (for notes rising from the tree in time)
-function tradToner(sort) {
-  if (sort === 'kristall') return beginning().map((tok, i) => i * TRAD.kristall);
+function tradToner(sort, mel) {
+  const M = melOf(mel);
+  if (sort === 'kristall') return beginning(M).map((tok, i) => i * M.kristall);
   if (sort === 'stjarna') return STJARNA.map((n, i) => i * TRAD.spets);
   if (sort === 'bjallra') return BJALLRA.map(([, at]) => at);
-  const toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' || sort === 'sang' ? TRAD.mel.slice(0, TRAD.vind) : TRAD.mel;
-  return toks.map((tok, i) => tok === '-' ? null : i * TRAD.step).filter(t => t !== null);
+  const toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' || sort === 'sang' ? M.mel.slice(0, M.vind) : M.mel;
+  return toks.map((tok, i) => tok === '-' ? null : i * M.step).filter(t => t !== null);
 }
 // Musik.trad(sort) plays it now and returns its length. It is a sound effect: it plays when the sound effects are on, whether
 // the music is on or not. The music is turned down while it plays.
-function trad(sort) {
-  if (!P.fx) return sort === 'vind' || sort === 'bjallra' || sort === 'sang' ? 0 : tradToner(sort).slice(-1)[0] + 1;   // silent, but the flute and Näcken still take their time
+function trad(sort, mel) {
+  if (!P.fx) return sort === 'vind' || sort === 'bjallra' || sort === 'sang' ? 0 : tradToner(sort, mel).slice(-1)[0] + 1;   // silent, but the flute and Näcken still take their time
   if (!ctxFx()) return 0;
   const ctx = P.ctx, out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination);
-  const dur = tradPa(ctx, out, ctx.currentTime + .05, sort);
+  const dur = tradPa(ctx, out, ctx.currentTime + .05, sort, mel);
   setTimeout(() => out.disconnect(), (dur + 3) * 1000);
   if (P.on) { const t = ctx.currentTime, low = sort === 'vind' || sort === 'bjallra' || sort === 'sang' ? .5 : .2; P.master.gain.cancelScheduledValues(t); P.master.gain.setValueAtTime(P.master.gain.value, t); P.master.gain.linearRampToValueAtTime(P.vol * low, t + .3); P.master.gain.setValueAtTime(P.vol * low, t + dur); P.master.gain.linearRampToValueAtTime(P.vol, t + dur + 1); }
   return dur;

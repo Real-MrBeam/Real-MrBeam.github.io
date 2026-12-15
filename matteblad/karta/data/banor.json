@@ -617,5 +617,157 @@
       "K": "I ett bo av kvistar och mossa ligger något gyllene och lurvigt och sover. Det snarkar, mycket svagt.",
       "KKlar": "Boet av kvistar och mossa är tomt. I botten ligger några tomma ekollonskal."
     }
+  },
+  "parlgrotta": {
+    "namn": "Pärlgrottan",
+    "text": "Det droppar från taket, och varje droppe ekar länge. Väggarna skimrar svagt vitt och rosa, som insidan av ett snäckskal.",
+    "in": "Du kommer in i en grotta där luften är sval och fuktig. Någonstans i mörkret droppar det, tick, tick, tick.",
+    "ut": "Du lämnar Pärlgrottan bakom dig, och droppandet tystnar.",
+    "ingang": "sjo",
+    "utanIngang": true,
+    "glans": "parla",
+    "utanLjus": 3,
+    "rutor": [
+      "##################################",
+      "##########k.....k#################",
+      "#########..fffff..################",
+      "#########..fffff..#######.....####",
+      "#########..fffff..######..~~~..###",
+      "#########..fffff..#####..~~~~~.###",
+      "#########...www...####s..~~~~..###",
+      "#########q..www..q####...u.v...###",
+      "##########.......#######.....s####",
+      "############...##########...######",
+      "############PPP##########...######",
+      "############PPP#########...#######",
+      "#######.................u..#######",
+      "######..q..~~~~.....s.....########",
+      "##E....v...~~~~..u..##############",
+      "######.....~~~.....###############",
+      "##################################"
+    ],
+    "bild": {
+      "golv": "d:7,5",
+      "vagg": "o:29,21",
+      "vatten": [
+        "d:0,5",
+        "d:1,5",
+        "d:2,5",
+        "d:0,6",
+        "d:1,6",
+        "d:2,6",
+        "d:0,7",
+        "d:1,7",
+        "d:2,7"
+      ],
+      "k": "o:24,21",
+      "q": "o:25,21",
+      "s": "o:26,21",
+      "u": "o:27,21",
+      "v": "o:28,21",
+      "P": "o:24,19",
+      "f": "o:19,19"
+    },
+    "ljus": {
+      "k": [
+        1.4,
+        0.55,
+        "255,226,246",
+        "kristall"
+      ],
+      "q": [
+        1.1,
+        0.45,
+        "255,226,246",
+        "kristall"
+      ],
+      "s": [
+        0.8,
+        0.35,
+        "255,226,246",
+        "kristall"
+      ],
+      "E": [
+        2.2,
+        0.8,
+        "200,230,245",
+        "dag"
+      ],
+      "P": [
+        2.2,
+        0.6,
+        "255,214,240",
+        "kristall"
+      ],
+      "f": [
+        3.8,
+        0.6,
+        "255,232,248",
+        "kristall"
+      ]
+    },
+    "hinder": "kqsPfw",
+    "portar": {
+      "P": {
+        "id": "parlporten",
+        "melodi": "visa",
+        "oppnad": "På sista tonen går en darrning genom pärlemorn. Kristallerna spricker i tusen skimrande flagor som singlar ner som snö, och bakom dem öppnar sig ett rum som lyser vitt."
+      }
+    },
+    "stora": {
+      "f": [
+        5,
+        4
+      ],
+      "P": [
+        3,
+        2
+      ]
+    },
+    "brunn": {
+      "bokstav": "w",
+      "kristall": "f",
+      "ljus": "f",
+      "stat": "parlbrunnen",
+      "rubrik": "En liten pool framför en jättelik klippa av pärlemor",
+      "knapp": "Släpp något i vattnet",
+      "text": "En liten pool, så stilla och klar att du ser varje sten på botten. Bakom den reser sig en klippa av pärlemor som skimrar vitt och rosa, och på toppen sitter en pärlkristall formad som en stjärna.",
+      "textEfter": "Där poolen var ligger nu blank pärlemor som du kan gå på. Klippan skimrar svagt, och toppen är tom där stjärnan satt.",
+      "fraga": "Vad vill du släppa i vattnet?",
+      "inget": "Du har ingen pärla att släppa i vattnet.",
+      "stjarnfynd": [
+        "daggparla",
+        "lysparla",
+        "sjoparla",
+        "grottparla"
+      ],
+      "pris": {
+        "lysparla": "parlkrona",
+        "daggparla": "parlmantel",
+        "grottparla": "parlrustning",
+        "sjoparla": "parlskor"
+      },
+      "steg": [
+        "{namn} sjunker i poolen. Vattnet blir vitt som mjölk och stelnar sedan till blank, hård pärlemor.",
+        "Ljuset stiger i klippan, nerifrån och upp, som när någon fyller ett glas.",
+        "Ljuset når toppen. Stjärnans fem spetsar tänds en i taget, med var sin klockton.",
+        "Stjärnan lossnar från klippan och stiger sakta rakt upp genom grottans tak."
+      ],
+      "landat": "Långt borta stannar ljuset ovanför Ruintornet och lyser vitt som en pärla. Vid forsen i Väktarlägret står någon och tittar upp mot himlen.",
+      "tillbaka": "Tillbaka i grottan",
+      "textPris": "Där poolen var ligger nu blank pärlemor, och mitt på den ligger något och skimrar."
+    },
+    "texter": {
+      "rubrik": "Pärlgrottan",
+      "gaIn": "Gå in i grottan",
+      "ljusAv": "Längre in är det becksvart.",
+      "E": "Här går vägen tillbaka ut ur grottan.",
+      "vatten": "Dropparna från taket faller ner i en svart göl. På botten ligger pärlmusslor, och några av dem står på glänt.",
+      "tillbaka": "Gå tillbaka ut",
+      "styr": "Gå med pilarna eller tryck där du vill gå.",
+      "inMorkt": "Du kommer in i en grotta där det droppar från taket. Längre in är det becksvart.",
+      "morkt": "Det är för mörkt för att gå längre.",
+      "port": "Tre höga kristaller av pärlemor står tätt intill varandra tvärs över gången, och bakom dem skimrar det vitt. Då och då, när det är alldeles tyst, klingar de några låga, sorgsna toner. Det är inte trädets melodi."
+    }
   }
 }

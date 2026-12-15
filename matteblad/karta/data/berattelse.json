@@ -552,7 +552,8 @@
       "typ": "fynd",
       "varde": 5,
       "sort": "skatt",
-      "bestamd": "Sjöpärlan"
+      "bestamd": "Sjöpärlan",
+      "leder": true
     },
     "guldfjader": {
       "namn": "Gyllene fjäder",
@@ -839,7 +840,8 @@
       "typ": "fynd",
       "varde": 4,
       "sort": "skatt",
-      "bestamd": "Grottpärlan"
+      "bestamd": "Grottpärlan",
+      "leder": true
     },
     "forstenad": {
       "namn": "Förstenad snäcka",
@@ -1082,6 +1084,34 @@
     "guldstovlar": {
       "namn": "Gyllene stövlar",
       "text": "Ett par stövlar som glänser som solsken på vatten. De är mjuka som läder fast de är av guld.",
+      "typ": "klader",
+      "plats": "fotter",
+      "varde": 5
+    },
+    "parlkrona": {
+      "namn": "Pärlkrona",
+      "text": "En smal silverkrona med en rad vita pärlor. Den största sitter mitt fram och skimrar rosa när ljuset faller rätt.",
+      "typ": "klader",
+      "plats": "huvud",
+      "varde": 5
+    },
+    "parlmantel": {
+      "namn": "Pärlmantel",
+      "text": "En mantel som skimrar som insidan av ett snäckskal, vit och rosa och grön på samma gång. Den känns sval, som vatten.",
+      "typ": "klader",
+      "plats": "rygg",
+      "varde": 5
+    },
+    "parlrustning": {
+      "namn": "Pärlrustning",
+      "text": "En rustning av tunna plattor av pärlemor som ligger omlott som fjäll. Den är lätt, men den känns starkare än sten.",
+      "typ": "klader",
+      "plats": "kropp",
+      "varde": 5
+    },
+    "parlskor": {
+      "namn": "Pärlskor",
+      "text": "Ett par skor av pärlemor. När du går i dem hörs ett svagt sus, som när man håller ett snäckskal mot örat.",
       "typ": "klader",
       "plats": "fotter",
       "varde": 5
@@ -4563,7 +4593,19 @@
     "svar": "Fiolen spelar din melodi färdigt, klart och tydligt över vattnet. Du känner igen den. Det är vindens melodi från Ihåliga eken, men nu hela vägen till slutet.",
     "lart": "Nu kan du hela trädets melodi. Men den vill bli spelad på rätt plats.",
     "flojtText": "En liten flöjt av vass. Den kan trädets melodi, men spelar den hela bara på rätt plats.",
-    "oppnad": "Den sista tonen dröjer kvar i stammen. Sedan knakar det i rötterna, och vid foten av eken öppnar sig ett hål ner i mörkret."
+    "oppnad": "Den sista tonen dröjer kvar i stammen. Sedan knakar det i rötterna, och vid foten av eken öppnar sig ett hål ner i mörkret.",
+    "visa": {
+      "namn": "Näckens visa",
+      "tradNamn": "Trädets melodi",
+      "fynd": "fiolstrang",
+      "rubrik": "Fiolen under ytan låter falskt",
+      "text": "Någon spelar fiol under vattnet, men samma ton blir fel varje gång. Det låter som om en sträng saknas.",
+      "knapp": "Ge Näcken fiolsträngen",
+      "ger": "Du lägger fiolsträngen på en sten vid vattenbrynet. En blek hand sträcker sig upp ur forsen och tar den.",
+      "svar": "Fiolen stämmer om, ton för ton. Sedan spelar Näcken en visa du aldrig har hört, långsam och sorgsen, som om den saknar något som har legat länge i mörkret. Din flöjt börjar spela med av sig själv, och när den sista tonen klingar ut kan du visan.",
+      "lart": "Nu kan du Näckens visa. Tryck på flöjten och välj vilken melodi du vill spela.",
+      "flojtText": "En liten flöjt av vass. Den kan två melodier: trädets melodi och Näckens visa."
+    }
   },
   "butiker": {
     "fiske": {
@@ -4681,6 +4723,13 @@
       "Det finns en dräkt till, av guld. Vi har vaktat den lika länge som kristalldräkten.",
       "Samma villkor som förut. Betala med stjärnstoft, eller ge mig den gyllene skatt som hör till delen."
     ],
-    "ingetAlla": "Nu har du båda dräkterna, kristall och guld. Ingen har burit dem hela på hundratals år. Bär dem väl."
+    "ingetAlla": "Nu har du båda dräkterna, kristall och guld. Ingen har burit dem hela på hundratals år. Bär dem väl.",
+    "hejParla": [
+      "Jag såg den, pärlstjärnan. Den lyste vit som månsken på vatten och ställde sig bredvid de andra över Ruintornet.",
+      "Den sista dräkten är av pärlemor. Den är äldst av dem alla, och den har legat längst i mörkret.",
+      "Du vet hur det går till. Betala med stjärnstoft, eller ge mig den pärla som hör till delen."
+    ],
+    "ingetParla": "Nu har du båda dräkterna, kristall och pärlemor. Ingen har burit dem hela på hundratals år. Bär dem väl.",
+    "ingetTre": "Nu har du alla tre dräkterna, kristall, guld och pärlemor. Ingen har burit dem hela på hundratals år, och ingen har någonsin burit alla tre. Bär dem väl."
   }
 }

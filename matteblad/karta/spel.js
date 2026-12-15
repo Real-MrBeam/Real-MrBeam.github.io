@@ -52,6 +52,8 @@ const HATS = {
   kristallkrona: { rows: [".......cc.......", "....c.oCCo.c....", "...oCcoCCocCo...", "...oqqqzzqqqo...", "...ohhhhhhhho..."], pal: { c: '#dcf7f9', C: '#208ef8', q: '#c0cbdc', z: '#6fb1ff' } },
   // the gold crown from the gold room under Ihåliga eken (2026-12-13): three points and a red stone in front
   guldkrona: { rows: ["....u..uu..u....", "...oaooaaooao...", "...oaaarraaao...", "...oDDDDDDDDo...", "...ohhhhhhhho..."], pal: { a: '#ffd75e', u: '#fff2b0', D: '#c98a1e', r: '#e43b44' } },
+  // the pearl crown from the pearl room (2026-12-15): a silver band with white pearls and a big pink-white one in front
+  parlkrona: { rows: [".......uu.......", "....u.oUUo.u....", "...oUuoUUouUo...", "...oqqqnnqqqo...", "...ohhhhhhhho..."], pal: { u: '#ffffff', U: '#f0dcea', q: '#b8b0c8', n: '#ffc8e6' } },
   mjolnarmossa: { rows: ["................", "....ooooooo.....", "...ommmmmmmo....", "...ommmmmmmmo...", "...oMMMMMMMMo..."], pal: { m: '#f4f4f4', M: '#c0cbdc' } },
   // the brown felt hat from the skeleton in the mine (Peter 2026-11-18): a dent in the crown, a dark band and a wide brim
   aventyrshatt: { rows: ["................", ".....oo.oo......", "....oxxXxxxo....", "....ozzzzzzo....", ".ooxxxxxxxxxxoo."], pal: { x: '#9a6534', X: '#6e4524', z: '#2e1f16' } },
@@ -66,15 +68,17 @@ const TROJOR = {
   fiskartroja: { b: '#e8dcc0', B: '#b5a684' },   // Nisse's knitted sweater in undyed wool (2026-12-03)
   kristallrustning: { b: '#9fdcff', B: '#208ef8', rand: '#dcf7f9' },   // from Stjärnbrunnen (2026-12-03), in the crown's colours
   ringbrynja: { b: '#ffd75e', B: '#c98a1e', rand: '#fff2b0' },   // from the gold room (2026-12-13), in the gold crown's colours
+  parlrustning: { b: '#f3eef6', B: '#c9b8d8', rand: '#ffc8e6' },   // from the pearl room (2026-12-15), mother-of-pearl with a pink stripe
 };
 const BYXOR = { lappbyxor: { p: '#7a5236', lapp: '#c9a06a' }, regnbyxor: { p: '#f2c14e' } };
-const BOOTS = { stovel: { k: '#6b3a20' }, kristallskor: { k: '#6fb1ff' }, guldstovlar: { k: '#f2c14e' } };
+const BOOTS = { stovel: { k: '#6b3a20' }, kristallskor: { k: '#6fb1ff' }, guldstovlar: { k: '#f2c14e' }, parlskor: { k: '#ece4f2' } };
 // A cape on the back: seen behind the arms from the front, over the whole back from behind, flowing out behind from the side
 const CAPES = {
   rodcape: { V: '#e43b44', W: '#a22633' },
   blacape: { V: '#29366f', W: '#c0cbdc' },   // W is the edge: the blue one has a silver edge (2026-11-18)
   kristallmantel: { V: '#6fb1ff', W: '#dcf7f9' },   // from Stjärnbrunnen (2026-12-03)
   fjadermantel: { V: '#f2c14e', W: '#fff2b0' },   // from the gold room (2026-12-13)
+  parlmantel: { V: '#ece4f2', W: '#ffc8e6' },   // from the pearl room (2026-12-15), a pink edge
 };
 function addCape(rows, view){
   const set = (r, x, c) => r.slice(0, x) + c + r.slice(x + 1);
@@ -473,7 +477,7 @@ const START = () => ({
   stars: REAL ? REAL.stars : startData.stjarnor, coins: REAL ? REAL.stoft : startData.stjarnstoft, node: startData.plats,
   built: Object.fromEntries(startData.byggt.map(id => [id, true])),
   valda: {}, saker: [], steg: {}, handlat: {}, djur: [], fram: [], stopp: {}, hittat: [], spent: 0, intjant: 0, kistor: [], agnAnvant: [], agnLager: {}, fiskbok: {}, rekord: {}, namn: {}, bytt: {}, salt: {}, pa: {}, rykten: [],
-  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, guldbrunnen: null, hackat: [], alva: false, alvaGuld: false,
+  sett: new Uint8Array(MW*MH), damm: false, medaljer: 0, brevTagna: [], brunnen: null, guldbrunnen: null, parlbrunnen: null, hackat: [], alva: false, alvaGuld: false, alvaParla: false,
   log: REAL ? REAL.handelser.slice() : startData.logg.map(r => ({ typ: 'runa', amne: r.amne, procent: Math.round(r.poang / r.max * 100), stjarnor: r.stjarnor, bonus: r.bonus })),
   testIdx: 0,
 });
@@ -976,7 +980,8 @@ const LIGHTS = { lykta: '255,210,120', flaskat: '90,170,255', eldflugor: '150,23
 const LIGHT_TEXT = { lykta: ['Du tände lyktan.', 'Du släckte lyktan.'], eldflugor: ['Du öppnar locket lite, och eldflugorna börjar blinka.', 'Du skruvar på locket, och eldflugorna somnar.'],
   flaskat: ['Irrblosset vaknar och lyser blått.', 'Irrblosset somnar i burken.'] };
 const litLight = () => Object.keys(LIGHTS).find(id => S.tant && S.tant[id] && S.saker.includes(id)) || null;
-const levelAt = id => Object.entries(BANOR).find(([, d]) => d.ingang === id || d.utgang === id) || null;
+// a level whose way in is not built yet (utanIngang, Pärlgrottan 2026-12-15) is on no place of the map; it is tried in test mode
+const levelAt = id => Object.entries(BANOR).find(([, d]) => !d.utanIngang && (d.ingang === id || d.utgang === id)) || null;
 // a level that opens with something he has done (oppnas, one of GJORT): Guldgrottan with the oak (ekenOppen, Peter 2026-12-13)
 const levelOpen = d => !d.oppnas || !!S[d.oppnas];
 // an adventure in a level is over when it is played, or when he already has the animal he sees there (syns) from somewhere else:
@@ -1058,7 +1063,7 @@ function enterLevel(lid, side){
   LEVEL = { id: lid, def: d, w, h, door, pos, seen: new Uint8Array(w * h), seenDirty: true, held: null, path: null, move: null, spot: null, drip: 0, darkToast: 0 };
   // how far the daylight reaches: utanLjus steps from each opening
   LEVEL.near = new Uint8Array(w * h);
-  for (const ch of ['E', 'X']){
+  for (const ch of ['E', 'X'].filter(c => pos[c])){   // a level may have only one opening (Pärlgrottan)
     const dist = new Map([[pos[ch].join(','), 0]]), q = [pos[ch]];
     while (q.length){
       const [x, y] = q.shift(), n = dist.get(x + ',' + y);
@@ -1499,6 +1504,9 @@ const RUIN = karta.ruintornet;
 const GLANS = {
   kristall: { kant: '#9fdcff', kantAv: '#1d2c33', ljus: '#f2fbff', mittAv: '#6fb1ff', av: '#3f78b0', gnista: '#9fdcff', gnista2: '#c0eaff', sken: '190,230,255', flyg: '200,235,255', strak: '235,250,255', mjolk: '#f4fbff', pris: '#dcf7f9', landa: '#e8f8ff', port: '#f0c8ff', portUpp: '#f4d4ff',
     pool: ['#6fb1ff', '#4f9ae8', '#3a7fd0', '#9fdcff', '#e8fbff', '#dcf7f9', '#1d2c33', '#2a4f78'] },
+  // Pärlrummet (2026-12-15): mother-of-pearl, white with pink
+  parla: { kant: '#fff0fa', kantAv: '#2e2636', ljus: '#ffffff', mittAv: '#f3e6f2', av: '#a898b8', gnista: '#ffe4f6', gnista2: '#f6f0ff', sken: '255,236,250', flyg: '255,240,250', strak: '255,250,255', mjolk: '#fff8fc', pris: '#ffffff', landa: '#fff4fb', port: '#ffd6f0', portUpp: '#fff0fa',
+    pool: ['#e8dcf0', '#d4c4e4', '#b8a8d0', '#f4ecf8', '#ffffff', '#fff0fa', '#2e2636', '#6a5a80'] },
   guld: { kant: '#ffe08a', kantAv: '#3a2412', ljus: '#fffbe6', mittAv: '#f2c14e', av: '#b07a22', gnista: '#ffd75e', gnista2: '#ffe9a8', sken: '255,220,140', flyg: '255,226,150', strak: '255,246,214', mjolk: '#fff1c4', pris: '#fff2b0', landa: '#fff4d6', port: '#ffe08a', portUpp: '#fff0b8',
     pool: ['#ffd75e', '#f2c14e', '#d9a23a', '#ffe9a8', '#fffbe6', '#fff2b0', '#3a2412', '#8a5a1c'] },
 };
@@ -1848,15 +1856,39 @@ const FIRE_FRAMES = { 'o:18,10': ['o:18,10', 'o:19,16', 'o:20,16'], 'o:21,12': [
 const fireFrame = (i, now, px) => { const f = FIRE_FRAMES[i]; return !f ? i : f[Math.floor(now / 160 + px * .013) % f.length]; };
 const LIGHT_TILES = { 84: [8, 8, 'win'], 88: [8, 8, 'win'], 'o:27,2': [8, 8, 'win'], 125: [8, 8, 'slit'], 'o:0,18': [16, 8, 'slit'], 51: [8, 10, 'small'], 55: [8, 10, 'small'], 'o:18,10': [8, 4, 'fire'], 'o:21,12': [8, 9, 'fire'], 'o:28,15': [8, 8, 'tent'], 'o:9,17': [8, 6, 'fyr'], 'o:24,2': [8, 8, 'rosa'] };   // the last two: the lamp of Siri's small lighthouse by the water, the church window (faint pink)
 const lightIn = i => { for (const j of Array.isArray(i) ? i : [i]) if (LIGHT_TILES[j]) return LIGHT_TILES[j]; return null; };
+// The glass of a window lights up at night, not a square over it (Peter 2026-12-15: the yellow squares looked odd on windows that
+// are not square). GLASS: the colours of the glass in the tile and the box they are looked for in [x0, y0, x1, y1], so the bars,
+// the frame and the arch stay as they are. A window without an entry here gets the old small rectangle.
+const GLASS = { 84: [['#c0cbdc', '#8b9bb4'], 4, 4, 11, 11], 88: [['#c0cbdc', '#8b9bb4'], 4, 4, 11, 11], 'o:27,2': [['#000000', '#363540'], 4, 3, 11, 10],
+  51: [['#8b9bb4', '#5a6988'], 5, 6, 10, 8], 55: [['#8b9bb4', '#5a6988'], 5, 6, 10, 8] };
+const glassKey = i => (Array.isArray(i) ? i : [i]).find(j => GLASS[j]);
+const GLASS_IMG = {};
+function glassOf(j){
+  if (j === undefined || !GLASS[j]) return null;
+  if (GLASS_IMG[j]) return GLASS_IMG[j];
+  const img = typeof j === 'string' ? parseRef(j).img : tiles;
+  if (!img.complete || !img.naturalWidth) return null;   // try again when the picture has come
+  const [cols, x0, y0, x1, y1] = GLASS[j], want = cols.map(h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)));
+  const c = document.createElement('canvas'); c.width = c.height = TS;
+  const g = c.getContext('2d'); tile(g, j, 0, 0);
+  let d; try { d = g.getImageData(0, 0, TS, TS); } catch (e) { return null; }
+  const out = g.createImageData(TS, TS);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++){
+    const o = (y * TS + x) * 4;
+    if (d.data[o + 3] && want.some(([r, gg, b]) => d.data[o] === r && d.data[o + 1] === gg && d.data[o + 2] === b)) out.data.set([254, 231, 97, 255], o);
+  }
+  g.clearRect(0, 0, TS, TS); g.putImageData(out, 0, 0);
+  return GLASS_IMG[j] = c;
+}
 function nightLights(){
   if (!STATIC_LIGHTS){
     STATIC_LIGHTS = [];
-    const add = (i, px, py) => { const L = lightIn(i); if (L) STATIC_LIGHTS.push({ x: px + L[0], y: py + L[1], k: L[2], i, px, py }); };
+    const add = (i, px, py) => { const L = lightIn(i); if (L) STATIC_LIGHTS.push({ x: px + L[0], y: py + L[1], k: L[2], i, px, py, g: glassKey(i) }); };
     for (const o of OBJ) add(o.i, o.x*TS, o.y*TS);
     CASTLE.forEach((row, dy) => row.forEach((i, dx) => add(i, CASTLE_X + dx*TS, CASTLE_Y + dy*TS)));
   }
   const list = STATIC_LIGHTS.slice();
-  for (const p of PLOTS) if (builtShown(p)) plotTiles(p).forEach((row, dy) => row.forEach((i, dx) => { const L = lightIn(i); if (L) list.push({ x: (p.x + dx)*TS + L[0], y: (p.y + dy)*TS + L[1], k: L[2] }); }));
+  for (const p of PLOTS) if (builtShown(p)) plotTiles(p).forEach((row, dy) => row.forEach((i, dx) => { const L = lightIn(i); if (L) list.push({ x: (p.x + dx)*TS + L[0], y: (p.y + dy)*TS + L[1], k: L[2], px: (p.x + dx)*TS, py: (p.y + dy)*TS, g: glassKey(i) }); }));
   return list;
 }
 // A small sailing ship drifts on the lake by Vassen, only at night (Peter 2026-10-20). bild/skepp.png is CyanShip from Mini World
@@ -1915,6 +1947,8 @@ function drawNight(now, lv){
   ctx.globalCompositeOperation = 'source-over';
   for (const L of lights){
     if (L.k === 'fire' || L.k === 'tent' || L.k === 'lamp' || L.k === 'plate' || L.k === 'fyr' || L.k === 'rosa') continue;
+    const glass = glassOf(L.g);
+    if (glass){ ctx.globalAlpha = .85 * lv; ctx.drawImage(glass, L.px, L.py); ctx.globalAlpha = 1; continue; }
     const [w, h] = L.k === 'win' ? [6, 6] : [2, 4];
     ctx.fillStyle = `rgba(254,231,97,${.85 * lv})`; ctx.fillRect(Math.round(L.x - w / 2), Math.round(L.y - h / 2), w, h);
   }
@@ -1961,8 +1995,37 @@ $('#log').addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key =
 const MELODI = berattelse.melodi;
 let flojtTill = 0;
 const fluteNotes = (dur, n) => { for (let i = 0; i < n; i++) setTimeout(() => FX.push({ k: 'spark', x: boy.x + 10 + Math.random() * 4, y: boy.y - 4, vx: (Math.random() - .3) * 10, vy: -22 - Math.random() * 10, t: 0, life: 1.1, col: i % 2 ? '#fee761' : '#ffffff' }), i * dur * 1000 / n); };
-function playFlute(){
+// Näckens visa (Peter 2026-12-15): at Forsstranden at night, once he knows the tree's melody, Näcken's fiddle sounds false because a
+// string is missing. He gives Näcken the fiddle string (a find, gone for good like one sold), Näcken plays a new song, and the flute
+// learns it (S.visa). From then on the flute asks which melody to play. Näckens visa opens Pärlporten (melodi in portar).
+const VISA = MELODI && MELODI.visa;
+const visaWaits = () => !!VISA && !!S.natt && !!S.melodi && !S.visa && S.saker.includes(VISA.fynd);
+function visaBlock(){
+  const here = S.node === MELODI.plats && !boy.route;
+  return `<div class="plot"><div><b>${esc(VISA.rubrik)}</b><span>${esc(VISA.text)}</span></div>${here ? `<button class="btn" type="button" data-visa="1">${esc(VISA.knapp)}</button>` : ''}</div>`;
+}
+function giveString(){
+  if (!visaWaits() || S.node !== MELODI.plats || performance.now() < flojtTill) return;
+  // learnt at once and saved, so a reload in the middle of the song never loses the string without the song
+  S.saker = S.saker.filter(x => x !== VISA.fynd); S.salt['fynd:' + VISA.fynd] = true; S.visa = true;
+  saveSoon(); renderPack(); renderRumors(); showNode();
+  toast(VISA.ger);
+  flojtTill = performance.now() + 60000;   // no flute while Näcken plays
+  setTimeout(() => {
+    const d2 = window.Musik && Musik.trad ? Musik.trad('fiol', 'visa') : 17;
+    flojtTill = performance.now() + d2 * 1000;
+    for (let i = 0; i < 14; i++) setTimeout(() => sparkle(boy.x + 8 + (Math.random() - .5) * 30, boy.y + 14, 6, i % 2 ? '#2ce8f5' : '#ffd6f0'), i * d2 * 1000 / 14);
+    setTimeout(() => openModal([{ icon: itemPicture('flojt'), title: VISA.namn, text: VISA.svar, reward: VISA.lart, button: 'Fortsätt' }], () => showNode()), d2 * 1000);
+  }, 1800);
+}
+function playFlute(mel){
   if (!window.Musik || performance.now() < flojtTill) return;
+  // Näckens visa: the whole song on the big map, the beginning in a level, where a port may answer it
+  if (mel === 'visa' && S.visa){
+    const dur = Musik.trad(LEVEL ? 'borjan' : 'flojt', 'visa'); flojtTill = performance.now() + dur * 1000; fluteNotes(dur, LEVEL ? 5 : 14);
+    if (LEVEL) levelFlute(dur, 'visa');
+    return;
+  }
   // once he knows it, the whole melody is played only at Ihåliga eken; everywhere else just the beginning (Peter 2026-10-26)
   if (S.melodi && S.node === MELODI.vind && !LEVEL){
     const dur = Musik.trad('flojt'); flojtTill = performance.now() + dur * 1000; fluteNotes(dur, 14);
@@ -1991,24 +2054,25 @@ function playFlute(){
 // The flute in a level (Kristallporten, Peter 2026-11-17): the crystals close to him ring faintly along and flicker, and at a
 // port that is still closed (portar in banor.json) the cluster answers with the beginning of the melody, one note at a time in
 // the ringing of bells, glows brighter with each and shatters to glittering dust on the last. Nothing tells him beforehand.
-function levelFlute(dur){
+function levelFlute(dur, mel = 'trad'){
   const L = LEVEL, now = performance.now(), bx = boy.x + 8, by = boy.y + 8;
   const near = L.lamps.filter(l => l.k === 'kristall' && Math.hypot(l.x - bx, l.y - by) < 4.5 * TS);
   const G = glansOf(L.def);
   if (near.length){
-    Musik.trad('eko');
+    Musik.trad('eko', mel);
     for (const l of near) l.ring = now + dur * 1000;
-    Musik.tradToner('eko').forEach((t, i) => setTimeout(() => { if (LEVEL !== L) return; const l = near[i % near.length]; sparkle(l.x, l.y - 3, 2, G.gnista); }, t * 1000 + 90));
+    Musik.tradToner('eko', mel).forEach((t, i) => setTimeout(() => { if (LEVEL !== L) return; const l = near[i % near.length]; sparkle(l.x, l.y - 3, 2, G.gnista); }, t * 1000 + 90));
   }
   // close to any cell of the port (a big port covers several)
   const closeTo = ch => { const B = blockAt(L, ch); for (let y = B.y0; y < B.y0 + B.h; y++) for (let x = B.x0; x < B.x0 + B.w; x++) if (Math.hypot(x * TS + 8 - bx, y * TS + 8 - by) < 1.6 * TS) return true; return false; };
-  const port = Object.entries(L.def.portar || {}).find(([ch, p]) => !S.hittat.includes(p.id) && L.pos[ch] && closeTo(ch));
+  // a port answers only its own melody (melodi in portar, the tree's melody when none): Pärlporten Näckens visa (2026-12-15)
+  const port = Object.entries(L.def.portar || {}).find(([ch, p]) => !S.hittat.includes(p.id) && L.pos[ch] && closeTo(ch) && (p.melodi || 'trad') === mel);
   if (!port) return;
   const [ch, p] = port, lamp = L.lamps.find(l => l.ch === ch), B = blockAt(L, ch);
   flojtTill += 60000;   // no flute while the crystals answer
   setTimeout(() => {
     if (LEVEL !== L){ flojtTill = 0; return; }
-    const d2 = Musik.trad('kristall'), times = Musik.tradToner('kristall');
+    const d2 = Musik.trad('kristall', mel), times = Musik.tradToner('kristall', mel);
     flojtTill = performance.now() + d2 * 1000;
     times.forEach((t, i) => setTimeout(() => {
       if (LEVEL !== L) return;
@@ -2061,8 +2125,9 @@ setInterval(() => {
   if (near && !gateNear) gateNext = Math.max(gateNext, now + 2500);   // soon after he comes close
   gateNear = near;
   if (!near || now < gateNext || now < flojtTill) return;
-  Musik.trad('sang');
-  const times = Musik.tradToner('sang'), lamp = L.lamps.find(l => l.ch === ch);
+  const mel = L.def.portar[ch].melodi || 'trad';
+  Musik.trad('sang', mel);
+  const times = Musik.tradToner('sang', mel), lamp = L.lamps.find(l => l.ch === ch);
   if (lamp) lamp.ring = now + times.slice(-1)[0] * 1000 + 500;
   times.forEach((t, i) => setTimeout(() => {
     if (LEVEL !== L || portOpen(L.def, ch)) return;
@@ -2098,7 +2163,7 @@ function useItem(id){
   if (S.pa[it.plats] === id) delete S.pa[it.plats]; else S.pa[it.plats] = id;
   buildBoy(S.pa); renderPack(); saveSoon();
 }
-$('#pack').addEventListener('click', ev => { const f = ev.target.closest('[data-fall]'); if (f) return toggleFold(f.dataset.fall); const li = ev.target.closest('li[data-use]'); if (li) useItem(li.dataset.use); });
+$('#pack').addEventListener('click', ev => { const f = ev.target.closest('[data-fall]'); if (f) return toggleFold(f.dataset.fall); const m = ev.target.closest('[data-mel]'); if (m) return playFlute(m.dataset.mel); const li = ev.target.closest('li[data-use]'); if (li) useItem(li.dataset.use); });
 $('#pack').addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' '){ const li = ev.target.closest('li[data-use]'); if (li){ ev.preventDefault(); useItem(li.dataset.use); } } });
 
 /* ---------- musik ---------- */
@@ -2190,6 +2255,7 @@ const PLACE_PARTS = [
   { on: id => !isDay() && !!BUTIKER[id], block: id => `<div class="plot"><div><b>${esc(BUTIKER[id].rubrikNatt)}</b><span>${esc(BUTIKER[id].stangt)}</span></div></div>`, active: () => false },
   { on: id => !!NISSE && id === NISSE.plats, block: () => nisseBlock(), active: () => isDay() && nisseVaror().length > 0 },   // Nisse on the jetty
   { on: id => !!ALVA && id === ALVA.plats, block: () => alvaBlock(), active: () => alvaVaror().length > 0 },   // Alva in Väktarlägret, day and night
+  { on: id => !!VISA && id === MELODI.plats && visaWaits(), block: () => visaBlock(), active: () => true },   // Näcken's fiddle lacks a string
   { on: id => LOCKA.some(r => r.plats === id && lureOn(r)), block: id => LOCKA.filter(r => r.plats === id).map(lureBlock).join(''), active: id => LOCKA.some(r => r.plats === id && lureOn(r) && !S.djur.includes(r.djur)) },
   { on: id => isDay() && id === CHEST_AT.node && pendingTickets().length > 0, block: () => `<div class="plot"><div><b>En guldkista står vid skolan</b></div><button class="btn" type="button" data-kista="1">Öppna kistan</button></div>`, active: () => true },
   // Ihåliga eken is yellow until the whole melody has been played there and the oak has opened, whether or not he has the flute
@@ -2401,7 +2467,11 @@ const ALVA = berattelse.alva;
 const DRAKT = () => Object.values(BANOR).filter(d => d.brunn && d.brunn.pris && brunnStat(d)).flatMap(d => Object.entries(d.brunn.pris));   // [find, part]
 const alvaVaror = () => DRAKT().filter(([, del]) => SAKER[del] && !S.saker.includes(del));
 const alvaGnista = del => glansOf(Object.values(BANOR).find(d => d.brunn && d.brunn.pris && Object.values(d.brunn.pris).includes(del))).gnista;
-const alvaNyGuld = () => !!S.guldbrunnen && !S.alvaGuld && !!ALVA.hejGuld;
+// each later suit: its star room, the field that remembers she has told him, and her lines (the pearl suit 2026-12-15)
+const ALVA_NYA = [{ stat: 'guldbrunnen', flagga: 'alvaGuld', hej: 'hejGuld' }, { stat: 'parlbrunnen', flagga: 'alvaParla', hej: 'hejParla' }];
+const alvaNya = () => ALVA_NYA.filter(n => !!S[n.stat] && !S[n.flagga] && !!ALVA[n.hej]);
+// when she has nothing left: one suit, crystal and gold, crystal and pearl, or all three
+const alvaInget = () => (S.guldbrunnen && S.parlbrunnen && ALVA.ingetTre) || (S.parlbrunnen && ALVA.ingetParla) || (S.guldbrunnen && ALVA.ingetAlla) || ALVA.inget;
 function alvaBlock(){
   const here = S.node === ALVA.plats && !boy.route;
   return `<div class="plot"><div><b>${esc(ALVA.rubrik)}</b></div>${here ? `<button class="btn" type="button" data-alva="1">${esc(ALVA.knapp)}</button>` : ''}</div>`;
@@ -2410,10 +2480,10 @@ function startAlva(seen, line){
   // a part whose find he has is only swapped, so he never pays stardust for it by mistake
   const first = !S.alva, wares = alvaVaror(), swaps = wares.filter(([f]) => S.saker.includes(f)), buys = wares.filter(([f]) => !S.saker.includes(f));
   if (first){ S.alva = true; saveSoon(); }
-  // the gold suit the first time after its star (also on the very first visit, if he lit the gold star before he met her)
-  const guld = !line && alvaNyGuld();
-  if (guld){ S.alvaGuld = true; saveSoon(); }
-  const lines = line ? [line] : [...(first ? ALVA.hej : []), ...(guld ? ALVA.hejGuld : []), ...(first || guld ? [] : [wares.length ? ALVA.hejIgen : (S.guldbrunnen && ALVA.ingetAlla) || ALVA.inget])];
+  // a new suit the first time after its star (also on the very first visit, if he lit that star before he met her)
+  const nya = line ? [] : alvaNya();
+  if (nya.length){ for (const n of nya) S[n.flagga] = true; saveSoon(); }
+  const lines = line ? [line] : [...(first ? ALVA.hej : []), ...nya.flatMap(n => ALVA[n.hej]), ...(first || nya.length ? [] : [wares.length ? ALVA.hejIgen : alvaInget()])];
   startDialog(lines.map(t => ({ p: ALVA.person, t })), () => { renderRumors(); return [
     ...(buys.length ? [{ rubrik: 'Köp' }] : []),
     ...buys.map(([, del]) => buyChoice(del, ALVA.pris, 0, () => alvaBuy(del))),
@@ -2643,6 +2713,7 @@ panel.addEventListener('click', ev => {
   else if (b.dataset.handel) startTrade();
   else if (b.dataset.nisse) startNisse();
   else if (b.dataset.alva) startAlva();
+  else if (b.dataset.visa) giveString();
   else if (b.dataset.vira) startVira();
   else if (b.dataset.granne) talkNeighbour();
   else if (b.dataset.skaft) fitShaft();
@@ -3071,7 +3142,7 @@ let MOON_URL = '', showDoneRumors = false;
 // A find is up (fynd:) when it is no longer in the water: in the pack, sold, or dropped in Stjärnbrunnen. Then fishing does not
 // give it again, and the rumour about it stays solved. gjort: is something done in the game that has its own flag: the whole
 // melody learnt at Forsstranden (melodi) or the oak opened with it (ekenOppen), 2026-11-20.
-const GJORT = ['melodi', 'ekenOppen', 'brunnen', 'guldbrunnen', 'alva'];   // brunnen, guldbrunnen: the star has risen there; alva: he has talked to Alva
+const GJORT = ['melodi', 'ekenOppen', 'brunnen', 'guldbrunnen', 'alva', 'visa', 'parlbrunnen'];   // brunnen, guldbrunnen, parlbrunnen: the star has risen there; alva: he has talked to Alva; visa: Näcken taught him his song
 const fyndUppe = id => S.saker.includes(id) || !!S.salt['fynd:' + id] || Object.values(BANOR).some(d => d.brunn && brunnStat(d) && brunnStat(d).fynd === id);
 function condOk(c){
   return c.split('|').some(x => {
@@ -3135,7 +3206,7 @@ function toggleFold(k){
 }
 function renderPack(){
   gainJingle();
-  if (SAKER.flojt) SAKER.flojt.text = S.melodi ? MELODI.flojtText : FLOJT_TEXT;   // the flute knows the tree's melody
+  if (SAKER.flojt) SAKER.flojt.text = S.visa && VISA ? VISA.flojtText : S.melodi ? MELODI.flojtText : FLOJT_TEXT;   // the flute knows the tree's melody (and Näckens visa)
   if (S.rykten) for (const id of S.saker) if (SAKER[id] && SAKER[id].rykte && !S.rykten.includes('sak:' + id)) hearRumor('sak:' + id);
   // used things that call forth an animal are gone; mask is there as soon as he has a rod, a pack while some is left
   const packs = Object.keys(SAKER).filter(id => SAKER[id].typ === 'agn' && hasBait(id) && !S.saker.includes(id) && (SAKER[id].antal || myTools().some(t => baitFits(t, id))));
@@ -3146,7 +3217,8 @@ function renderPack(){
     ? own.map((id, i) => { const it = SAKER[id], on = it.typ === 'klader' && S.pa[it.plats] === id;
         // Things that can be used are tapped like the runes in the list: clothes go on and off, the lantern is lit, the flute plays
         const light = id in LIGHTS;
-        const usable = it.typ === 'klader' || light || id === 'flojt';
+        const two = id === 'flojt' && !!S.visa && !!VISA;   // two melodies: a button for each instead of a tap on the row (2026-12-15)
+        const usable = it.typ === 'klader' || light || (id === 'flojt' && !two);
         const lit = light && S.tant && S.tant[id];
         const title = it.typ === 'klader' ? (on ? 'Ta av' : 'Ta på') : light ? (lit ? 'Släck' : 'Tänd') : id === 'flojt' ? 'Spela' : '';
         const state = on ? 'på' : lit ? 'tänd' : it.antal ? `${S.agnLager[id]} st` : '';
@@ -3155,7 +3227,7 @@ function renderPack(){
         // and shows how many things are in it (Peter 2026-12-01)
         const head = i === 0 || katOf(own[i - 1]) !== k ? `<li class="kat-rubrik"><button type="button" class="kat-knapp" data-fall="${k}" aria-expanded="${!folded}">${KAT[k].namn}${folded ? ` (${own.filter(x => katOf(x) === k).length})` : ''}</button></li>` : '';
         if (folded) return head;
-        return head + `<li${usable ? ` class="readable" data-use="${id}" role="button" tabindex="0" title="${title}"` : ''}><img class="pix" src="${katIcon(k)}" alt="${KAT[k].namn}" title="${KAT[k].namn}"><span><b>${esc(it.namn)}</b> ${esc(it.text)}</span>${state ? `<span class="st">${state}</span>` : ''}</li>`; }).join('')
+        return head + `<li${usable ? ` class="readable" data-use="${id}" role="button" tabindex="0" title="${title}"` : ''}><img class="pix" src="${katIcon(k)}" alt="${KAT[k].namn}" title="${KAT[k].namn}"><span><b>${esc(it.namn)}</b> ${esc(it.text)}</span>${two ? `<span class="melodier"><button class="btn alt" type="button" data-mel="trad">${esc(VISA.tradNamn)}</button><button class="btn alt" type="button" data-mel="visa">${esc(VISA.namn)}</button></span>` : ''}${state ? `<span class="st">${state}</span>` : ''}</li>`; }).join('')
     : '<li><span>Inget ännu. Bygg något och få en gåva!</span></li>';
 }
 
@@ -3217,7 +3289,7 @@ function tellNews(){
 // encrypted in the page (#lasNyckel) and opens with the password, like the portraits. Without the key nothing is saved.
 // Stars and stardust are never saved: they are counted from the runes and scrolls. Only what he has spent is saved.
 const SAVE = { repo: '', file: '', key: '', sha: null, timer: 0, off: false, loaded: false };
-const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'intjant', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'guldbrunnen', 'hackat', 'alva', 'alvaGuld'];
+const SAVED_FIELDS = ['node', 'built', 'valda', 'saker', 'steg', 'handlat', 'djur', 'fram', 'stopp', 'hittat', 'spent', 'intjant', 'kistor', 'agnAnvant', 'fiskbok', 'namn', 'bytt', 'intro', 'natt', 'salt', 'lasta', 'pa', 'tant', 'brev2', 'rykten', 'brevFiske', 'rekord', 'agnLager', 'damm', 'melodi', 'ekenOppen', 'medaljer', 'brevTagna', 'brunnen', 'guldbrunnen', 'hackat', 'alva', 'alvaGuld', 'visa', 'parlbrunnen', 'alvaParla'];
 const b64 = text => { const bytes = new TextEncoder().encode(text); let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
 const unb64 = data => new TextDecoder().decode(Uint8Array.from(atob(data.replace(/\s/g, '')), c => c.charCodeAt(0)));
 function spend(n){ S.coins -= n; S.spent += n; }
@@ -3869,6 +3941,13 @@ $('#btnVaktarbrev').addEventListener('click', () => {
   S.brev2 = true; S.brevTagna = S.brevTagna.filter(k => k !== 'vaktarna2'); renderLetters();
   if (!S.natt){ S.natt = true; musicSync(); nattLabel(); }
   showNode(); toast('Stjärnväktarnas andra brev ligger på trappan i Hemmet.');
+});
+// Pärlgrottan has no way in yet (Peter 2026-12-15: that is decided later), so in test mode this button takes him straight in
+$('#btnParla').addEventListener('click', () => {
+  const e = Object.entries(BANOR).find(([, d]) => d.utanIngang);
+  if (!e || LEVEL || FLIGHT || BRUNN_SCENE) return;
+  const [lid, d] = e; dlg = null; boy.route = null; S.node = d.ingang; placeBoy(d.ingang);
+  enterLevel(lid, 'in'); showMap();
 });
 const DEBUG_LABEL = ['Debug: av', 'Debug: bygg A, ingen dimma', 'Debug: bygg B, ingen dimma', 'Debug: tomma tomter, ingen dimma'];
 $('#btnDebug').addEventListener('click', () => {
