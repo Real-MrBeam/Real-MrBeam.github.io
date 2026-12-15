@@ -58,6 +58,8 @@ const HATS = {
   // the brown felt hat from the skeleton in the mine (Peter 2026-11-18): a dent in the crown, a dark band and a wide brim
   aventyrshatt: { rows: ["................", ".....oo.oo......", "....oxxXxxxo....", "....ozzzzzzo....", ".ooxxxxxxxxxxoo."], pal: { x: '#9a6534', X: '#6e4524', z: '#2e1f16' } },
   // Nisse's yellow sou'wester (2026-12-03): a round crown and a wide brim
+  // Märta's acorn-cap hat from beside Slummer's nest in Guldgrottan (2026-12-15): a scaly brown cup with a little stalk on top
+  ekollonhatt: { rows: ['.......tt.......', '.....oottoo.....', '....oaAaAaAo....', '...oAaAaAaAao...', '...oRRRRRRRRo...'], pal: { t: '#3a2614', a: '#b08850', A: '#5e4026', R: '#4a3020' } },
   sydvast: { rows: ["................", ".....oooooo.....", "....ouuuuuuo....", "...ouuuuuuuuo...", "..oUUUUUUUUUUo.."], pal: { u: '#f2c14e', U: '#c99a2e' } },
 };
 // A hat's own colours must not use the letters of the boy's palette (BOYPAL), or the shirt and the straps change colour with it.
@@ -2273,7 +2275,8 @@ const SIGIL = sprite([".....o.....", "....owo....", "....owo....", "...owwwo..."
   { o: '#3a4466', w: '#c0cbdc', e: '#ffffff', k: '#262b44' });
 const V = berattelse.stjarnvaktarna;
 // The letter is spoken by the sign itself: the silver star with an eye is its portrait, like the queen's in her letter
-const OTHER_WHO = { stjarnvaktarna: { namn: 'Stjärnväktarna', yrke: 'Hemligt sällskap' }, fiskesallskapet: { namn: 'Fiskesällskapet', yrke: 'Sällskapet vid älven' } };
+// Gråskuggan writes on the notes under the oak (2026-12-15) but has no picture: no one has seen its face (utanBild, no portrait)
+const OTHER_WHO = { stjarnvaktarna: { namn: 'Stjärnväktarna', yrke: 'Hemligt sällskap' }, fiskesallskapet: { namn: 'Fiskesällskapet', yrke: 'Sällskapet vid älven' }, graskuggan: { namn: 'Gråskuggan', yrke: 'Ingen underskrift', utanBild: true } };
 // The fishing society's emblem: a fish over the waves (own drawing)
 const FISH_EMBLEM = sprite(["............", "....oooo..o.", "...obbbbooBo", "..obwkbbbbBo", "..obbbbbbbBo", "...obbbbooBo", "....oooo..o.", "............", "ww..ww..ww..", ".ww..ww..ww.", "..ww..ww..ww"],
   { o:'#3a4466', b:'#c0cbdc', B:'#8b9bb4', w:'#2ce8f5', k:'#262b44' });
@@ -2320,9 +2323,12 @@ function mapLetterBlock(k){
 function readMapLetter(k){
   const b = BREV[k]; if (!b) return;
   if (!S.brevTagna.includes(k)){ S.brevTagna.push(k); saveSoon(); renderLetters(); }
-  if (b.fran === 'stjarnvaktarna') sigilPortrait();
-  if (b.fran === 'fiskesallskapet') emblemPortrait('fiskesallskapet', FISH_EMBLEM);
-  startDialog(b.stycken.map(t => ({ p: b.fran, t })), () => { if (b.stig && revealPath(b.stig) && STIGAR[b.stig]) toast(STIGAR[b.stig].hittade); if (b.rykte) hearRumor(b.rykte); return [{ label: LEVEL ? 'Tillbaka' : 'Tillbaka till kartan', alt: true, run: toNode }]; });
+  // a paragraph is a string spoken by fran, or { p, t } with its own speaker: the notes between Gråskuggan and Stjärnväktarna
+  // under the oak, where they write to each other (Peter 2026-12-15)
+  const lines = b.stycken.map(s => typeof s === 'string' ? { p: b.fran, t: s } : { p: s.p ?? null, t: s.t });
+  if (lines.some(l => l.p === 'stjarnvaktarna')) sigilPortrait();
+  if (lines.some(l => l.p === 'fiskesallskapet')) emblemPortrait('fiskesallskapet', FISH_EMBLEM);
+  startDialog(lines, () => { if (b.stig && revealPath(b.stig) && STIGAR[b.stig]) toast(STIGAR[b.stig].hittade); if (b.rykte) hearRumor(b.rykte); return [{ label: LEVEL ? 'Tillbaka' : 'Tillbaka till kartan', alt: true, run: toNode }]; });
 }
 
 /* ---------- tältet och nattfiskaren ---------- */
@@ -2663,7 +2669,7 @@ function renderPanel(view){
     h = `<span class="tag">Tomt i ${esc(n.name)}</span><h2>${esc(p.name)}</h2><p>${S.built[p.id] ? 'Det här har du byggt. Det står kvar på kartan för alltid.' : `Kostar ${p.cost} stjärnstoft. Stjärnstoft får du för rätta svar på matteblad.`}</p><div class="panel-body">${plotBlock(p)}<div class="roads"><button class="btn alt" type="button" data-back="1">Tillbaka</button></div></div>`;
   } else if (view.type === 'dialog'){
     const L = dlg.lines[dlg.i], who = L.p ? (PERS[L.p] || OTHER_WHO[L.p]) : null;
-    h = `<div class="dlg">${who ? '<canvas class="portrait pix" width="32" height="32" aria-hidden="true"></canvas>' : ''}<div class="dlg-body"><div class="who">${who ? `<b>${esc(who.namn)}</b> <span>${esc(who.yrke)}</span>` : '<span class="tag">Berättare</span>'}</div><p class="say" aria-live="polite"></p><div class="dlg-btns" hidden></div></div></div>`;
+    h = `<div class="dlg">${who && !who.utanBild ? '<canvas class="portrait pix" width="32" height="32" aria-hidden="true"></canvas>' : ''}<div class="dlg-body"><div class="who">${who ? `<b>${esc(who.namn)}</b> <span>${esc(who.yrke)}</span>` : '<span class="tag">Berättare</span>'}</div><p class="say" aria-live="polite"></p><div class="dlg-btns" hidden></div></div></div>`;
   }
   panel.innerHTML = h;
   if (view.type === 'dialog') startTyping();
@@ -3344,6 +3350,9 @@ function applySaved(data){
   if (V && !S.hittat.includes(V.plats) && (S.node === V.plats || S.rykten.includes(`plats:${V.plats}:natt`) || Object.keys(S.fiskbok).some(f => onlyThere(f, V.plats)))) S.hittat.push(V.plats);
   // (the night fisher's rumour about the grey shadow, rykte:skugga, is gone since 2026-11-18: an old key stays in the save but is not shown)
   const MOVED = { 'plats:host:natt': 'rykte:graskuggan', 'plats:udden:natt': 'rykte:skeppet' };
+  // the raft is gone (Peter 2026-12-15): Kalle gives an old arrowhead for the sawmill instead, so a raft in the bag becomes the
+  // arrowhead (its rumour sak:flotte stays in the save but is not shown)
+  if (S.saker.includes('flotte')){ S.saker = S.saker.filter(x => x !== 'flotte'); if (!S.saker.includes('pilspets')) S.saker.push('pilspets'); }
   S.rykten = [...new Set(S.rykten.map(k => MOVED[k] || k))];
   buildBoy(S.pa); musicSync(); renderLetters(); renderRumors();
   S.lasta = [...new Set([...(S.lasta || []), ...shownHere])];   // stories shown before the saved game had loaded stay seen
@@ -3464,7 +3473,7 @@ const toolsAt = plats => myTools().filter(t => !(FISKE.platser[plats] && FISKE.p
 const isRod = tool => FISKE.verktyg[tool] === 'spo';
 const SATT = fz => FISKE.satt[FISKE.verktyg[fz.redskap]];
 const hasBait = id => { const it = SAKER[id]; return it.alltid || (it.antal ? (S.agnLager[id] || 0) > 0 : S.saker.includes(id) && !S.agnAnvant.includes(id)); };
-// The fly rod and the raft take flies (agn with fluga), the other rods the other baits (Peter 2026-10-26)
+// The fly rod takes flies (agn with fluga), the other rods the other baits (Peter 2026-10-26)
 const flyTool = tool => (FISKE.flugredskap || []).includes(tool);
 const baitFits = (tool, id) => SAKER[id].typ === 'agn' && (flyTool(tool) ? !!SAKER[id].fluga : isRod(tool) && !SAKER[id].fluga);
 const myBaits = tool => Object.keys(SAKER).filter(id => baitFits(tool, id) && hasBait(id)).sort((a, c) => (SAKER[c].alltid ? 1 : 0) - (SAKER[a].alltid ? 1 : 0));

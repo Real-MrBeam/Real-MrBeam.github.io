@@ -396,13 +396,13 @@
       "##...##########.......#######...####",
       "##..s############...#########...####",
       "##...############...#########..#####",
-      "##ab.############PPP#########..#####",
+      "##abr############PPP#########..#####",
       "##..k...#########PPP#########..#####",
       "###........................s...#####",
       "########q...##s......q........######",
       "########....s#########.abc...k######",
       "#######......#########..~~~~~.######",
-      "#######.NK...##########.~~~~..######",
+      "#######eNK...##########.~~~~..######",
       "#######...abc#######################",
       "####################################"
     ],
@@ -428,7 +428,8 @@
       "c": "o:10,21",
       "N": "o:5,22",
       "P": "o:16,19",
-      "f": "o:11,19"
+      "f": "o:11,19",
+      "h": "o:7,22"
     },
     "ljus": {
       "k": [
@@ -471,6 +472,12 @@
         3.8,
         0.6,
         "255,210,120",
+        "kristall"
+      ],
+      "h": [
+        0.8,
+        0.3,
+        "255,198,96",
         "kristall"
       ]
     },
@@ -615,7 +622,54 @@
       "morkt": "Det är för mörkt för att gå längre.",
       "port": "Tre guldkristaller står så tätt att inte ens en mus skulle slinka förbi, och bakom dem glimmar det gult. Då och då, när det är alldeles tyst, klingar de några ljusa toner. Samma toner som vinden en gång visslade i eken.",
       "K": "I ett bo av kvistar och mossa ligger något gyllene och lurvigt och sover. Det snarkar, mycket svagt.",
-      "KKlar": "Boet av kvistar och mossa är tomt. I botten ligger några tomma ekollonskal."
+      "KKlar": "Boet av kvistar och mossa är tomt. I botten ligger några tomma ekollonskal.",
+      "kristall": "En guldkristall {var}",
+      "var": {
+        "v": "till vänster",
+        "h": "till höger",
+        "u": "ovanför dig",
+        "n": "nedanför dig"
+      },
+      "kristallGomt": "Inne i kristallen skymtar något mörkt, som en fluga i honung.",
+      "hackaKnapp": "Hacka sönder kristallen",
+      "hackatFynd": "Kristallen spricker med en klang som av en kyrkklocka. Bland de gula skärvorna ligger något som har suttit inneslutet i den.",
+      "hackatTom": "Kristallen spricker med en klang som av en kyrkklocka, och gula skärvor regnar ner över rötterna. Inuti fanns inget annat än mer av samma gula glans.",
+      "rosa": "Hackan studsar så att det sjunger i armarna. Inte en skråma. Kristallerna i porten är för hårda.",
+      "rosaKnapp": "Hacka i de tre guldkristallerna"
+    },
+    "saker": {
+      "e": "ekollonhatt"
+    },
+    "brev": {
+      "r": "ekbrevet"
+    },
+    "hacka": {
+      "verktyg": "hacka",
+      "skarvor": "h",
+      "kristaller": [
+        {
+          "x": 32,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "fynd": "guldklimp"
+        },
+        {
+          "x": 8,
+          "y": 14
+        },
+        {
+          "x": 21,
+          "y": 14
+        },
+        {
+          "x": 29,
+          "y": 15,
+          "fynd": "barnsten"
+        }
+      ]
     }
   },
   "parlgrotta": {

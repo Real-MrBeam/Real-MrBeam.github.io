@@ -436,12 +436,6 @@
       "typ": "lock",
       "rykte": "Björnarna i Höstskogen följer doften av äppelpaj långa vägar."
     },
-    "flotte": {
-      "namn": "Flotte",
-      "text": "En flotte av timmer, surrad med rep och stadig nog för en.",
-      "typ": "verktyg",
-      "rykte": "Om nätterna hörs något som liknar fiolspel ute i forsen."
-    },
     "snorkel": {
       "namn": "Snorkel",
       "text": "En snorkel och ett par simglasögon.",
@@ -1060,6 +1054,14 @@
       "leder": true,
       "bestamd": "Det gyllene ekollonet"
     },
+    "pilspets": {
+      "namn": "Pilspets",
+      "text": "En pilspets av grå flinta, så gammal att ingen vet vem som slipade den. Den är vass än i dag.",
+      "typ": "fynd",
+      "varde": 4,
+      "sort": "skatt",
+      "bestamd": "Pilspetsen"
+    },
     "guldkrona": {
       "namn": "Guldkrona",
       "text": "En krona av rent guld med en röd sten mitt fram. Den är tyngre än den ser ut.",
@@ -1115,6 +1117,29 @@
       "typ": "klader",
       "plats": "fotter",
       "varde": 5
+    },
+    "guldklimp": {
+      "namn": "Guldklimp",
+      "text": "En klump rent guld, stor som en hasselnöt och full av små bucklor. Den är tyngre än den ser ut.",
+      "typ": "fynd",
+      "varde": 5,
+      "sort": "skatt",
+      "bestamd": "Guldklimpen"
+    },
+    "barnsten": {
+      "namn": "Bärnsten",
+      "text": "En droppe stelnad kåda, gyllene som honung. Inuti sitter en liten myra som fastnade för tusentals år sedan.",
+      "typ": "fynd",
+      "varde": 4,
+      "sort": "skatt",
+      "bestamd": "Bärnstenen"
+    },
+    "ekollonhatt": {
+      "namn": "Ekollonhatt",
+      "text": "En hatt av skålen till ett jättelikt ekollon, brun och fjällig. Den är lite för stor och åker gärna ner över ögonen.",
+      "typ": "klader",
+      "plats": "huvud",
+      "varde": 4
     }
   },
   "bygg": {
@@ -1404,9 +1429,9 @@
           "byggnad": "sagverk",
           "tack": "Äntligen. Byn har väntat på plank i flera år, och nu blir det hus av det.",
           "gava": [
-            "flotte"
+            "pilspets"
           ],
-          "gavaHej": "Här, ta en flotte som tack. Den flyter, det har jag provat själv."
+          "gavaHej": "Här, ta den här som tack. Den satt mitt i en gammal tall som jag sågade i somras. Någon sköt den för så länge sedan att trädet hann växa runt den."
         }
       ]
     },
@@ -2914,7 +2939,6 @@
     },
     "redskap": [
       "flugspo",
-      "flotte",
       "kraftbur",
       "hav",
       "snorkel"
@@ -3266,7 +3290,6 @@
         "lysal",
         "simpa"
       ],
-      "flotte": [],
       "snorkel": []
     },
     "max": 3,
@@ -3302,7 +3325,6 @@
       "flugspo": "spo",
       "kraftbur": "bur",
       "hav": "hav",
-      "flotte": "flotte",
       "snorkel": "snorkel"
     },
     "satt": {
@@ -3332,15 +3354,6 @@
         "tidigt": "Du lyfte håven för tidigt, och det hann simma undan.",
         "sent": "Du väntade för länge, och det hoppade ur håven igen.",
         "fynd": "Något tungt fastnade i håven. Det är ingen fisk."
-      },
-      "flotte": {
-        "kasta": "Flyt ut på flotten",
-        "vanta": "Du flyter stilla på flotten och väntar.",
-        "nu": "Vattnet rör sig under flotten!",
-        "dra": "Titta ner",
-        "tidigt": "Du tittade ner för tidigt, och det försvann i djupet.",
-        "sent": "Du väntade för länge, och det försvann i djupet.",
-        "fynd": "Något flöt upp bredvid flotten. Det är ingen fisk."
       },
       "snorkel": {
         "kasta": "Dyk ner",
@@ -3621,6 +3634,42 @@
       ],
       "rykte": "rykte:lagret",
       "stig": "forsen"
+    },
+    "ekbrevet": {
+      "rubrik": "En bunt lappar mellan rötterna",
+      "knapp": "Läs lapparna",
+      "titel": "Lapparna under eken",
+      "lista": "Låg mellan rötterna i Guldgrottan. Gråskuggan och Stjärnväktarna har skrivit till varandra.",
+      "stycken": [
+        {
+          "p": null,
+          "t": "Mellan två rötter sitter en bunt lappar instuckna, fuktiga och hopvikta många gånger. De är skrivna med två olika handstilar. Den ena är snabb och sned, utan underskrift. Den andra är prydlig, och under varje lapp sitter en liten silverstjärna med ett öga. Två har skrivit till varandra här, fram och tillbaka:"
+        },
+        {
+          "p": "stjarnvaktarna",
+          "t": "Till dig i den grå kappan. Hennes Majestät har tre nätter i rad frågat oss vart de fallna stjärnorna tog vägen. Vi svarade att vi inte vet. Hon trodde oss inte. Var på din vakt, ty nu står en av hennes vakter vid gruvan om dagarna."
+        },
+        {
+          "p": "graskuggan",
+          "t": "Vet. Han sover om nätterna. Men jag går under eken nu i stället. Ingen hittar hålet under stenen."
+        },
+        {
+          "p": "stjarnvaktarna",
+          "t": "Pojken som läser runor har släppt ut fler stjärnor än vi vågade hoppas. Han förtjänar att få veta vad som hände den natt då de föll. Skall vi berätta det för honom?"
+        },
+        {
+          "p": "graskuggan",
+          "t": "Nej. Inte än. Han skulle inte tro er. Han skulle inte tro mig. Han måste se det själv."
+        },
+        {
+          "p": "stjarnvaktarna",
+          "t": "Så får det bli. Vi vakar över honom på avstånd, så som vi vakar över stjärnorna. Bränn denna lapp när du har läst den."
+        },
+        {
+          "p": null,
+          "t": "Ingen av lapparna är bränd."
+        }
+      ]
     }
   },
   "nattstopp": {
@@ -4302,13 +4351,6 @@
       "pekar": "vassen",
       "klar": [
         "djur:sigge"
-      ]
-    },
-    "sak:flotte": {
-      "pekar": "forsen",
-      "natt": true,
-      "klar": [
-        "gjort:melodi"
       ]
     },
     "sak:eldflugor": {
