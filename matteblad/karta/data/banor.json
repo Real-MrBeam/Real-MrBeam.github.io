@@ -495,67 +495,67 @@
       "K": {
         "rubrik": "Något sover i ett bo av kvistar",
         "knapp": "Smyg fram till boet",
-        "syns": "knaster",
+        "syns": "sovare",
         "bo": "N",
         "aventyr": {
           "start": "a",
           "steg": {
             "a": {
-              "t": "Längst in i kammaren ligger ett bo av kvistar och mossa. I boet sover en liten drake, inte större än en katt, med fjäll gröna som mossan på en gammal ek. Varje gång den andas ut pyser det rök ur näsborrarna.",
+              "t": "Längst in i kammaren ligger ett bo av kvistar och mossa. I boet sover en liten sjusovare, hoprullad till en boll. Pälsen glänser som guld i ditt ljus, och den yviga svansen ligger över nosen som ett täcke.",
               "val": [
                 {
                   "label": "Sätt dig bredvid boet och vänta",
                   "kostnad": 0,
-                  "text": "Du sätter dig på huk i mossan. Draken drar efter andan, nyser och vaknar med ett ryck.",
+                  "text": "Du sätter dig på huk i mossan och väntar. Det tar en lång stund. Till slut sträcker sjusovaren på sig, gäspar stort och öppnar ögonen.",
                   "till": "b"
                 },
                 {
                   "label": "Knacka försiktigt på en kvist",
                   "kostnad": 0,
-                  "text": "Du knackar lätt på en kvist. Ett gult öga öppnar sig och stirrar på dig.",
+                  "text": "Du knackar lätt på en kvist. Sjusovaren far upp ur boet med pälsen på ända.",
                   "till": "c"
                 }
               ]
             },
             "b": {
-              "t": "Draken blinkar sömnigt mot ditt ljus. Sedan kryper den ur boet och nosar på dina skor. Där den låg glimmar något gult i mossan.",
+              "t": "Sjusovaren blinkar sömnigt mot ditt ljus. Ögonen är svarta och stora som pärlor. Den kryper ur boet och nosar på dina skor, och där den låg glimmar något gult i mossan.",
               "val": [
                 {
                   "label": "Lyft försiktigt på mossan",
                   "kostnad": 0,
-                  "text": "Under mossan ligger ett ekollon av rent guld. Draken har legat och ruvat på det som på ett ägg. Den nyser en liten rökpuff och kryper upp på din axel, som om ni just har gjort en affär. Den knastrar när den andas, så den får heta Knaster.",
+                  "text": "Under mossan ligger sjusovarens förråd: en hel hög ekollon, och överst ett av rent guld. Sjusovaren knuffar fram guldekollonet mot dig med nosen och kryper ner i din ficka, som om ni just har gjort en affär. Där somnar den nästan direkt, så den får heta Slummer.",
                   "till": {
-                    "djur": "knaster",
+                    "djur": "sovare",
                     "extra": "ekollon"
                   }
                 },
                 {
-                  "label": "Klia draken bakom öronen",
+                  "label": "Klia den bakom öronen",
                   "kostnad": 0,
-                  "text": "Draken lutar huvudet mot din hand och börjar spinna som en katt. När du reser dig kryper den upp på din axel och vill inte gå ner igen. Den knastrar när den andas, så den får heta Knaster.",
+                  "text": "Sjusovaren blundar och lutar huvudet mot din hand. Efter en stund snarkar den igen, fast nu i din handflata. Du lyfter upp den, och den vaknar inte ens. Den somnar hela tiden, så den får heta Slummer.",
                   "till": {
-                    "djur": "knaster"
+                    "djur": "sovare"
                   }
                 }
               ]
             },
             "c": {
-              "t": "Draken reser sig i boet och fräser. Ett litet moln av gnistor yr ut mellan tänderna. Sedan lägger den huvudet på sned och tittar nyfiket på dig.",
+              "t": "Sjusovaren sitter på kanten av boet och gnisslar argt åt dig. Svansen står rakt upp som en gyllene flaskborste. Sedan gäspar den så stort att den nästan ramlar baklänges.",
               "val": [
                 {
                   "label": "Sträck fram handen",
                   "kostnad": 0,
-                  "text": "Draken luktar på din hand och slickar den med en varm, sträv tunga. Sedan klättrar den uppför din arm och lägger sig runt din nacke som en halsduk. Den knastrar när den andas, så den får heta Knaster.",
+                  "text": "Sjusovaren nosar på dina fingrar och nafsar dig lite i tummen, inte hårt. Sedan klättrar den uppför din arm, rullar ihop sig på din axel och somnar om. Den somnar hela tiden, så den får heta Slummer.",
                   "till": {
-                    "djur": "knaster"
+                    "djur": "sovare"
                   }
                 },
                 {
                   "label": "Backa ett steg och vänta",
                   "kostnad": 0,
-                  "text": "Du backar ett steg. Draken kliver ur boet och följer efter, och bakom den rasslar det i kvistarna. Ett ekollon av guld rullar ut och stannar vid din fot. Draken knuffar fram det med nosen, som en gåva. Den knastrar när den andas, så den får heta Knaster.",
+                  "text": "Du backar ett steg. Sjusovaren tittar på dig och dyker ner i boet. Det rasslar i mossan, och upp kommer den med ett ekollon av guld mellan tänderna. Den lägger det vid din fot, som en gåva, kryper upp på din sko och somnar. Den somnar hela tiden, så den får heta Slummer.",
                   "till": {
-                    "djur": "knaster",
+                    "djur": "sovare",
                     "extra": "ekollon"
                   }
                 }
@@ -614,8 +614,8 @@
       "inMorkt": "Du klättrar ner mellan rötterna. Längre in är det becksvart.",
       "morkt": "Det är för mörkt för att gå längre.",
       "port": "Tre guldkristaller står så tätt att inte ens en mus skulle slinka förbi, och bakom dem glimmar det gult. Då och då, när det är alldeles tyst, klingar de några ljusa toner. Samma toner som vinden en gång visslade i eken.",
-      "K": "I ett bo av kvistar och mossa ligger något och sover. En tunn rökslinga stiger ur boet.",
-      "KKlar": "Boet av kvistar och mossa är tomt. Det luktar fortfarande lite rök."
+      "K": "I ett bo av kvistar och mossa ligger något gyllene och lurvigt och sover. Det snarkar, mycket svagt.",
+      "KKlar": "Boet av kvistar och mossa är tomt. I botten ligger några tomma ekollonskal."
     }
   }
 }

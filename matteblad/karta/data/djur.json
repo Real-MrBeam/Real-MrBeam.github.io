@@ -965,6 +965,66 @@
       ]
     ]
   },
+  "sovare": {
+    "lyft": 0,
+    "farger": {"o":"#3f2631","g":"#f2b84b","G":"#c98a2e","l":"#fbe6b0","p":"#f6757a","k":"#181425","w":"#ffffff"},
+    "bilder": [
+      [
+        "................",
+        "................",
+        "................",
+        "..oo............",
+        ".oGgo.....o.....",
+        "oGGggo...ogooo..",
+        "oGGggo..ogpgggo.",
+        "oGGggo...oggggo.",
+        "oGGggoooogggwkgo",
+        "oGGgggggggggkkgp",
+        ".oggggggggggllo.",
+        "..oggggggggooo..",
+        "...ogggglllo....",
+        "....oGGGllGo....",
+        "....oGooooGo....",
+        ".....o....o....."
+      ],
+      [
+        "................",
+        "................",
+        "................",
+        "..........o.....",
+        "..oo.....ogooo..",
+        ".oGgo...ogpgggo.",
+        "oGGggo...oggggo.",
+        "oGGggo..ogggwkgo",
+        "oGGggoooogggkkgp",
+        "oGGgggggggggllo.",
+        "oGGggggggggooo..",
+        ".ogggggggggo....",
+        "..oogggglllo....",
+        "...oGoGGlloGo...",
+        "...oGooooooGo...",
+        "....o......o...."
+      ]
+    ],
+    "sover": [
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      ".........oo.....",
+      "....ooooogpo....",
+      "...ogggggggoo...",
+      "..oggggggglGGo..",
+      "..ogggggggkklGo.",
+      "..oGGGgggglGGlo.",
+      ".oGGGGGGGGGGGGo.",
+      "..oGGggGGGGGGGo.",
+      "...ooGGggGGGoo..",
+      ".....ooooooo...."
+    ]
+  },
   "brumma": {
     "lyft": 0,
     "farger": {"o":"#3f2631","b":"#8b5a3c","B":"#5d3a26","a":"#d77643","m":"#d9b38c","k":"#181425"},

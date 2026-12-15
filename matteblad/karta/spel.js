@@ -117,7 +117,7 @@ buildBoy();
 // Names and texts are in berattelse.json (djur). Up to three animals follow the boy, the rest are in the animal book.
 const PETS = Object.fromEntries(Object.entries(PETDATA).map(([id, d]) => {
   const frames = d.bilder.map(rows => sprite(rows, d.farger));
-  return [id, { namn: berattelse.djur[id].namn, lyft: d.lyft, right: frames, left: frames.map(mirror) }];
+  return [id, { namn: berattelse.djur[id].namn, lyft: d.lyft, right: frames, left: frames.map(mirror), sover: d.sover ? sprite(d.sover, d.farger) : null }];
 }));
 
 const STAR = sprite([
@@ -1344,14 +1344,13 @@ function levelFrame(now, dt){
     ctx.drawImage(ENVELOPE, ix * TS + 8 - ENVELOPE.width / 2, iy * TS - 12 + bob);
   }
   // the animal of an adventure (syns) swims in the water next to its letter until the adventure is played, or sleeps in its bed
-  // (bo, a letter next to it: Knaster in his nest in Guldgrottan, 2026-12-13), breathing slowly with a wisp of smoke now and then
+  // (bo, a letter next to it: Slummer the gold dormouse curled up in his nest in Guldgrottan, 2026-12-15), breathing slowly
   for (const [ch, a] of Object.entries(L.def.aventyr || {})){
     if (!a.syns || !PETS[a.syns] || lvAdvDone(L.id, ch) || !L.pos[ch]) continue;
     const [ax, ay] = L.pos[ch];
     if (a.bo && L.pos[a.bo]){
       const [bx, by] = L.pos[a.bo], P = PETS[a.syns], breath = Math.sin(now / 900);
-      ctx.drawImage(P.left[0], bx * TS, by * TS - 5 + (breath > .3 ? 0 : 1));
-      if (Math.random() < .012) FX.push({ k: 'spark', x: bx * TS + 3, y: by * TS + 2, vx: -3, vy: -8, t: 0, life: 1.2, col: '#9a8f88' });
+      ctx.drawImage(P.sover || P.left[0], bx * TS, by * TS - 5 + (breath > .3 ? 0 : 1));
       continue;
     }
     const wet = Object.values(DIRS).map(([dx, dy]) => [ax + dx, ay + dy]).find(([x, y]) => lvCell(x, y) === '~');
@@ -2944,6 +2943,21 @@ function nameModal(id, story, done, reward){
   openModal([{ icon: iconURL(PETS[id].right[0], 8), title: D.art, text: `${story}\n\n${D.text}`, reward, input: djurNamn(id), button: 'Klar',
     onInput: value => { S.namn[id] = value; if (value === D.namn) delete S.namn[id]; renderBook(); saveSoon(); } }], done);
 }
+// The books show at most 8 animals or fish at a time and the rest on more pages (Peter 2026-12-15). Each book remembers its page
+// while he plays. The animal book jumps to the last page when a new animal has come, since the newest is last there (the fish
+// book keeps the order of the sorts).
+const PER_SIDA = 8, SIDA = { book: { p: 0, n: -1 }, fish: { p: 0, n: -1 } };
+function pageOf(key, list){
+  const P = SIDA[key], pages = Math.max(1, Math.ceil(list.length / PER_SIDA));
+  if (key === 'book' && P.n > 0 && list.length > P.n) P.p = pages - 1;   // not when the saved game comes in at the start
+  P.n = list.length; P.p = Math.max(0, Math.min(pages - 1, P.p));
+  const nav = $(key === 'book' ? '#bookSidor' : '#fishSidor');
+  nav.hidden = pages < 2;
+  nav.innerHTML = pages < 2 ? '' : `<button class="btn alt" type="button" data-sida="-1"${P.p === 0 ? ' disabled' : ''}>Förra</button><span>Sida ${P.p + 1} av ${pages}</span><button class="btn alt" type="button" data-sida="1"${P.p === pages - 1 ? ' disabled' : ''}>Nästa</button>`;
+  return list.slice(P.p * PER_SIDA, (P.p + 1) * PER_SIDA);
+}
+for (const [key, sel, render] of [['book', '#bookSidor', () => renderBook()], ['fish', '#fishSidor', () => renderFishBook()]])
+  $(sel).addEventListener('click', ev => { const b = ev.target.closest('button[data-sida]'); if (!b || b.disabled) return; SIDA[key].p += +b.dataset.sida; render(); });
 const bookIcons = {};
 const bookIcon = id => bookIcons[id] || (bookIcons[id] = iconURL(PETS[id].right[0], 3));
 function renderBook(){
@@ -2951,7 +2965,7 @@ function renderBook(){
   renderRumors();
   const D = berattelse.dialog.djurbok;
   $('#bookCount').textContent = S.djur.length ? `Du har hittat ${S.djur.length} djur. ${S.fram.length} av ${MAX_FRAM} är framme.` : D.tom;
-  $('#book').innerHTML = S.djur.map(id => {
+  $('#book').innerHTML = pageOf('book', S.djur).map(id => {
     const d = berattelse.djur[id], out = S.fram.includes(id);
     const btn = `<button class="btn${out ? '' : ' alt'}" type="button" data-fram="${id}">${out ? esc(D.laggUndan) : esc(D.haFramme)}</button>`;
     return `<li class="${out ? 'fram' : ''}"><img class="pix" src="${bookIcon(id)}" alt=""><div><b>${esc(djurNamn(id))}</b> <span class="st">${esc(d.art)}</span><small>${esc(d.text)} ${esc(d.hur)}</small>${btn} <button class="btn alt" type="button" data-doep="${id}">Döp om</button></div></li>`;
@@ -3004,7 +3018,7 @@ const KAT = {
   skrot: { namn: 'Skrot', ico: sprite(["tt......", ".tt.....", ".mtmmmm.", ".rRrrrd.", "..Rrkrd.", ".rRrrkd.", ".rRkrrd.", ".mmmmmm."], { t:'#c0cbdc', m:'#5a6988', r:'#d77643', R:'#e4a672', d:'#733e39', k:'#be4a2f' }) },
 };
 KAT.medalj = { namn: 'Medaljer', ico: sprite(["bb....bb", ".bb..bb.", "..bbbb..", "..oooo..", ".oYYyyo.", ".oYyyko.", ".oyykko.", "..oooo.."], { b:'#0e5cae', o:'#733e39', y:'#feae34', Y:'#fee761', k:'#f77622' }) };
-const KAT_ORDER = ['sarskilt', 'medalj', 'redskap', 'agn', 'lockbete', 'klader', 'fynd', 'skatt', 'skrot'];
+const KAT_ORDER = ['sarskilt', 'fynd', 'medalj', 'redskap', 'agn', 'lockbete', 'klader', 'skatt', 'skrot'];   // Fynd right under Särskilt (Peter 2026-12-15)
 // The adventure steps where a find opens a choice (fyndVal), as the stop each one belongs to: a find there is still useful
 // until that adventure has been played
 let FYND_VAL = null;
@@ -3076,14 +3090,28 @@ function rumorItem(k){
   const tag = where ? `<span class="rtag">${info.natt ? `<img class="pix" src="${MOON_URL}" alt="På natten" title="På natten">` : ''}${esc(where)}</span>` : '';
   return `<li class="rumor${done ? ' klar' : ''}"><span>${esc(rumorText(k))}</span>${tag}</li>`;
 }
+// The open rumours lie in two groups, Dag and Natt, that fold away like the categories in the bag (Peter 2026-12-15). Every
+// start begins with Dag open and Natt folded; nothing is remembered.
+const rumorNight = k => !!rumorInfo(k).natt || k.split(':')[2] === 'natt';
+const RYKTE_OPPNA = new Set(['dag']);
+function rumorGroup(g, list){
+  if (!list.length) return '';
+  const open = RYKTE_OPPNA.has(g);
+  return `<li class="kat-rubrik"><button type="button" class="kat-knapp" data-ryktfall="${g}" aria-expanded="${open}">${g === 'dag' ? 'Dag' : 'Natt'}${open ? '' : ` (${list.length})`}</button></li>` + (open ? list.map(rumorItem).join('') : '');
+}
 function renderRumors(){
   const keys = S.rykten.filter(rumorText).reverse(), D = berattelse.dialog.rykten;
   if (!keys.length){ $('#rykten').innerHTML = `<li><span>${esc(D.tom)}</span></li>`; return; }
   const open = keys.filter(k => !rumorSolved(k)), done = keys.filter(rumorSolved);
-  $('#rykten').innerHTML = (open.length ? open.map(rumorItem).join('') : `<li><span>${esc(D.allaKlara)}</span></li>`)
+  $('#rykten').innerHTML = (open.length ? rumorGroup('dag', open.filter(k => !rumorNight(k))) + rumorGroup('natt', open.filter(rumorNight)) : `<li><span>${esc(D.allaKlara)}</span></li>`)
     + (done.length ? `<li class="kat-rubrik"><button type="button" class="klara-knapp" data-visaklara="1" aria-expanded="${showDoneRumors}">${showDoneRumors ? 'Dölj' : 'Visa'} klara (${done.length})</button></li>${showDoneRumors ? done.map(rumorItem).join('') : ''}` : '');
 }
-$('#rykten').addEventListener('click', ev => { if (ev.target.closest('[data-visaklara]')){ showDoneRumors = !showDoneRumors; renderRumors(); } });
+$('#rykten').addEventListener('click', ev => {
+  if (ev.target.closest('[data-visaklara]')){ showDoneRumors = !showDoneRumors; renderRumors(); return; }
+  const g = ev.target.closest('[data-ryktfall]'); if (!g) return;
+  const k = g.dataset.ryktfall; if (RYKTE_OPPNA.has(k)) RYKTE_OPPNA.delete(k); else RYKTE_OPPNA.add(k);
+  renderRumors(); const b = $(`#rykten [data-ryktfall="${k}"]`); if (b) b.focus();
+});
 // A little jingle when he gets something: a thing or a pack of bait, and a longer one for a new animal (Peter 2026-10-26).
 // The counts are compared with the last time; after loading or starting again they only take the new counts, without a sound.
 let haveCount = -1, animalCount = -1;
@@ -3093,14 +3121,14 @@ function gainJingle(){
   haveCount = n; animalCount = d;
 }
 const FLOJT_TEXT = SAKER.flojt && SAKER.flojt.text;
-// The categories he has folded away in the bag (Peter 2026-12-01). Only this browser remembers them, and never in the test modes.
-const FALL_KEY = 'glimmerdal:hopfallda';
-let FOLDED = null;
-const foldedKats = () => FOLDED || (FOLDED = (() => { try { const v = JSON.parse(localStorage.getItem(FALL_KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } })());
+// The categories in the bag fold away (Peter 2026-12-01). Every start of the game begins with all of them folded, and at most
+// two are open at a time: opening a third folds the one that has been open longest (Peter 2026-12-15). Nothing is remembered.
+const KAT_OPPNA = [];   // the open categories, the one opened first at the start
+const foldedKats = () => KAT_ORDER.filter(k => !KAT_OPPNA.includes(k));
+try { localStorage.removeItem('glimmerdal:hopfallda'); } catch (e) { /* nothing to clean */ }
 function toggleFold(k){
-  const f = foldedKats(), i = f.indexOf(k);
-  if (i >= 0) f.splice(i, 1); else f.push(k);
-  try { if (!TEST) localStorage.setItem(FALL_KEY, JSON.stringify(f)); } catch (e) { /* only this time */ }
+  const i = KAT_OPPNA.indexOf(k);
+  if (i >= 0) KAT_OPPNA.splice(i, 1); else { KAT_OPPNA.push(k); while (KAT_OPPNA.length > 2) KAT_OPPNA.shift(); }
   renderPack();
   const b = $(`#pack [data-fall="${k}"]`); if (b) b.focus();
 }
@@ -3703,7 +3731,7 @@ function renderFishBook(){
   const next = medals().find(m => done < m.sorter);
   const head = S.brevFiske ? `<li class="fs-head"><span><b>Fiskesällskapet</b> vill ha tre av varje sort.</span><span class="st">${done} av ${all.length} sorter klara${next ? `, medalj vid ${next.sorter}` : ''}</span></li>` : '';
   $('#fishbook').innerHTML = head + (ids.length
-    ? ids.map(id => `<li><span class="fishico"><img class="pix" src="${fishIcon(id)}" alt=""></span><span><b>${esc(FISKE.fiskar[id].namn)}</b> ${esc(FISKE.fiskar[id].text)}${S.rekord[id] !== undefined ? ` <span class="rek">Rekord ${kgText(S.rekord[id])} kg</span>` : ''}</span><span class="st">${S.fiskbok[id] || 0} / ${maxOf(id)}</span></li>`).join('')
+    ? pageOf('fish', ids).map(id => `<li><span class="fishico"><img class="pix" src="${fishIcon(id)}" alt=""></span><span><b>${esc(FISKE.fiskar[id].namn)}</b> ${esc(FISKE.fiskar[id].text)}${S.rekord[id] !== undefined ? ` <span class="rek">Rekord ${kgText(S.rekord[id])} kg</span>` : ''}</span><span class="st">${S.fiskbok[id] || 0} / ${maxOf(id)}</span></li>`).join('')
     : '<li><span>Inga fiskar ännu.</span></li>');
 }
 

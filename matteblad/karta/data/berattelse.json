@@ -1679,6 +1679,12 @@
       "text": "En drake som inte är större än en katt. När den nyser pyser små rökmoln ur näsborrarna.",
       "hur": "Bodde i Ihåliga eken."
     },
+    "sovare": {
+      "namn": "Slummer",
+      "art": "Guldsovare",
+      "text": "En liten sjusovare med päls som glänser som guld och en svans som är yvigare än den själv. Den kan somna mitt i en tugga.",
+      "hur": "Sov på sitt förråd av ekollon i Guldgrottan under Ihåliga eken."
+    },
     "flimmer": {
       "namn": "Flimmer",
       "art": "Irrbloss",
