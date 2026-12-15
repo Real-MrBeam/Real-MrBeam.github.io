@@ -545,48 +545,6 @@
       ]
     ]
   },
-  "nacken": {
-    "lyft": 0,
-    "farger": {"o":"#3f2631","s":"#c8e6d4","h":"#262b44","b":"#2f6a8a","B":"#1f4a63","v":"#b86f50","w":"#92e8f5","k":"#181425"},
-    "bilder": [
-      [
-        "................",
-        "................",
-        "......oooo......",
-        "....oossssooo...",
-        "...ohsssssshho..",
-        "...ohsskskshho..",
-        "...ohsssssshhs..",
-        "...ohhsshsohso..",
-        "...ohhbbbbohho..",
-        "...obbbbbbvvho..",
-        "...obbbbbbbvvo..",
-        "..obbbbbbbbbbo..",
-        "...obbbbbbbbo...",
-        "...oBBBBBBBBw...",
-        "...wooBBBBoo....",
-        "......oooo......"
-      ],
-      [
-        "................",
-        "................",
-        "......oooo......",
-        "....oossssooo...",
-        "...ohsssssshho..",
-        "...ohsskskshho..",
-        "...ohsssssshhos.",
-        "...ohhsshsohhs..",
-        "...ohhooooohho..",
-        "...ohbbbbbvvho..",
-        "...obbbbbbbvvo..",
-        "...obbbbbbbbo...",
-        "...obbbbbbbbo...",
-        "...wBBBBBBBBo...",
-        "....oBBBBBBow...",
-        ".....oooooo....."
-      ]
-    ]
-  },
   "sigge": {
     "lyft": 0,
     "farger": {"o":"#3f2631","t":"#2f6a8a","T":"#1f4a63","l":"#7fd1c8","k":"#262b44","w":"#92e8f5"},

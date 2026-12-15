@@ -1733,13 +1733,6 @@
       "text": "En vit häst med vass i manen och ögon som blankt vatten.",
       "hur": "Stod i bäcken vid Stenblocket."
     },
-    "nacken": {
-      "namn": "Näcken",
-      "art": "Vattenande",
-      "text": "Spelar fiol i forsen så vackert att fiskarna stannar och lyssnar.",
-      "hur": "Steg upp ur forsen när du flöt på flotten.",
-      "fiske": true
-    },
     "sigge": {
       "namn": "Sigge",
       "art": "Sjöodjur",
@@ -2927,18 +2920,6 @@
       "snorkel"
     ],
     "djur": [
-      {
-        "djur": "nacken",
-        "plats": "forsen",
-        "redskap": [
-          "flotte"
-        ],
-        "agn": [],
-        "text": "Bruset tystnar, och forsen blir blank som en spegel. Under ytan spelar någon fiol. Ur det sista skummet reser sig en gestalt med långt mörkt hår och fiolen under armen.",
-        "rykten": [
-          "rykte:fiolen"
-        ]
-      },
       {
         "djur": "sigge",
         "plats": "vassen",
@@ -4239,7 +4220,7 @@
     "botten": "Grannen säger att något glimmar på botten av dammen på Ängen. Det föll nog ner med stjärnregnet.",
     "gruvbrevet": "Ett gammalt brev i Gamla gruvan berättar om tre rosa kristaller längst bort i gången. De sjunger samma toner om och om igen, som om de väntade på att någon skulle svara.",
     "lagret": "Stjärnväktarna har skickat Alva till Väktarlägret, på andra sidan forsen. Stigen dit går österut genom Höstskogen.",
-    "fiolen": "Alva säger att någon spelar fiol ute i forsen vid Väktarlägret om nätterna, samma melodi varje gång. Den som vill se vem det är måste ta sig ut på vattnet."
+    "fiolen": "Alva säger att någon spelar fiol ute i forsen vid Väktarlägret om nätterna, samma melodi varje gång."
   },
   "personRykten": {
     "vira": [
@@ -4327,7 +4308,7 @@
       "pekar": "forsen",
       "natt": true,
       "klar": [
-        "djur:nacken"
+        "gjort:melodi"
       ]
     },
     "sak:eldflugor": {
@@ -4395,7 +4376,7 @@
       "pekar": "forsen",
       "natt": true,
       "klar": [
-        "djur:nacken"
+        "gjort:melodi"
       ]
     },
     "plats:vassen:dag": {
@@ -4534,7 +4515,7 @@
       "pekar": "forsen",
       "natt": true,
       "klar": [
-        "djur:nacken"
+        "gjort:melodi"
       ]
     }
   },

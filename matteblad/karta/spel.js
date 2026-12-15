@@ -2620,7 +2620,7 @@ function plotPreview(p){
 }
 function renderPanel(view){
   current = view;
-  clearInterval(typeTimer); clearInterval(blinkTimer);
+  clearInterval(typeTimer); clearInterval(blinkTimer); skipTyping = null;
   let h = '';
   if (view.type === 'walk'){
     h = `<span class="tag">På väg</span><h2>Till ${esc(NODES[view.id].name)}</h2><p>Pojken går längs stigen.</p>`;
@@ -2746,7 +2746,7 @@ const shownVal = p => DEBUG.mode === 3 ? null : DEBUG.mode ? BYGG[p.bygg].val[DE
 const builtShown = p => !!p.prebuilt || (DEBUG.mode ? DEBUG.mode < 3 : !!S.built[p.id]);
 const emptyTiles = p => (p.tom ? ITEMS[p.tom] : EMPTY_PLOT);
 function plotTiles(p){ if (p.prebuilt) return ITEMS[p.item]; const v = shownVal(p); return v ? ITEMS[v.byggnad] : emptyTiles(p); }
-let dlg = null, typeTimer = 0, blinkTimer = 0;
+let dlg = null, typeTimer = 0, blinkTimer = 0, skipTyping = null;
 
 // Ready-made portraits and the real events arrive encrypted in the page (#lasData) and open with the password. Until then, and for anyone
 // without a picture, the drawn pixel portraits from portratt.json are used. The ready-made ones do not blink.
@@ -2795,10 +2795,13 @@ function dialogButtons(){
   // a choice can also be a small heading over the buttons that follow (rubrik), like "Köp" in a shop
   return dlg.choices.map((c, i) => c.rubrik ? `<p class="sub dlg-rubrik">${esc(c.rubrik)}</p>` : `<button class="btn${c.alt ? ' alt' : ''}${c.poor ? ' locked' : ''}${c.cls ? ' ' + c.cls : ''}" type="button" data-dlgchoice="${i}"${c.disabled ? ' disabled' : ''}>${c.label}</button>`).join('');
 }
+// A tap anywhere in the box while a line is being typed shows all of it at once (Peter 2026-12-15); before, only the line itself
+// could be tapped. The buttons work as before.
+panel.addEventListener('click', ev => { if (skipTyping && !ev.target.closest('button, input, a')) skipTyping(); });
 function startTyping(){
   const L = dlg.lines[dlg.i];
-  const say = panel.querySelector('.say'), btns = panel.querySelector('.dlg-btns'), cv = panel.querySelector('.portrait');
-  const finish = () => { clearInterval(typeTimer); say.textContent = L.t; if (btns.hidden){ btns.innerHTML = dialogButtons(); btns.hidden = false; } };
+  const box = panel.querySelector('.dlg'), say = panel.querySelector('.say'), btns = panel.querySelector('.dlg-btns'), cv = panel.querySelector('.portrait');
+  const finish = () => { clearInterval(typeTimer); skipTyping = null; box.classList.remove('skriver'); say.textContent = L.t; if (btns.hidden){ btns.innerHTML = dialogButtons(); btns.hidden = false; } };
   if (cv){
     drawPortrait(cv, L.p, false);
     if (!PORTRAIT_IMG[L.p]) blinkTimer = setInterval(() => { if (Math.random() < .4){ drawPortrait(cv, L.p, true); setTimeout(() => drawPortrait(cv, L.p, false), 140); } }, 1500);
@@ -2806,8 +2809,8 @@ function startTyping(){
   const instant = dlg.seen.has(dlg.i); dlg.seen.add(dlg.i);
   if (instant){ finish(); return; }
   let n = 0;
+  box.classList.add('skriver'); skipTyping = () => { if (box.isConnected) finish(); else skipTyping = null; };   // only while the line is still in the panel
   typeTimer = setInterval(() => { n++; say.textContent = L.t.slice(0, n); if (n >= L.t.length) finish(); }, 24);
-  say.onclick = finish;
 }
 const toNode = () => { dlg = null; showNode(); if (newsQueue.length) showNews(); };
 // A short clue on a choice he cannot pay for yet: how much is missing and where more comes from
@@ -3472,7 +3475,8 @@ const nameIn = id => SAKER[id].egennamn ? SAKER[id].namn : SAKER[id].namn.toLowe
 // lures never on the fly rod (Peter 2026-10-26)
 const locksHere = fz => fz.redskap === 'flugspo' ? [] : FISKE.djur.filter(r => r.plats === fz.plats && !S.djur.includes(r.djur) && r.redskap.includes(fz.redskap) && heard(r.rykten))
   .flatMap(r => r.agn.filter(id => myLocks().includes(id)));
-// an animal without baits (agn: []) comes to the tool alone, like Näcken to the raft (Peter 2026-10-26: flies are only for fishing)
+// an animal without baits (agn: []) comes to the tool alone (Peter 2026-10-26: flies are only for fishing; Näcken came to the raft
+// that way until 2026-12-15, when he stopped being an animal)
 const animalRule = fz => FISKE.djur.find(r => r.plats === fz.plats && r.redskap.includes(fz.redskap) && (r.agn.length ? r.agn.includes(fz.agn) : !fz.agn) && !S.djur.includes(r.djur) && heard(r.rykten));
 // a rod always has a bait on the hook (mask if nothing else), the other tools never; a choice that no longer fits is reset
 function fixBait(fz){
