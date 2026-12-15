@@ -3121,9 +3121,10 @@ function gainJingle(){
   haveCount = n; animalCount = d;
 }
 const FLOJT_TEXT = SAKER.flojt && SAKER.flojt.text;
-// The categories in the bag fold away (Peter 2026-12-01). Every start of the game begins with all of them folded, and at most
-// two are open at a time: opening a third folds the one that has been open longest (Peter 2026-12-15). Nothing is remembered.
-const KAT_OPPNA = [];   // the open categories, the one opened first at the start
+// The categories in the bag fold away (Peter 2026-12-01). Every start of the game begins with Särskilt and Fynd open and the
+// rest folded, and at most two are open at a time: opening a third folds the one that has been open longest (Peter 2026-12-15).
+// Nothing is remembered.
+const KAT_OPPNA = ['sarskilt', 'fynd'];   // the open categories, the one opened first at the start
 const foldedKats = () => KAT_ORDER.filter(k => !KAT_OPPNA.includes(k));
 try { localStorage.removeItem('glimmerdal:hopfallda'); } catch (e) { /* nothing to clean */ }
 function toggleFold(k){
