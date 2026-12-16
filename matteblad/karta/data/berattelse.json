@@ -3635,6 +3635,60 @@
       "rykte": "rykte:lagret",
       "stig": "forsen"
     },
+    "drottningen1": {
+      "plats": "hem",
+      "rubrik": "Ett brev från drottningen ligger på trappan",
+      "text": "Det är förseglat med hennes sigill i rött vax.",
+      "knapp": "Ta upp brevet",
+      "fran": "drottningen",
+      "villkor": [
+        "gjort:brunnen"
+      ],
+      "titel": "Drottningens brev",
+      "lista": "Drottningen har sett den första stjärnan stanna över tornet vid sjön.",
+      "stycken": [
+        "Till min djursamlare. Från slottets högsta fönster har jag sett ett ljus stanna över det gamla tornet vid sjön. En stjärna, den första sedan natten då de föll.",
+        "Det har kommit mig till känna att du var nere i den gamla gruvan när den steg. Jag är mycket nöjd med dig. Den som för stjärnorna tillbaka gör riket en stor tjänst.",
+        "Glöm inte att stjärnorna hör till riket, och att riket hör till mig. Fortsätt söka efter mina djur, och var på din vakt. Gråskuggan sover inte.\n\nDrottningen av Glimmerdal"
+      ]
+    },
+    "drottningen2": {
+      "plats": "hem",
+      "rubrik": "Ett brev från drottningen ligger på trappan",
+      "text": "Det är förseglat med hennes sigill i rött vax.",
+      "knapp": "Ta upp brevet",
+      "fran": "drottningen",
+      "villkor": [
+        "gjort:guldbrunnen|gjort:parlbrunnen",
+        "brev:drottningen1"
+      ],
+      "titel": "Drottningens andra brev",
+      "lista": "Drottningen undrar varför han inte har skrivit till henne om stjärnorna.",
+      "stycken": [
+        "Till min djursamlare. I natt stod två stjärnor över det gamla tornet. Mina astronomer säger att de inte rör sig ur fläcken, som om något håller dem kvar där.",
+        "Jag har inte hört av dig. En djursamlare som finner stjärnor borde skriva till sin drottning, i stället för att låta henne läsa om dem på himlen.",
+        "Stjärnorna hör till riket. Glöm inte det. Och glöm inte vem som gav dig ditt uppdrag.\n\nDrottningen av Glimmerdal"
+      ]
+    },
+    "drottningen3": {
+      "plats": "hem",
+      "rubrik": "Ett brev från drottningen ligger på trappan",
+      "text": "Det är förseglat med hennes sigill i rött vax.",
+      "knapp": "Ta upp brevet",
+      "fran": "drottningen",
+      "villkor": [
+        "gjort:guldbrunnen",
+        "gjort:parlbrunnen",
+        "brev:drottningen2"
+      ],
+      "titel": "Drottningens tredje brev",
+      "lista": "Drottningen har låtit göra i ordning en sal på slottet åt honom och djuren.",
+      "stycken": [
+        "Tre stjärnor. Kristall, guld och pärla, säger mina astronomer, och de lyser starkare för varje natt.",
+        "Jag har låtit göra i ordning en sal på slottet åt dig och dina djur. När du kommer hit vill jag höra allt om hur man väcker en stjärna. Allt.",
+        "Dröj inte för länge. En drottning väntar inte gärna.\n\nDrottningen av Glimmerdal"
+      ]
+    },
     "ekbrevet": {
       "rubrik": "En bunt lappar mellan rötterna",
       "knapp": "Läs lapparna",
