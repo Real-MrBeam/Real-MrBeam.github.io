@@ -9,7 +9,7 @@ export function createAudio() {
   let white = null, brown = null;
   let introLevel = 0, lastIntro = -1, duckCount = 0;
   let muted = false;
-  try { muted = localStorage.getItem('julkort-ljud') === 'av'; } catch { /* privat läge */ }
+  // ljudet är alltid på från början (av/på-knappen är borttagen, ett sparat "av" gäller inte)
   const clips = new Map();
 
   function noiseBuffer(seconds, kind) {

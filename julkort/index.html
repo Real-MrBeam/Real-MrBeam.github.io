@@ -30,9 +30,6 @@
     #laddar .rubrik { font: italic 700 64px 'Playfair Display', Georgia, serif; color: #8c1c22; margin-bottom: 14px; }
     #laddar .tryck { font-size: 28px; color: #6b1d22; animation: puls 2.2s ease-in-out infinite; }
     @keyframes puls { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
-    #ljud { top: max(14px, env(safe-area-inset-top)); bottom: auto; right: 16px; display: grid; place-items: center;
-      font-size: 0; opacity: 0; pointer-events: none; }
-    #ljud.syns { opacity: 0.85; pointer-events: auto; }
     #tips { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%);
       font-size: 26px; opacity: 0.75; transition: opacity 0.8s; pointer-events: none; white-space: nowrap; }
     #tips.borta { opacity: 0; }
@@ -67,7 +64,6 @@
     <button class="knapp" id="bak" aria-label="Föregående sida">‹</button>
     <button class="knapp" id="fram" aria-label="Nästa sida">›</button>
     <button id="igen">Läs igen ↺</button>
-    <button class="knapp" id="ljud" aria-label="Ljud av eller på"></button>
     <div id="vand">↻ Vänd mobilen för större bild</div>
     <div id="laddar">Laddar julkortet …</div>
   </div>

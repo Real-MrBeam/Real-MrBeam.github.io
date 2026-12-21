@@ -23,6 +23,7 @@ const easeInOut = t => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, t)
 const smoothstep = (a, b, x) => smooth(Math.min(1, Math.max(0, (x - a) / (b - a))));
 const lerp = (a, b, t) => a + (b - a) * t;
 
+const _iconPos = new THREE.Vector3();
 const piece_seed = s => { let h = 0; for (const ch of String(s || '')) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) % 1000; };
 
 export class Book {
@@ -1150,14 +1151,41 @@ export class Book {
       if (t >= 1) { L.angle = to; L.anim = null; } else moving = true;
     }
     this.applyPose();
-    // ljudikonerna: tonas in när figuren står upp, andas lite, lyser upp medan ljudet spelas
+    // ljudikonerna: tonas in när figuren står upp, är lika stora på skärmen oavsett avstånd, pulserar (med en ring
+    // som växer ut) några gånger när uppslaget öppnas, andas lite och lyser upp medan ljudet spelas
+    const cam = this.camera, tanH = cam ? Math.tan(cam.fov * Math.PI / 360) : 0.4;
+    const H = 2 * (this.iconScreen ?? 0.07) * tanH;      // ikonens storlek i "sizeAttenuation: false"-enheter
+    let order = 0;
     for (const p of this.interactive) {
       const target = p.soundReady ? p.iconFade || 0 : 0;
       p.iconShown = (p.iconShown || 0) + (target - (p.iconShown || 0)) * Math.min(1, dt * 3);
+      if (target > 0.5 && !p.iconUp) { p.iconUp = true; p.pulse = this.time + 0.2 + (order++ % 4) * 0.2; }
+      else if (target < 0.05) p.iconUp = false;
+      let bump = 0, ringK = -1;
+      if (p.pulse != null) {
+        const t = this.time - p.pulse;
+        if (t > 2.9) p.pulse = null;
+        else for (let k = 0; k < 3; k++) {
+          const u = t - k * 0.85;
+          bump += Math.exp(-(((u - 0.12) / 0.14) ** 2));
+          if (u > 0 && u < 0.8) ringK = u / 0.8;
+        }
+      }
       const playing = p.playing ? 1 : 0;
-      p.icon.material.opacity = p.iconShown * (0.82 + 0.18 * playing);
-      const sz = p.icon.userData.size * (1 + 0.05 * Math.sin(this.time * 2.4) + 0.12 * playing);
+      p.icon.material.opacity = p.iconShown * (0.86 + 0.14 * Math.max(playing, Math.min(1, bump)));
+      const sz = H * (1 + 0.04 * Math.sin(this.time * 2.4) + 0.12 * playing + 0.3 * bump);
       p.icon.scale.set(sz, sz, 1);
+      // höjden över figuren: ikonens halva storlek i världen på det här avståndet, plus en liten glipa
+      if (cam) {
+        const d = cam.position.distanceTo(p.icon.getWorldPosition(_iconPos));
+        p.icon.position.y = p.icon.userData.top + 0.45 * H * d + 0.004;
+      }
+      const ring = p.icon.userData.ring;
+      ring.visible = ringK >= 0 && p.iconShown > 0.05;
+      if (ring.visible) {
+        ring.scale.set(1 + 1.1 * ringK, 1 + 1.1 * ringK, 1);    // relativt ikonen (ringen sitter på den)
+        ring.material.opacity = p.iconShown * 0.95 * (1 - ringK) ** 1.5;
+      }
     }
     // skakning: en dämpad gungning kring foten, kulorna svänger efter
     for (const p of this.interactive) {

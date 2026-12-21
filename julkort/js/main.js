@@ -271,6 +271,7 @@ function updateCamera(book, t = 0) {
 
   envZoom += ((envelope?.active ? 1.26 : 1) - envZoom) * 0.04;
   dist *= envZoom;
+  if (touch) dist *= lerp(1, 0.88, open);   // på mobilen lite närmare, så att figurerna blir större
   view.az += (view.tAz * settings.camera.parallax - view.az) * 0.06;
   view.el += (view.tEl * settings.camera.parallax - view.el) * 0.06;
   let el = elev + view.el, az = view.az;
@@ -365,6 +366,8 @@ async function start() {
   const greeting = { ...(config.halsning || {}), till: params.get('till') || '' };
   if (params.get('fran')) greeting.fran = params.get('fran');
   const b = new Book(renderer, config, greeting, { envMap: envTex });
+  b.camera = camera;                       // för ikonerna, som är lika stora på skärmen
+  b.iconScreen = touch ? 0.11 : 0.085;     // ikonernas höjd som andel av skärmhöjden (den runda plattan är ~70 %)
   await b.build(new THREE.TextureLoader());
   book = b;   // först när boken är byggd (renderloopen och pekarna använder den)
   book.onSpark = () => audio.spark();   // robotens gnistor knastrar
@@ -663,20 +666,9 @@ function playSound(piece) {
   audio.play(piece.sound.file, () => { piece.playing = false; });
 }
 
-// ljud av/på-knappen syns när ljudet har kommit igång
-const SPEAKER = (on) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/>${on
-    ? '<path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'
-    : '<path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>'}</svg>`;
-function showMuteButton() {
-  const btn = $('#ljud');
-  btn.innerHTML = SPEAKER(!audio.muted);
-  btn.classList.add('syns');
-}
-$('#ljud').addEventListener('click', () => { audio.toggleMute(); showMuteButton(); });
+// ljudet startar vid första trycket (ingen av/på-knapp längre)
 function startSound() {
   audio.unlock();
-  if (audio.started) showMuteButton();
 }
 
 // ------------------------------------------------------------------ gyroskop (mobil)

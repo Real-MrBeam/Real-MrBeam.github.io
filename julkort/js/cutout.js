@@ -327,17 +327,35 @@ export function addBaubles(c, kulor) {
 // ------------------------------------------------------------------ ljudikon
 // En liten högtalare som tonas in ovanför figuren när uppslaget är öppet: där finns ett ljud.
 let iconTex = null;
+// Ikonerna är lika stora på skärmen oavsett hur långt bort figuren står (sizeAttenuation av); storleken och
+// höjden över figuren sätts varje bild i Book.update. En ring bakom pulserar ut när uppslaget öppnas.
+let ringTex = null;
 export function makeSoundIcon(c, iconCanvas) {
   iconTex ??= new THREE.CanvasTexture(iconCanvas);
   iconTex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.SpriteMaterial({ map: iconTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+  const mat = new THREE.SpriteMaterial({ map: iconTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false,
+    sizeAttenuation: false });
   const sp = new THREE.Sprite(mat);
-  const size = Math.min(0.085, Math.max(0.06, c.top * 0.16));
-  sp.scale.set(size, size, 1);
-  sp.position.set((c.xmin + c.xmax) / 2, c.top + size * 0.62, 0.012);
-  sp.userData.size = size;
-  sp.renderOrder = 3;
+  sp.scale.set(0.05, 0.05, 1);
+  sp.position.set((c.xmin + c.xmax) / 2, c.top + 0.05, 0.012);
+  sp.userData.top = c.top;
+  sp.renderOrder = 4;
   c.group.add(sp);
+  if (!ringTex) {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 128;
+    const g = cv.getContext('2d');
+    g.strokeStyle = '#d4a845'; g.lineWidth = 7; g.shadowColor = 'rgba(255,220,140,0.9)'; g.shadowBlur = 10;
+    g.beginPath(); g.arc(64, 62, 44, 0, Math.PI * 2); g.stroke();
+    ringTex = new THREE.CanvasTexture(cv);
+    ringTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  const ring = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTex, transparent: true, opacity: 0, depthWrite: false,
+    toneMapped: false, sizeAttenuation: false }));
+  ring.renderOrder = 3;
+  ring.visible = false;
+  sp.add(ring);                         // följer ikonen; skalan räknas om i Book.update
+  sp.userData.ring = ring;
   return sp;
 }
 
