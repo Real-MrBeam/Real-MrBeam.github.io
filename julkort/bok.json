@@ -80,7 +80,8 @@
     {
       "bakgrund": "vit",
       "text": {
-        "bild": "valdemar_namn"
+        "bild": "valdemar_namn",
+        "storlek": 2
       },
       "figurer": [
         {

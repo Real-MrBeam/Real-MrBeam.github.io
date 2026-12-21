@@ -1173,11 +1173,11 @@ function reliefFromMask(gold, cw, ch, cap = 7, k = 0.9) {
   return c;
 }
 
-export function drawFrame(kind, design, side, seed, caption = '') {
+export function drawFrame(kind, design, side, seed, caption = '', opt = {}) {
   const r = rng(seed);
   const sign = kind === 'skylt';
-  const R0 = sign ? PLAQUE.r0 : FRAME_R0, W = sign ? PLAQUE.w : 0.96;
-  const H = kind === 'bak' ? 0.64 : sign ? PLAQUE.h : 0.48, P = FRAME_PX;
+  const R0 = sign ? PLAQUE.r0 : FRAME_R0, W = sign ? (opt.w ?? PLAQUE.w) : 0.96;
+  const H = kind === 'bak' ? 0.64 : sign ? (opt.h ?? PLAQUE.h) : 0.48, P = FRAME_PX;   // en skylt kan bli högre för ett stort namn
   const cw = Math.round(W * P), ch = Math.round(H * P);
   const c = canvas(cw, ch), g = c.getContext('2d');
   const left = side === 'L';

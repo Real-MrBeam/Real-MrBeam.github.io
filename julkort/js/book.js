@@ -1,7 +1,7 @@
 // Pop-up-boken: styva kartongblad som vrids kring ryggen, och utklipp som reser sig
 // när ett uppslag öppnas och viks ihop när man bläddrar vidare.
 import * as THREE from 'three';
-import { drawCover, drawSpread, drawGlow, drawGreetingPanel, drawFrame, drawingGold, spinGold, roundPart, dirtySilver, soundIcon, smokePuff, glint, BACK_DESIGNS, FRONT_DESIGNS, toTexture, paperGrain, rng } from './textures.js';
+import { drawCover, drawSpread, drawGlow, drawGreetingPanel, drawFrame, drawingGold, spinGold, roundPart, dirtySilver, soundIcon, smokePuff, glint, BACK_DESIGNS, FRONT_DESIGNS, PLAQUE, toTexture, paperGrain, rng } from './textures.js';
 import { createUfoShow, burst } from './ufo.js';
 import { loadCutout, buildCutout, buildTab, addTranslucency, makeDrawingMaterial, makeFrameMaterial, makeGhostMaterial, addBaubles, makeSoundIcon, panelData, PAPER_T, SHARED } from './cutout.js';
 
@@ -24,6 +24,22 @@ const smoothstep = (a, b, x) => smooth(Math.min(1, Math.max(0, (x - a) / (b - a)
 const lerp = (a, b, t) => a + (b - a) * t;
 
 const _iconPos = new THREE.Vector3();
+
+// var tuschet sitter i en genomskinlig namnbild (0..1, y uppifrån), med lite marginal
+function inkBox(img) {
+  const sc = Math.min(1, 400 / img.width), cw = Math.max(1, Math.round(img.width * sc)), ch = Math.max(1, Math.round(img.height * sc));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0, cw, ch);
+  const d = g.getImageData(0, 0, cw, ch).data;
+  let x0 = cw, y0 = ch, x1 = -1, y1 = -1;
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (d[(y * cw + x) * 4 + 3] > 40) {
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x1 < 0) return { x0: 0, y0: 0, x1: 1, y1: 1 };
+  const m = 0.02;
+  return { x0: Math.max(0, x0 / cw - m), y0: Math.max(0, y0 / ch - m), x1: Math.min(1, (x1 + 1) / cw + m), y1: Math.min(1, (y1 + 1) / ch + m) };
+}
 const piece_seed = s => { let h = 0; for (const ch of String(s || '')) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) % 1000; };
 
 export class Book {
@@ -270,7 +286,22 @@ export class Book {
         if (!t) return;
         const hand = typeof t === 'object' ? nameTex.get(t.bild) : null;
         const caption = typeof t === 'object' ? (hand ? '' : String(t.text || t.bild || '')) : String(t);
-        this.addFrame(k, sp, drawFrame('skylt', null, side, 300 + k * 7 + i, caption), side === 'L', PLAQUE_Z, null, hand);
+        // "storlek" förstorar det handskrivna namnet; skylten blir då så mycket högre som behövs
+        // (då beskärs också den tomma kanten runt tuschet, så att skylten inte blir högre än nödvändigt)
+        let nameSize = null, opt = {};
+        if (hand && +t.storlek) {
+          const a0 = hand.image.width / hand.image.height, s = Math.max(0.3, +t.storlek);
+          const base = Math.min(PLAQUE.w * 0.72, PLAQUE.h * 0.66 * a0) * s;   // samma storlek som utan beskärning, gånger s
+          const cr = inkBox(hand.image);
+          hand.offset.set(cr.x0, 1 - cr.y1);
+          hand.repeat.set(cr.x1 - cr.x0, cr.y1 - cr.y0);
+          const a = a0 * (cr.x1 - cr.x0) / (cr.y1 - cr.y0);
+          const w = Math.min(base * (cr.x1 - cr.x0), 0.6);
+          nameSize = { w, h: w / a };
+          opt.h = Math.max(PLAQUE.h, nameSize.h + 0.05);
+          opt.w = Math.max(PLAQUE.w, w / 0.8);
+        }
+        this.addFrame(k, sp, drawFrame('skylt', null, side, 300 + k * 7 + i, caption, opt), side === 'L', PLAQUE_Z, null, hand, nameSize);
       });
 
       // hälsningsskylten ("God Jul & Gott Nytt År"): på hälsningsuppslaget, eller på vilket uppslag som helst
@@ -945,7 +976,7 @@ export class Book {
   }
 
   // En utklippt pappersram (genomskinliga urklipp via alphaTest, så skuggorna får mönstret).
-  addFrame(k, sp, f, isLeft, z, layer = null, hand = null) {
+  addFrame(k, sp, f, isLeft, z, layer = null, hand = null, nameSize = null) {
     const anchor = isLeft ? this.leaves[k - 1].backAnchor : this.leaves[k].frontAnchor;
     const zh = (z - 0.5) * PAGE_H;
     // Linjärt lagrad (avkodas i shadern efter division med alfa) och förmultiplicerad med alfa,
@@ -972,7 +1003,7 @@ export class Book {
     if (hand) {
       // handskrivet namn: tuschet i sin egen färg, en hårsmån framför skylten
       const a = hand.image.width / hand.image.height;
-      const w = Math.min(f.width * 0.72, f.height * 0.66 * a), h = w / a;
+      const w = nameSize?.w ?? Math.min(f.width * 0.72, f.height * 0.66 * a), h = nameSize?.h ?? w / a;
       const dg = new THREE.PlaneGeometry(w, h);
       dg.translate(cx, f.height * 0.5, 0.0007);
       const ink = new THREE.Mesh(dg, new THREE.MeshStandardMaterial({ map: hand, transparent: true, depthWrite: false, roughness: 0.75 }));
