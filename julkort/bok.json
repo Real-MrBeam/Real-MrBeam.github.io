@@ -1,0 +1,267 @@
+{
+  "titel": "God Jul",
+  "undertitel": "önskar fam. Stråhle",
+  "sno": true,
+  "halsning": {
+    "rubrik": "God Jul",
+    "rad2": "& Gott Nytt År",
+    "fran": "önskar vi alla här hemma",
+    "bild": "halsning"
+  },
+  "uppslag": [
+    {
+      "bakgrund": "vit",
+      "text": {
+        "bild": "sigrid_namn"
+      },
+      "figurer": [
+        {
+          "bild": "sigrid_gran",
+          "x": -0.78,
+          "z": 0.62,
+          "hojd": 0.62,
+          "guld": true,
+          "bjallra": true,
+          "glitter": [
+            0.489,
+            0.884
+          ]
+        },
+        {
+          "bild": "sigrid_strumpa",
+          "x": -0.24,
+          "z": 0.62,
+          "hojd": 0.5
+        },
+        {
+          "bild": "sigrid_paket",
+          "x": -0.2,
+          "z": 0.72,
+          "hojd": 0.21
+        },
+        {
+          "bild": "sigrid_snogubbe",
+          "x": -0.53,
+          "z": 0.8,
+          "hojd": 0.44
+        },
+        {
+          "bild": "sigrid_slade",
+          "x": 0.67,
+          "z": 0.62,
+          "hojd": 0.4,
+          "guld": true
+        },
+        {
+          "bild": "valdemar_strumpa",
+          "x": 0.33,
+          "z": 0.7,
+          "hojd": 0.55
+        },
+        {
+          "bild": "valdemar_paket",
+          "x": 0.25,
+          "z": 0.8,
+          "hojd": 0.2
+        },
+        {
+          "bild": "sigrid_foto",
+          "x": 0.73,
+          "z": 0.8,
+          "hojd": 0.5,
+          "ljud": "sigrid.m4a"
+        }
+      ],
+      "dolda": [
+        "bak_h",
+        "bak_v"
+      ]
+    },
+    {
+      "bakgrund": "vit",
+      "text": {
+        "bild": "valdemar_namn"
+      },
+      "figurer": [
+        {
+          "bild": "valdemar_paket_gron",
+          "x": -0.5,
+          "z": 0.68,
+          "hojd": 0.21,
+          "ufo": {
+            "bild": "valdemar_ufo",
+            "hojd": 0.15,
+            "lucka": [
+              0.515,
+              0.45
+            ]
+          }
+        },
+        {
+          "bild": "valdemar_paket_gron",
+          "x": -0.37,
+          "z": 0.74,
+          "hojd": 0.16
+        },
+        {
+          "bild": "valdemar_paket_gron",
+          "x": -0.62,
+          "z": 0.75,
+          "hojd": 0.14
+        },
+        {
+          "bild": "valdemar_robot",
+          "x": 0.45,
+          "z": 0.72,
+          "hojd": 0.42,
+          "puttra": true,
+          "rok": [
+            [
+              0.412,
+              0.957
+            ],
+            [
+              0.288,
+              0.853
+            ]
+          ],
+          "snurra": {
+            "guld": true,
+            "rund": true,
+            "kupol": 0.15,
+            "metall": "silver",
+            "smuts": 0.8
+          }
+        }
+      ],
+      "dolda": [
+        "fram_v"
+      ]
+    },
+    {
+      "bakgrund": "vit",
+      "text": {
+        "bild": "elsa_namn"
+      },
+      "figurer": [
+        {
+          "bild": "elsa_foto",
+          "x": -0.52,
+          "z": 0.72,
+          "hojd": 0.54,
+          "ljud": "elsa.m4a",
+          "sekvens": [
+            {
+              "bild": "elsa_sekvens_1",
+              "hojd": 0.48
+            },
+            {
+              "bild": "elsa_sekvens_2",
+              "hojd": 0.47
+            }
+          ],
+          "sekvens_tid": 2.9
+        }
+      ],
+      "halsning": {
+        "hojd": 0.55
+      },
+      "ram_bak": [
+        "stjarna"
+      ],
+      "dolda": [
+        "bak_h"
+      ]
+    }
+  ],
+  "ljus": {
+    "exposure": 0.51,
+    "paper": {
+      "color": "#ffffff",
+      "translucency": 0.06,
+      "roughness": 1,
+      "bump": 2
+    },
+    "outline": {
+      "color": "#e6d71c",
+      "strength": 0.09,
+      "width": 0.165,
+      "softness": 1
+    },
+    "key": {
+      "color": "#fff8ee",
+      "intensity": 2.33,
+      "azimuth": 36,
+      "elevation": 28
+    },
+    "shadows": {
+      "type": "VSM",
+      "strength": 0.56,
+      "softness": 6.7,
+      "bias": -0.0004,
+      "normalBias": 0.01,
+      "resolution": 2048,
+      "area": 2.2,
+      "floor": 0.28,
+      "floorColor": "#3b2a1e",
+      "contact": 0.3
+    },
+    "fill": {
+      "color": "#e8eeff",
+      "intensity": 0.83,
+      "azimuth": 40,
+      "elevation": 25
+    },
+    "rim": {
+      "color": "#fff0e0",
+      "intensity": 1,
+      "azimuth": -30,
+      "elevation": 38
+    },
+    "back": {
+      "color": "#fff2de",
+      "intensity": 3.83,
+      "azimuth": 172,
+      "elevation": 13
+    },
+    "ambient": {
+      "sky": "#b9d0ee",
+      "ground": "#ffffff",
+      "intensity": 0.54,
+      "environment": 0.22
+    },
+    "lightbox": {
+      "color": "#ffe2a0",
+      "intensity": 0
+    },
+    "gold": {
+      "color": "#d4a845",
+      "roughness": 0.41,
+      "reflections": 1.08,
+      "relief": 0.33,
+      "coverRelief": 0.12
+    },
+    "camera": {
+      "angleOpen": 24,
+      "angleClosed": 54,
+      "fov": 35.5,
+      "parallax": 1.94
+    },
+    "background": {
+      "type": "snow",
+      "center": "#f6f2ec",
+      "edge": "#d8cec1",
+      "snowColor": "#e8eef6",
+      "snowRoughness": 0.72,
+      "snowBump": 0.25,
+      "sparkle": 3,
+      "sparkleAmount": 0.3,
+      "drifts": 1.25,
+      "haze": "#dce5f0",
+      "fogStart": 0.15,
+      "fogEnd": 4,
+      "snowfall": true,
+      "flakeSize": 0.028
+    }
+  }
+}

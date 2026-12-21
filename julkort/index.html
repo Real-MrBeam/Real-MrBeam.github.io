@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>God Jul</title>
+  <meta name="description" content="Ett pop-up-julkort med barnens egna teckningar">
+  <meta property="og:title" content="God Jul">
+  <meta property="og:description" content="Öppna julkortet och bläddra i pop-up-boken">
+  <meta name="theme-color" content="#e9e2d8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <style>
+    @font-face { font-family: Caveat; src: url(fonts/caveat-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body { background-color: #e9e2d8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse 85% 75% at 50% 46%, #f6f2ec 0%, #ede6dc 48%, #d8cec1 100%);
+      background-attachment: fixed; }
+    body { font-family: Caveat, system-ui, sans-serif; color: #6b1d22; -webkit-tap-highlight-color: transparent; user-select: none; }
+    #scen, #scen canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    #app { position: fixed; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+    /* stående mobil: kortet vrids 90 grader så att man håller telefonen på tvären */
+    body.liggande #app { transform: rotate(90deg); transform-origin: 0 0; }
+    #dimma { position: fixed; inset: 0; pointer-events: none; opacity: 1;
+      background: radial-gradient(ellipse 90% 80% at 50% 45%, #ffffff 0%, #f6f5f2 60%, #ecebe7 100%); }
+    #laddar { position: fixed; inset: 0; display: grid; place-items: center; font-size: 30px; background: #f6f5f2;
+      transition: opacity 0.8s; z-index: 5; text-align: center; padding: 20px; }
+    #laddar.borta { opacity: 0; pointer-events: none; }
+    #laddar.klar { cursor: pointer; }
+    #laddar .rubrik { font: italic 700 64px 'Playfair Display', Georgia, serif; color: #8c1c22; margin-bottom: 14px; }
+    #laddar .tryck { font-size: 28px; color: #6b1d22; animation: puls 2.2s ease-in-out infinite; }
+    @keyframes puls { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    #ljud { top: max(14px, env(safe-area-inset-top)); bottom: auto; right: 16px; display: grid; place-items: center;
+      font-size: 0; opacity: 0; pointer-events: none; }
+    #ljud.syns { opacity: 0.85; pointer-events: auto; }
+    #tips { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      font-size: 26px; opacity: 0.75; transition: opacity 0.8s; pointer-events: none; white-space: nowrap; }
+    #tips.borta { opacity: 0; }
+    .knapp { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%;
+      border: 1px solid rgba(107,29,34,0.25); background: rgba(255,255,255,0.75); color: #6b1d22; font-size: 28px;
+      line-height: 1; cursor: pointer; backdrop-filter: blur(4px); transition: opacity 0.4s; }
+    .knapp:disabled { opacity: 0.2; cursor: default; }
+    #bak { left: 16px; } #fram { right: 16px; }
+    #igen { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      font: 24px Caveat, sans-serif; color: #fff8ee; background: rgba(140,28,34,0.88); border: 0; border-radius: 24px;
+      padding: 8px 22px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.6s; }
+    #igen.syns { opacity: 1; pointer-events: auto; }
+    #vand { position: fixed; left: 50%; top: max(18px, env(safe-area-inset-top)); transform: translateX(-50%);
+      font-size: 22px; background: rgba(255,255,255,0.85); border: 1px solid rgba(107,29,34,0.2); padding: 6px 16px; border-radius: 20px; white-space: nowrap;
+      opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+    #vand.syns { opacity: 0.9; }
+    @media (max-width: 600px) {
+      #tips { font-size: 21px; bottom: max(80px, calc(env(safe-area-inset-bottom) + 66px)); }
+    }
+    /* vriden vy på stående mobil: tipset får plats mellan knapparna längst ner */
+    body.liggande #tips { font-size: 20px; bottom: 18px; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="scen"></div>
+    <div id="dimma"></div>
+    <div id="tips">Tryck på boken för att öppna den</div>
+    <button class="knapp" id="bak" aria-label="Föregående sida">‹</button>
+    <button class="knapp" id="fram" aria-label="Nästa sida">›</button>
+    <button id="igen">Läs igen ↺</button>
+    <button class="knapp" id="ljud" aria-label="Ljud av eller på"></button>
+    <div id="vand">↻ Vänd mobilen för större bild</div>
+    <div id="laddar">Laddar julkortet …</div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
