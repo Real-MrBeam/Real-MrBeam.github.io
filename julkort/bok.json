@@ -68,7 +68,7 @@
           "bild": "sigrid_foto",
           "x": 0.73,
           "z": 0.8,
-          "hojd": 0.5,
+          "hojd": 0.58,
           "ljud": "sigrid.m4a"
         }
       ],
@@ -148,17 +148,17 @@
         {
           "bild": "elsa_foto",
           "x": -0.52,
-          "z": 0.72,
-          "hojd": 0.54,
+          "z": 0.82,
+          "hojd": 0.64,
           "ljud": "elsa.m4a",
           "sekvens": [
             {
               "bild": "elsa_sekvens_1",
-              "hojd": 0.48
+              "hojd": 0.569
             },
             {
               "bild": "elsa_sekvens_2",
-              "hojd": 0.47
+              "hojd": 0.557
             }
           ],
           "sekvens_tid": 2.9
