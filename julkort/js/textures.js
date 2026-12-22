@@ -1,5 +1,6 @@
 // Procedurella texturer ritade på canvas: papper, pärm, uppslag, bord, snö.
 import * as THREE from 'three';
+import { t } from './sprak.js';
 
 export const FONT_TITLE = '"Playfair Display", Georgia, serif';
 export const FONT_HAND = 'Caveat, "Comic Sans MS", cursive';
@@ -181,17 +182,23 @@ export function drawCover(w, h, title, subtitle, back = false) {
     }
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `italic 700 ${w * 0.2}px ${FONT_TITLE}`;
-    ctx.fillText(title, w / 2, h * 0.42);
+    // titeln kan ha flera rader ("\n"); den krymps om en rad blir bredare än ramen
+    const tl = String(title).split('\n');
+    let fs = w * 0.2;
+    ctx.font = `italic 700 ${fs}px ${FONT_TITLE}`;
+    const widest = Math.max(...tl.map(s => ctx.measureText(s).width));
+    if (widest > w * 0.78) { fs *= w * 0.78 / widest; ctx.font = `italic 700 ${fs}px ${FONT_TITLE}`; }
+    const lh = fs * 1.02, dy = (tl.length - 1) * lh / 2;
+    tl.forEach((s, i) => ctx.fillText(s, w / 2, h * 0.42 - dy + i * lh));
     ctx.font = `400 ${w * 0.075}px ${FONT_HAND}`;
-    if (subtitle) ctx.fillText(subtitle, w / 2, h * 0.58);
+    if (subtitle) ctx.fillText(subtitle, w / 2, h * 0.58 + dy, w * 0.8);
     ctx.lineWidth = w * 0.004;
     for (const s of [-1, 1]) {
       ctx.beginPath();
-      ctx.moveTo(w / 2 + s * w * 0.06, h * 0.68); ctx.lineTo(w / 2 + s * w * 0.25, h * 0.68); ctx.stroke();
+      ctx.moveTo(w / 2 + s * w * 0.06, h * 0.68 + dy); ctx.lineTo(w / 2 + s * w * 0.25, h * 0.68 + dy); ctx.stroke();
     }
     ctx.lineWidth = w * 0.004;
-    snowflake(ctx, w / 2, h * 0.68, w * 0.03);
+    snowflake(ctx, w / 2, h * 0.68 + dy, w * 0.03);
   }
   overlayGrain(g, w, h, 0.18);
   // reliefkarta för guldtrycket: guldet är blått i mr-bilden (metalness i B)
@@ -417,7 +424,7 @@ export function drawGreetingPanel(greeting, aspect, px = 1536, image = null) {
     let top = ins * 2;
     if (greeting.till) {
       g.font = `400 ${h * 0.09}px ${FONT_HAND}`; g.fillStyle = '#2b3a55';
-      g.fillText(`Kära ${greeting.till}!`, w / 2, top + h * 0.06, w * 0.86);
+      g.fillText(t('kara', greeting.till), w / 2, top + h * 0.06, w * 0.86);
       top += h * 0.13;
     }
     const bw = w - ins * 4, bh = h - top - ins * 2;
@@ -430,9 +437,9 @@ export function drawGreetingPanel(greeting, aspect, px = 1536, image = null) {
     return c;
   }
   const lines = [];
-  if (greeting.till) lines.push({ t: `Kära ${greeting.till}!`, f: `400 ${h * 0.11}px ${FONT_HAND}`, c: '#2b3a55', s: 0.15 });
-  lines.push({ t: greeting.rubrik || 'God Jul', f: `italic 700 ${h * 0.24}px ${FONT_TITLE}`, c: '#a8262c', s: 0.27 });
-  lines.push({ t: greeting.rad2 || '& Gott Nytt År', f: `700 ${h * 0.12}px ${FONT_HAND}`, c: '#2b3a55', s: 0.15 });
+  if (greeting.till) lines.push({ t: t('kara', greeting.till), f: `400 ${h * 0.11}px ${FONT_HAND}`, c: '#2b3a55', s: 0.15 });
+  lines.push({ t: greeting.rubrik || t('rubrik'), f: `italic 700 ${h * 0.24}px ${FONT_TITLE}`, c: '#a8262c', s: 0.27 });
+  lines.push({ t: greeting.rad2 || t('rad2'), f: `700 ${h * 0.12}px ${FONT_HAND}`, c: '#2b3a55', s: 0.15 });
   for (const l of String(greeting.fran || '').split('\n').filter(Boolean)) {
     lines.push({ t: l, f: `400 ${h * 0.1}px ${FONT_HAND}`, c: '#4a4a55', s: 0.12 });
   }

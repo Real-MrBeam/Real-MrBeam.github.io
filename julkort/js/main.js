@@ -7,11 +7,13 @@ import { createSnow } from './snow.js';
 import { createAudio } from './audio.js';
 import { createEnvelope } from './envelope.js';
 import { confettiMaterial, makeBeam } from './ufo.js';
+import { t, translatePage, localizeConfig } from './sprak.js';
 
 const audio = createAudio();
 
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
+translatePage();   // engelska med ?lang=en (christmascard/ har redan engelska texter)
 
 // ------------------------------------------------------------------ liggande på mobil
 // På en stående mobil ritas hela kortet vridet 90 grader, så att boken fyller skärmen när man
@@ -360,8 +362,9 @@ async function warmup() {
 let envelope = null;
 async function start() {
   const bookFile = /^[\w.-]+\.json$/.test(params.get('bok') || '') ? params.get('bok') : 'bok.json';
-  const config = await fetch(bookFile, { cache: 'no-cache' }).then(r => r.json());
-  window.__bokConfig = config;
+  const raw = await fetch(bookFile, { cache: 'no-cache' }).then(r => r.json());
+  window.__bokConfig = raw;
+  const config = editorMode ? raw : localizeConfig(raw);   // engelska texter ur bok.json "en" (editorn sparar originalet)
   await loadFonts();
   const greeting = { ...(config.halsning || {}), till: params.get('till') || '' };
   if (params.get('fran')) greeting.fran = params.get('fran');
@@ -390,8 +393,8 @@ async function start() {
     // Ett tryck behövs innan webbläsaren tillåter ljud: först då börjar resan ner genom dimman, med vind.
     laddar.textContent = '';
     const rubrik = document.createElement('div'), tryck = document.createElement('div');
-    rubrik.className = 'rubrik'; rubrik.textContent = config.titel || 'God Jul';
-    tryck.className = 'tryck'; tryck.textContent = 'Tryck för att öppna kortet';
+    rubrik.className = 'rubrik'; rubrik.textContent = (config.titel || t('titel')).replace(/\n/g, ' ');
+    tryck.className = 'tryck'; tryck.textContent = t('oppnaKortet');
     const box = document.createElement('div'); box.append(rubrik, tryck);
     laddar.append(box);
     laddar.classList.add('klar');
@@ -424,12 +427,12 @@ function updateUi() {
   $('#igen').classList.toggle('syns', c >= last);
   const hint = $('#tips');
   if (envelope) {
-    hint.textContent = 'Dra brevkniven åt höger för att öppna kuvertet';
+    hint.textContent = t('kniven');
     hint.classList.toggle('borta', !envelope.ready);
     return;
   }
-  if (c === 0 && turns === 0) hint.textContent = 'Tryck på boken för att öppna den';
-  else if (turns < 3) hint.textContent = 'Dra i sidan eller tryck för att bläddra';
+  if (c === 0 && turns === 0) hint.textContent = t('oppnaBoken');
+  else if (turns < 3) hint.textContent = t('bladdra');
   hint.classList.toggle('borta', turns >= 3 || c >= last);
   // stående mobil: tipsa en gång om att vända telefonen när boken öppnats
   const portrait = !scr.rot && scr.w < scr.h && scr.w < 700;
@@ -710,5 +713,5 @@ renderer.setAnimationLoop((time) => {
 
 start().catch(err => {
   console.error(err);
-  $('#laddar').textContent = 'Något gick fel när kortet skulle laddas: ' + err.message;
+  $('#laddar').textContent = t('fel') + err.message;
 });

@@ -1,6 +1,10 @@
 {
   "titel": "God Jul",
   "undertitel": "önskar fam. Stråhle",
+  "en": {
+    "titel": "Merry\nChristmas",
+    "undertitel": "from the Stråhle family"
+  },
   "sno": true,
   "halsning": {
     "rubrik": "God Jul",

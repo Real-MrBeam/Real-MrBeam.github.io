@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { drawCover, drawSpread, drawGlow, drawGreetingPanel, drawFrame, drawingGold, spinGold, roundPart, dirtySilver, soundIcon, smokePuff, glint, BACK_DESIGNS, FRONT_DESIGNS, PLAQUE, toTexture, paperGrain, rng } from './textures.js';
 import { createUfoShow, burst } from './ufo.js';
 import { loadCutout, buildCutout, buildTab, addTranslucency, makeDrawingMaterial, makeFrameMaterial, makeGhostMaterial, addBaubles, makeSoundIcon, panelData, PAPER_T, SHARED } from './cutout.js';
+import { t } from './sprak.js';
 
 export const PAGE_W = 1.0;       // sidans bredd (från ryggen ut)
 export const PAGE_H = 1.15;      // sidans höjd (längs ryggen)
@@ -114,8 +115,8 @@ export class Book {
 
     // ----- texturer för alla sidor
     const front = new Array(N), back = new Array(N);
-    const cov = drawCover(pw + 32, ph + 64, this.config.titel || 'God Jul',
-      this.greeting.till ? `till ${this.greeting.till}` : (this.config.undertitel || ''));
+    const cov = drawCover(pw + 32, ph + 64, this.config.titel || t('titel'),
+      this.greeting.till ? t('till', this.greeting.till) : (this.config.undertitel || ''));
     front[0] = { map: toTexture(cov.col, R), mr: toTexture(cov.mr, R, { srgb: false }), relief: toTexture(cov.relief, R, { srgb: false }) };
     const bcov = drawCover(pw + 32, ph + 64, '', '', true);
     back[N - 1] = { map: toTexture(bcov.col, R), mr: toTexture(bcov.mr, R, { srgb: false }), relief: toTexture(bcov.relief, R, { srgb: false }), rot: true };
