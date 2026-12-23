@@ -402,7 +402,7 @@
       "########q...##s......q........######",
       "########....s#########.abc...k######",
       "#######......#########..~~~~~.######",
-      "#######eNK...##########.~~~~..######",
+      "#######eNK...##########V~~~~..######",
       "#######...abc#######################",
       "####################################"
     ],
@@ -571,6 +571,75 @@
           }
         },
         "rubrikKlar": "Ett tomt bo av kvistar"
+      },
+      "V": {
+        "rubrik": "Något rör sig i källans spegelbild",
+        "knapp": "Luta dig över källan",
+        "rubrikKlar": "Källan ligger blank",
+        "aventyr": {
+          "start": "a",
+          "steg": {
+            "a": {
+              "t": "Vattnet är svart och alldeles stilla. Du lutar dig fram, men det är inte ditt ansikte du ser. Det är ett torn. Tre ljus kretsar runt det, ett blått, ett gult och ett vitt.",
+              "val": [
+                {
+                  "label": "Rör vid vattnet",
+                  "kostnad": 0,
+                  "text": "Du sänker ett finger i källan. Den är så kall att det sticker till. Ringarna går ut mot kanten, och bilden brister.",
+                  "till": "b"
+                },
+                {
+                  "label": "Titta närmare på tornet",
+                  "kostnad": 0,
+                  "text": "Du håller andan för att inte störa ytan. Tornet blir tydligare, sten för sten.",
+                  "till": "c"
+                }
+              ]
+            },
+            "b": {
+              "t": "När ytan lägger sig är tornet borta. I stället blänker det till på botten, svart mot svart, precis där tornet stod.",
+              "val": [
+                {
+                  "label": "Sträck ner armen",
+                  "kostnad": 0,
+                  "text": "Vattnet går dig till axeln, och kylan biter. Dina fingrar sluter sig om en sten, så blank att du ser dig själv i den när du drar upp den. Och bakom dig, en kort stund, ett torn.",
+                  "till": {
+                    "fynd": "spegelsten"
+                  }
+                },
+                {
+                  "label": "Vänta och se",
+                  "kostnad": 0,
+                  "text": "Du väntar. Rötterna dricker, droppe för droppe. En av de tunnaste lossnar, sjunker och vänder sig långsamt i det svarta vattnet. När den flyter upp igen ser du att den är av guld.",
+                  "till": {
+                    "fynd": "guldrot"
+                  }
+                }
+              ]
+            },
+            "c": {
+              "t": "Muren är hel, dörren är nymålad och på taket lyser det vitt. Det är samma torn som står vid sjön, men så såg det ut för mycket länge sedan. Kanske är det så det är menat att se ut.",
+              "val": [
+                {
+                  "label": "Räkna ljusen högt",
+                  "kostnad": 0,
+                  "text": "Ett. Två. Tre. På tre slocknar bilden, som när någon blåser ut ett ljus. Kvar på källans kant, där inget låg nyss, ligger en svart sten, blank som en spegel.",
+                  "till": {
+                    "fynd": "spegelsten"
+                  }
+                },
+                {
+                  "label": "Viska en fråga till källan",
+                  "kostnad": 0,
+                  "text": "Du viskar så tyst att du knappt hör det själv. Ytan rycker till, som om någon där nere har hört. Bilden slocknar, och en av rötterna släpper taget och flyter in mot dig. Den är av guld.",
+                  "till": {
+                    "fynd": "guldrot"
+                  }
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "brunn": {
@@ -635,7 +704,9 @@
       "hackatFynd": "Kristallen spricker med en klang som av en kyrkklocka. Bland de gula skärvorna ligger något som har suttit inneslutet i den.",
       "hackatTom": "Kristallen spricker med en klang som av en kyrkklocka, och gula skärvor regnar ner över rötterna. Inuti fanns inget annat än mer av samma gula glans.",
       "rosa": "Hackan studsar så att det sjunger i armarna. Inte en skråma. Kristallerna i porten är för hårda.",
-      "rosaKnapp": "Hacka i de tre guldkristallerna"
+      "rosaKnapp": "Hacka i de tre guldkristallerna",
+      "V": "En liten källa ligger blank i mörkret. Något rör sig i spegelbilden, fast du står stilla.",
+      "VKlar": "Källan ligger blank i mörkret. Nu speglar den bara rötterna, och dig."
     },
     "saker": {
       "e": "ekollonhatt"
@@ -672,37 +743,138 @@
       ]
     }
   },
-  "parlgrotta": {
-    "namn": "Pärlgrottan",
-    "text": "Det droppar från taket, och varje droppe ekar länge. Väggarna skimrar svagt vitt och rosa, som insidan av ett snäckskal.",
-    "in": "Du kommer in i en grotta där luften är sval och fuktig. Någonstans i mörkret droppar det, tick, tick, tick.",
-    "ut": "Du lämnar Pärlgrottan bakom dig, och droppandet tystnar.",
-    "ingang": "sjo",
-    "utanIngang": true,
+  "parltornet": {
+    "namn": "Pärltornet",
+    "text": "Muren är så tjock att vattnet utanför knappt hörs.",
+    "in": "Dörren gnisslar, och ett moln av damm virvlar upp i ljuset. Här har ingen sopat på mycket länge.",
+    "ut": "Du kliver ut i gräset igen, och vinden från sjön blåser dammet ur håret.",
+    "ingang": "parltornet",
     "glans": "parla",
+    "torr": true,
     "utanLjus": 3,
+    "zoner": [
+      {
+        "rader": [
+          0,
+          13
+        ],
+        "namn": "Hallen",
+        "text": "Det är svalt här inne och luktar sten och gammalt damm. Pelarna bär upp ett tak som har sjunkit på mitten. Mellan golvstenarna tränger det upp pärlemor, som rötter.",
+        "golv": "w:12,1",
+        "vagg": "w:14,4"
+      },
+      {
+        "rader": [
+          14,
+          27
+        ],
+        "namn": "Biblioteket",
+        "text": "Hyllorna står tätt, men många av dem gapar tomma. Lösa blad ligger spridda över golvet. Den som sist var här hade bråttom.",
+        "golv": "w:12,2",
+        "vagg": "w:14,4",
+        "ner": "2"
+      },
+      {
+        "rader": [
+          28,
+          43
+        ],
+        "namn": "Klockrummet",
+        "text": "Vinden drar genom gluggarna. I en av dem är ett rep fastknutet, och det hänger ner längs utsidan av tornet. Härifrån ser du ända till slottet.",
+        "golv": "w:12,3",
+        "vagg": "w:14,4",
+        "ner": "4"
+      },
+      {
+        "rader": [
+          44,
+          56
+        ],
+        "namn": "Taket",
+        "text": "Hela Glimmerdal breder ut sig under dig: sjön, skogarna och vägen hem. Mitt på taket reser sig klippan av pärlemor.",
+        "textKlar": "Tre stjärnor far runt taket, en blå, en gul och en vit, så nära att du känner värmen när de passerar. Under dig ligger hela Glimmerdal.",
+        "golv": "d:20,3",
+        "vagg": "o:7,23",
+        "ner": "6",
+        "himmel": true
+      }
+    ],
+    "trappor": {
+      "1": "2",
+      "2": "1",
+      "3": "4",
+      "4": "3",
+      "5": "6",
+      "6": "5"
+    },
     "rutor": [
-      "##################################",
-      "##########k.....k#################",
-      "#########..fffff..################",
-      "#########..fffff..#######.....####",
-      "#########..fffff..######..~~~..###",
-      "#########..fffff..#####..~~~~~.###",
-      "#########...www...####s..~~~~..###",
-      "#########q..www..q####...u.v...###",
-      "##########.......#######.....s####",
-      "############...##########...######",
-      "############PPP##########...######",
-      "############PPP#########...#######",
-      "#######.................u..#######",
-      "######..q..~~~~.....s.....########",
-      "##E....v...~~~~..u..##############",
-      "######.....~~~.....###############",
-      "##################################"
+      "#################",
+      "##########11#####",
+      "###y######11##y##",
+      "###.......nn..###",
+      "##.........S...##",
+      "##..i.......i..##",
+      "##..j.......j..##",
+      "##.............##",
+      "##.............##",
+      "##..i.......i..##",
+      "##..j.......j..##",
+      "###.........k.###",
+      "####.........####",
+      "########E########",
+      "#################",
+      "####33###########",
+      "####33#tttt##y###",
+      "###....bbbb...###",
+      "##...........2.##",
+      "##..a..........##",
+      "##......oh.....##",
+      "##.........a...##",
+      "##.uuu.....uuu.##",
+      "##.vvv..a..vvv.##",
+      "##.............##",
+      "###..C......k.###",
+      "####.........####",
+      "#################",
+      "#################",
+      "##########.55####",
+      "##########.55####",
+      "##########...####",
+      "####y##r##PPP####",
+      "###......#PPP####",
+      "##.......#...####",
+      "##.4...........##",
+      "##.....KKK.....##",
+      "##.....KKK.....##",
+      "##.....KKK....k##",
+      "##.............##",
+      "##.k.........g.##",
+      "###...........###",
+      "####.........####",
+      "#################",
+      "#################",
+      "####..fffff..####",
+      "###...fffff...###",
+      "##....fffff....##",
+      "##....fffff....##",
+      "##.....www.....##",
+      "##.....www.....##",
+      "##.q...www...q.##",
+      "##.............##",
+      "##..........6..##",
+      "###...........###",
+      "####.........####",
+      "#################"
     ],
     "bild": {
-      "golv": "d:7,5",
-      "vagg": "o:29,21",
+      "1": "w:24,14",
+      "2": "o:6,23",
+      "3": "w:24,14",
+      "4": "o:6,23",
+      "5": "w:24,14",
+      "6": "o:5,23",
+      "golv": "w:12,1",
+      "vagg": "w:14,4",
       "vatten": [
         "d:0,5",
         "d:1,5",
@@ -714,14 +886,31 @@
         "d:1,7",
         "d:2,7"
       ],
+      "y": "w:24,6",
+      "r": "o:12,23",
+      "t": "w:27,8",
+      "b": "w:27,9",
+      "u": "w:28,8",
+      "v": "w:28,9",
+      "i": "o:27,8",
+      "j": "o:27,9",
+      "a": "o:11,23",
+      "o": "o:3,23",
+      "h": "w:27,10",
+      "g": "o:4,23",
+      "n": "o:8,23",
+      "C": "o:1,23",
+      "K": "o:13,23",
       "k": "o:24,21",
       "q": "o:25,21",
-      "s": "o:26,21",
-      "u": "o:27,21",
-      "v": "o:28,21",
+      "z": "o:10,23",
       "P": "o:24,19",
       "f": "o:19,19"
     },
+    "bildKlar": {
+      "C": "o:2,23"
+    },
+    "paVagg": "yrt",
     "ljus": {
       "k": [
         1.4,
@@ -735,17 +924,35 @@
         "255,226,246",
         "kristall"
       ],
-      "s": [
-        0.8,
-        0.35,
-        "255,226,246",
-        "kristall"
-      ],
       "E": [
         2.2,
         0.8,
         "200,230,245",
         "dag"
+      ],
+      "y": [
+        2.2,
+        0.6,
+        "200,220,245",
+        "dag"
+      ],
+      "r": [
+        2.4,
+        0.7,
+        "200,220,245",
+        "dag"
+      ],
+      "n": [
+        1.6,
+        0.4,
+        "214,228,255",
+        "kristall"
+      ],
+      "z": [
+        0.8,
+        0.3,
+        "255,226,246",
+        "kristall"
       ],
       "P": [
         2.2,
@@ -760,15 +967,30 @@
         "kristall"
       ]
     },
-    "hinder": "kqsPfw",
+    "hinder": "yrtbuvijohCKnkqPfw",
+    "sparr": {
+      "n": "S"
+    },
     "portar": {
       "P": {
         "id": "parlporten",
         "melodi": "visa",
-        "oppnad": "På sista tonen går en darrning genom pärlemorn. Kristallerna spricker i tusen skimrande flagor som singlar ner som snö, och bakom dem öppnar sig ett rum som lyser vitt."
+        "oppnad": "På sista tonen går en darrning genom pärlemorn. Kristallerna spricker i tusen skimrande flagor som singlar ner som snö, och bakom dem leder den sista trappan upp mot ett vitt sken."
       }
     },
     "stora": {
+      "1": [
+        2,
+        2
+      ],
+      "3": [
+        2,
+        2
+      ],
+      "5": [
+        2,
+        2
+      ],
       "f": [
         5,
         4
@@ -776,6 +998,288 @@
       "P": [
         3,
         2
+      ],
+      "K": [
+        3,
+        3
+      ],
+      "n": [
+        2,
+        1
+      ]
+    },
+    "aventyr": {
+      "S": {
+        "rubrik": "Ett nät är spänt över hela trappan",
+        "knapp": "Gå närmare nätet",
+        "syns": "spindel",
+        "bo": "n",
+        "vaken": true,
+        "aventyr": {
+          "start": "a",
+          "steg": {
+            "a": {
+              "t": "Nätet går från vägg till vägg, och trådarna skälver när du andas. Mitt i det sitter en silvergrå spindel, stor som din hand, med en ljus stjärna på ryggen. Den såg dig långt innan du såg den.",
+              "val": [
+                {
+                  "label": "Blås försiktigt på en tråd",
+                  "kostnad": 0,
+                  "text": "Hela nätet dallrar, och en ton går genom det, tunn och klar som från en fiolsträng.",
+                  "till": "b"
+                },
+                {
+                  "label": "Lyft ljuset mot nätet",
+                  "kostnad": 0,
+                  "text": "Skenet fastnar i varenda tråd, och plötsligt ser du mönstret.",
+                  "till": "c"
+                }
+              ]
+            },
+            "b": {
+              "t": "Spindeln lägger huvudet på sned. Så sträcker den ut ett framben och knäpper på en tråd. En ny ton svarar, lite ljusare än din. Sedan sitter spindeln alldeles stilla och väntar.",
+              "val": [
+                {
+                  "label": "Knäpp på en tråd du också",
+                  "kostnad": 0,
+                  "text": "Du knäpper så lätt du kan. Tonen hänger kvar länge i trapphuset. Då bestämmer sig spindeln. Den rullar ihop hela nätet, fort som när någon revar ett segel, och klättrar upp på din axel. Trappan är fri. Tråden som den drar efter sig är lenare än siden, så spindeln får heta Silke.",
+                  "till": {
+                    "djur": "spindel"
+                  }
+                },
+                {
+                  "label": "Håll fram handen",
+                  "kostnad": 0,
+                  "text": "Åtta tunna ben kliver upp i din handflata, så lätta att du knappt känner dem. Bakom spindeln lossnar nätet från väggen och singlar ner. Trappan är fri. Tråden som den drar efter sig är lenare än siden, så spindeln får heta Silke.",
+                  "till": {
+                    "djur": "spindel"
+                  }
+                }
+              ]
+            },
+            "c": {
+              "t": "Det är ingen slarvig väv. Det är en stjärnhimmel, med en knut för varje stjärna. Bara på tre ställen, mitt i nätet, gapar det tomt.",
+              "val": [
+                {
+                  "label": "Peka på de tomma platserna",
+                  "kostnad": 0,
+                  "text": "Spindeln följer ditt finger med blicken. Sedan spinner den två nya knutar, mitt framför ögonen på dig, och lämnar den tredje platsen tom. Den rullar ihop nätet, och ur det trillar en liten stjärna av brons. Trappan är fri. Tråden är lenare än siden, så spindeln får heta Silke.",
+                  "till": {
+                    "djur": "spindel",
+                    "extra": "bronsstjarna"
+                  }
+                },
+                {
+                  "label": "Buga och vänta",
+                  "kostnad": 0,
+                  "text": "Du bugar djupt. Det är nog länge sedan någon bugade här i tornet. Spindeln sänker sig ner på en tråd, landar på din ärm och låter nätet falla. Trappan är fri. Tråden är lenare än siden, så spindeln får heta Silke.",
+                  "till": {
+                    "djur": "spindel"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "rubrikKlar": "Silkes nät är borta"
+      },
+      "C": {
+        "rubrik": "En kista med en stjärna på locket",
+        "knapp": "Undersök kistan",
+        "rubrikKlar": "Kistan är tom",
+        "aventyr": {
+          "start": "a",
+          "steg": {
+            "a": {
+              "t": "Grova järnband håller ihop den mörka eken. Dammet ligger tjockt överallt, på banden, på locket och på stjärnan av mässing. Bara runt nyckelhålet är det borta.",
+              "val": [
+                {
+                  "label": "Lås upp kistan",
+                  "kostnad": 0,
+                  "kraver": [
+                    "tornnyckel"
+                  ],
+                  "fynd": "tornnyckel",
+                  "tar": true,
+                  "text": "Nyckeln glider in som om någon nyss har smort låset. Det klickar till, tre gånger, och locket hoppar upp en tum.",
+                  "till": "c"
+                },
+                {
+                  "label": "Ryck i locket",
+                  "kostnad": 0,
+                  "text": "Du tar i så att det knakar i ryggen. Kistan rör sig inte ens. Låset är litet, men det är gjort av någon som kunde sin sak.",
+                  "till": "b"
+                }
+              ]
+            },
+            "b": {
+              "t": "Nyckelhålet är format som en liten klocka. Den som gjorde låset ville kanske säga något med det.",
+              "val": [
+                {
+                  "label": "Prova nyckeln",
+                  "kostnad": 0,
+                  "kraver": [
+                    "tornnyckel"
+                  ],
+                  "fynd": "tornnyckel",
+                  "tar": true,
+                  "text": "Nyckeln passar. Det klickar till, tre gånger, och locket hoppar upp en tum.",
+                  "till": "c"
+                },
+                {
+                  "label": "Vrid om nyckeln långsamt",
+                  "kostnad": 0,
+                  "kraver": [
+                    "tornnyckel"
+                  ],
+                  "fynd": "tornnyckel",
+                  "tar": true,
+                  "text": "Du vrider och lyssnar. Ett klick. Två. Tre. Locket hoppar upp en tum.",
+                  "till": "c"
+                }
+              ]
+            },
+            "c": {
+              "t": "Kistan är fodrad med blått tyg, översållat med små broderade stjärnor. Överst ligger en ask, inte större än en valnöt. Tyget under den buktar lite.",
+              "val": [
+                {
+                  "label": "Öppna asken",
+                  "kostnad": 0,
+                  "text": "Asken är fylld med bomull. Mitt i den ligger något som någon har gömt undan med stor omsorg.",
+                  "till": {
+                    "fyndFran": [
+                      "lysparla",
+                      "daggparla",
+                      "sjoparla",
+                      "grottparla",
+                      "tornsigill"
+                    ]
+                  }
+                },
+                {
+                  "label": "Känn efter under tyget",
+                  "kostnad": 0,
+                  "text": "Under tyget, i en egen liten grop, ligger en kikare av mässing. Du öppnar asken också. Den är fylld med bomull, och mitt i den blänker det till.",
+                  "till": {
+                    "fyndFran": [
+                      "lysparla",
+                      "daggparla",
+                      "sjoparla",
+                      "grottparla",
+                      "tornsigill"
+                    ],
+                    "extra": "stjarnkikare"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "K": {
+        "rubrik": "En klocka av brons, stor som en karl",
+        "knapp": "Undersök klockan",
+        "rubrikKlar": "Klockan hänger tyst",
+        "aventyr": {
+          "start": "a",
+          "steg": {
+            "a": {
+              "t": "Klockan hänger i en bjälke, grov som ett träd, och runt klockans mage löper en rad små stjärnor. Kläppen är inlindad i grått tyg, och knuten är hårt dragen. Någon har verkligen inte velat att den ska höras.",
+              "val": [
+                {
+                  "label": "Känn på tyget",
+                  "kostnad": 0,
+                  "text": "Tyget är tjockt och mjukt, men inne i det sitter något hårt och kantigt.",
+                  "till": "b"
+                },
+                {
+                  "label": "Knacka på klockan",
+                  "kostnad": 0,
+                  "text": "Du knackar med knogen. Klockan svarar med ett lågt brummande som sitter kvar i luften, och i tyget skramlar det till.",
+                  "till": "c"
+                }
+              ]
+            },
+            "b": {
+              "t": "Det sitter fast mellan kläppen och tyget. Du når det inte utan att röra knuten.",
+              "val": [
+                {
+                  "label": "Lirka upp knuten",
+                  "kostnad": 0,
+                  "text": "Knuten ger med sig till slut. En nyckel av mässing glider ner i din hand. Du lindar tillbaka tyget och drar åt, för den som knöt det hade nog sina skäl.",
+                  "till": {
+                    "fynd": "tornnyckel"
+                  }
+                },
+                {
+                  "label": "Dra av tyget och ring",
+                  "kostnad": 0,
+                  "scen": "klocka",
+                  "text": "Kläppen svänger fritt och slår. En enda ton, så djup att den går genom golvet och upp i benen. Ute på sjön lyfter alla fåglar på en gång. När det tystnar ligger en nyckel av mässing vid dina fötter, och en av bronsstjärnorna har skakat loss. Du lindar tillbaka tyget så fort du kan. Långt borta, i slottet, öppnar någon ett fönster.",
+                  "till": {
+                    "fynd": "tornnyckel",
+                    "extra": "bronsstjarna"
+                  }
+                }
+              ]
+            },
+            "c": {
+              "t": "Skramlet kom från knuten. Tyget glipar lite på undersidan, precis så mycket att två fingrar får plats.",
+              "val": [
+                {
+                  "label": "Peta in två fingrar",
+                  "kostnad": 0,
+                  "text": "Du får tag i en kant och drar. Ut kommer en nyckel av mässing, varm som om någon nyss har hållit i den.",
+                  "till": {
+                    "fynd": "tornnyckel"
+                  }
+                },
+                {
+                  "label": "Skaka på kläppen",
+                  "kostnad": 0,
+                  "text": "Du skakar, och klockan mumlar surt åt dig. Något lossnar och studsar över golvet: en nyckel av mässing.",
+                  "till": {
+                    "fynd": "tornnyckel"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "brev": {
+      "o": "tornboken",
+      "g": "lapp_tornet"
+    },
+    "hacka": {
+      "verktyg": "hacka",
+      "skarvor": "z",
+      "kristaller": [
+        {
+          "x": 12,
+          "y": 11
+        },
+        {
+          "x": 12,
+          "y": 25
+        },
+        {
+          "x": 14,
+          "y": 38
+        },
+        {
+          "x": 3,
+          "y": 40,
+          "fynd": "parlsnacka"
+        },
+        {
+          "x": 3,
+          "y": 51
+        },
+        {
+          "x": 13,
+          "y": 51
+        }
       ]
     },
     "brunn": {
@@ -783,9 +1287,9 @@
       "kristall": "f",
       "ljus": "f",
       "stat": "parlbrunnen",
-      "rubrik": "En liten pool framför en jättelik klippa av pärlemor",
+      "rubrik": "En liten pool framför klippan av pärlemor",
       "knapp": "Släpp något i vattnet",
-      "text": "En liten pool, så stilla och klar att du ser varje sten på botten. Bakom den reser sig en klippa av pärlemor som skimrar vitt och rosa, och på toppen sitter en pärlkristall formad som en stjärna.",
+      "text": "Poolen är så stilla att hela himlen speglar sig i den. Bakom den reser sig klippan av pärlemor, skimrande i vitt och rosa, och på toppen sitter en pärlkristall formad som en stjärna.",
       "textEfter": "Där poolen var ligger nu blank pärlemor som du kan gå på. Klippan skimrar svagt, och toppen är tom där stjärnan satt.",
       "fraga": "Vad vill du släppa i vattnet?",
       "inget": "Du har ingen pärla att släppa i vattnet.",
@@ -805,23 +1309,46 @@
         "{namn} sjunker i poolen. Vattnet blir vitt som mjölk och stelnar sedan till blank, hård pärlemor.",
         "Ljuset stiger i klippan, nerifrån och upp, som när någon fyller ett glas.",
         "Ljuset når toppen. Stjärnans fem spetsar tänds en i taget, med var sin klockton.",
-        "Stjärnan lossnar från klippan och stiger sakta rakt upp genom grottans tak."
+        "Stjärnan lossnar från klippan och stiger rakt upp, ut i den öppna luften."
       ],
-      "landat": "Långt borta stannar ljuset ovanför Ruintornet och lyser vitt som en pärla. Vid forsen i Väktarlägret står någon och tittar upp mot himlen.",
-      "tillbaka": "Tillbaka i grottan",
-      "textPris": "Där poolen var ligger nu blank pärlemor, och mitt på den ligger något och skimrar."
+      "landat": "Stjärnan stannar över tornet. De två andra glider närmare, som om de har väntat på just det här. Sedan börjar de kretsa, först långsamt, och snart far alla tre runt Pärltornet. Vid forsen i Väktarlägret står någon och tittar upp mot himlen.",
+      "tillbaka": "Tillbaka till taket",
+      "textPris": "Där poolen var ligger nu blank pärlemor, och mitt på den ligger något och skimrar.",
+      "flyg": 4500
     },
     "texter": {
-      "rubrik": "Pärlgrottan",
-      "gaIn": "Gå in i grottan",
-      "ljusAv": "Längre in är det becksvart.",
-      "E": "Här går vägen tillbaka ut ur grottan.",
-      "vatten": "Dropparna från taket faller ner i en svart göl. På botten ligger pärlmusslor, och några av dem står på glänt.",
-      "tillbaka": "Gå tillbaka ut",
+      "rubrik": "Dörren till tornet står på glänt",
+      "gaIn": "Gå in i tornet",
+      "bara": "Härifrån kommer du bara tillbaka genom det gröna röret.",
+      "dit": "Till Pärltornet kommer du bara genom stenröret vid Södra bron.",
+      "ljusAv": "Längre in är det för mörkt för att se något.",
+      "E": "Genom dörren ser du gräset, vattnet och det gröna röret.",
+      "tillbaka": "Gå ut ur tornet",
+      "upp": "Gå uppför trappan",
+      "ner": "Gå nerför trappan",
       "styr": "Gå med pilarna eller tryck där du vill gå.",
-      "inMorkt": "Du kommer in i en grotta där det droppar från taket. Längre in är det becksvart.",
+      "inMorkt": "Dörren gnisslar när du skjuter upp den. Längre in är det becksvart.",
       "morkt": "Det är för mörkt för att gå längre.",
-      "port": "Tre höga kristaller av pärlemor står tätt intill varandra tvärs över gången, och bakom dem skimrar det vitt. Då och då, när det är alldeles tyst, klingar de några låga, sorgsna toner. Det är inte trädets melodi."
+      "port": "Tre höga kristaller av pärlemor står tätt intill varandra framför den sista trappan, och bakom dem skimrar det vitt. Då och då klingar de några låga, sorgsna toner. Det är inte trädets melodi.",
+      "S": "Ett spindelnät täcker hela trappan. Trådarna glittrar som rimfrost, och mitt i nätet rör sig något.",
+      "SKlar": "Trappan är fri. Några trådar glittrar fortfarande mellan stenarna.",
+      "C": "En kista av mörk ek står intill väggen, med en stjärna av mässing på locket.",
+      "CKlar": "Kistan står öppen. Bara det blå tyget med stjärnorna är kvar.",
+      "K": "En stor klocka hänger tyst under en bjälke. Kläppen är inlindad i grått tyg.",
+      "KKlar": "Klockan hänger tyst under sin bjälke, med tyget ordentligt knutet runt kläppen.",
+      "kristall": "En kristall av pärlemor {var}",
+      "var": {
+        "v": "till vänster",
+        "h": "till höger",
+        "u": "ovanför dig",
+        "n": "nedanför dig"
+      },
+      "kristallGomt": "Inne i kristallen skymtar något runt, som ett bär som har frusit in i isen.",
+      "hackaKnapp": "Hacka sönder kristallen",
+      "hackatFynd": "Kristallen brister med ett ljud som när man bryter en isflaga. Bland de vita skärvorna ligger något som har suttit inneslutet i den.",
+      "hackatTom": "Kristallen brister med ett ljud som när man bryter en isflaga, och skimrande skärvor rasslar ut över golvet. Inuti fanns bara mer pärlemor.",
+      "rosa": "Hackan studsar så att det sjunger i armarna. Inte en skråma. Kristallerna i porten är för hårda.",
+      "rosaKnapp": "Hacka i de tre kristallerna"
     }
   }
 }

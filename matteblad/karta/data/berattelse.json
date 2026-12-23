@@ -85,6 +85,34 @@
       "rykte": "Under Södra bron står abborrarna i stim, och längre ner lurar gäddan.",
       "natt": "Bron är bara en svart skugga över älven. Långt nere i vattnet glittrar något, som fjäll."
     },
+    "roret": {
+      "namn": "Stenröret",
+      "text": "Ett gammalt stenrör sticker upp ur gräset, grått och mossigt och brett nog att krypa ner i. Håller du handen över öppningen känner du ett svagt drag, som om någon andas långt där nere.",
+      "natt": "I mörkret är röret bara en svart ring i gräset. Det susar i det, lågt och jämnt, som i en snäcka.",
+      "nar": [
+        {
+          "villkor": [
+            "gjort:ror"
+          ],
+          "text": "Röret är grönt som mossa efter regn, och längs kanten glöder gamla tecken. Ett skimmer stiger ur öppningen och löses upp i luften.",
+          "natt": "Det gröna skenet från röret lyser upp gräset långt omkring, och små nattflyn dansar i det som gnistor."
+        }
+      ]
+    },
+    "parltornet": {
+      "namn": "Pärltornet",
+      "text": "Tornet är smalare än det ser ut på håll, och mycket högre. Murgröna klättrar längs muren, och i gräset intill skimrar det gröna röret.",
+      "natt": "Tornet reser sig svart mot stjärnhimlen. Vattnet kluckar mot stenarna, och högst upp blänker något vitt.",
+      "nar": [
+        {
+          "villkor": [
+            "gjort:parlbrunnen"
+          ],
+          "text": "Högt över dig far tre stjärnor runt tornet, en blå, en gul och en vit. Deras sken glider över gräset, varv efter varv.",
+          "natt": "Tre stjärnor far runt tornet och målar vattnet blått, gult och vitt. Nu ser ingen längre en ruin här."
+        }
+      ]
+    },
     "norrabron": {
       "namn": "Forsstranden",
       "text": "En sandstrand vid älven, nära tornet. Här brusar forsen, och vattnet är mörkt och djupt.",
@@ -913,6 +941,26 @@
       "text": "En gammal hacka med ett nytt skaft av ljust trä. Huvudet är brunt av rost, men eggen biter fortfarande.",
       "typ": "verktyg"
     },
+    "magiskfarg": {
+      "namn": "Murkels färg",
+      "text": "En burk mossgrön färg som rör sig fast burken står stilla. Penseln ligger i locket.",
+      "typ": "verktyg",
+      "rykte": "Murkels färg hör till det gamla stenröret vid Södra bron.",
+      "stig": "roret"
+    },
+    "batfarg": {
+      "namn": "Mossgrön båtfärg",
+      "text": "Tjock som gröt, med en doft av tjära och linolja.",
+      "typ": "verktyg",
+      "rykte": "Fias båtfärg och en nypa stjärnstoft kan väcka stenröret vid Södra bron.",
+      "stig": "roret"
+    },
+    "tornnyckel": {
+      "namn": "Tornnyckel",
+      "text": "En kort, grov nyckel av mässing. Den satt gömd i tyget runt klockans kläpp.",
+      "typ": "verktyg",
+      "rykte": "Någonstans i Pärltornet finns ett lås som passar tornnyckeln."
+    },
     "avbrutenara": {
       "namn": "Avbruten åra",
       "text": "En åra som har gått av på mitten, grå av ålder. Vems båt var den från?",
@@ -1133,6 +1181,54 @@
       "varde": 4,
       "sort": "skatt",
       "bestamd": "Bärnstenen"
+    },
+    "stjarnkikare": {
+      "namn": "Stjärnkikare",
+      "text": "En liten kikare av mässing. Riktar du den mot himlen mitt på dagen ser du stjärnorna ändå.",
+      "typ": "fynd",
+      "varde": 7,
+      "sort": "skatt",
+      "bestamd": "Stjärnkikaren"
+    },
+    "bronsstjarna": {
+      "namn": "Bronsstjärna",
+      "text": "En liten stjärna som har lossnat från en stor klocka. Knäpper du på den sjunger den länge.",
+      "typ": "fynd",
+      "varde": 3,
+      "sort": "skatt",
+      "bestamd": "Bronsstjärnan"
+    },
+    "tornsigill": {
+      "namn": "Tornsigill",
+      "text": "Ett litet sigill av silver, tyngre än det ser ut. I vaxet blir det ett torn med tre stjärnor omkring.",
+      "typ": "fynd",
+      "varde": 6,
+      "sort": "skatt",
+      "bestamd": "Tornsigillet"
+    },
+    "parlsnacka": {
+      "namn": "Pärlemorsnäcka",
+      "text": "En snäcka som skiftar i vitt och rosa. Håller du den mot örat hör du vind i stället för hav.",
+      "typ": "fynd",
+      "varde": 4,
+      "sort": "skatt",
+      "bestamd": "Pärlemorsnäckan"
+    },
+    "spegelsten": {
+      "namn": "Spegelsten",
+      "text": "En svart sten, blank som en spegel. Ibland visar den något annat än ditt ansikte.",
+      "typ": "fynd",
+      "varde": 4,
+      "sort": "skatt",
+      "bestamd": "Spegelstenen"
+    },
+    "guldrot": {
+      "namn": "Gyllene rottråd",
+      "text": "En tunn rot från Ihåliga eken. Den har druckit så länge ur källan att den har blivit till guld.",
+      "typ": "fynd",
+      "varde": 4,
+      "sort": "skatt",
+      "bestamd": "Rottråden"
     },
     "ekollonhatt": {
       "namn": "Ekollonhatt",
@@ -1819,6 +1915,12 @@
       "art": "Bergsget",
       "text": "En vit get med skägg och en liten bjällra runt halsen. Den klättrar där ingen annan kommer upp.",
       "hur": "Bodde på berget bakom gruvan."
+    },
+    "spindel": {
+      "namn": "Silke",
+      "art": "Stjärnspindel",
+      "text": "En silvergrå spindel med en ljus stjärna på ryggen. Näten den väver klingar när man rör vid dem.",
+      "hur": "Hade spänt sitt nät över trappan i Pärltornet."
     }
   },
   "stopp": {
@@ -3682,11 +3784,80 @@
         "brev:drottningen2"
       ],
       "titel": "Drottningens tredje brev",
-      "lista": "Drottningen har låtit göra i ordning en sal på slottet åt honom och djuren.",
+      "lista": "Drottningen kallar honom till slottet, bakom den sista porten.",
       "stycken": [
-        "Tre stjärnor. Kristall, guld och pärla, säger mina astronomer, och de lyser starkare för varje natt.",
-        "Jag har låtit göra i ordning en sal på slottet åt dig och dina djur. När du kommer hit vill jag höra allt om hur man väcker en stjärna. Allt.",
-        "Dröj inte för länge. En drottning väntar inte gärna.\n\nDrottningen av Glimmerdal"
+        "Till min djursamlare. Tre stjärnor. Kristall, guld och pärla, säger mina astronomer. De står inte längre stilla. De kretsar kring det gamla tornet vid sjön, varv efter varv, och hela riket har fått upp ögonen för dem.",
+        "Härmed kallas du till slottet. Jag har låtit göra i ordning en sal åt dig och dina djur, och där skall du berätta för mig hur man väcker en stjärna. Allt.",
+        "Den sista porten öppnar sig för den som bär tjugo stjärnor. Dröj inte längre än du måste. En drottning väntar inte gärna.\n\nDrottningen av Glimmerdal"
+      ]
+    },
+    "murkelbrevet": {
+      "plats": "hem",
+      "rubrik": "Ett brev ligger på trappan, vikt som ett löv",
+      "text": "Det luktar skog och regn, och små svampar växer längs kanten.",
+      "knapp": "Vik upp brevet",
+      "fran": "murkel",
+      "villkor": [
+        "gjort:brunnen",
+        "gjort:guldbrunnen",
+        "bygg:svampring",
+        "inte:brev:fiabrevet"
+      ],
+      "titel": "Murkels brev",
+      "lista": "Murkel har sparat en färg som kan väcka det gamla stenröret.",
+      "stycken": [
+        "Till dig som tände min ring. Svamparna hör allt som sägs under jorden, och just nu talar hela marken om dig. Två stjärnor har du väckt. Nu vill du till tornet där de stannade.",
+        "Folk kallar det Ruintornet. Svamparna är äldre än folk och minns vad det hette från början: Pärltornet. Dit leder ingen väg ovan jord.",
+        "Men vid Södra bron står ett stenrör i gräset, och det har en tvilling som sover under marken vid tornets fot. Rören vaknar bara i sin rätta färg. Den färgen har jag sparat i hundra år.",
+        "Kom till ringen i Skogsgläntan. Burken är din.\n\nMurkel"
+      ],
+      "rykte": "rykte:fargen"
+    },
+    "fiabrevet": {
+      "plats": "hem",
+      "rubrik": "Ett brev från Fia ligger på trappan",
+      "text": "En fluga av silvertråd håller ihop det i stället för sigill.",
+      "knapp": "Öppna brevet",
+      "fran": "fia",
+      "villkor": [
+        "gjort:brunnen",
+        "gjort:guldbrunnen",
+        "inte:bygg:svampring",
+        "inte:brev:murkelbrevet"
+      ],
+      "titel": "Fias brev",
+      "lista": "Fia har läst om det gamla stenröret i sin mormors fiskedagbok.",
+      "stycken": [
+        "Hej! Hela Fiskeläget pratar om de två stjärnorna, och om dig. Någon sa att du försöker ta dig ut till tornet där de stannade. Med båt går det inte, för i vattnet runt tornet ligger stenar vassa som gäddtänder.",
+        "Men min mormor förde fiskedagbok i femtio år, och i den står det något konstigt. Varje vår målade hon det gamla stenröret vid Södra bron mossgrönt och strödde en nypa stoft från en fallen stjärna i färgen. ”Så att det hittar sin tvilling vid Pärltornet”, skrev hon. Det var så hon kallade Ruintornet.",
+        "På min hylla står en burk båtfärg i precis samma gröna nyans. Titta in i butiken när det är dag. Stjärnstoftet får du hålla med själv.\n\nFia"
+      ],
+      "rykte": "rykte:batfarg"
+    },
+    "tornboken": {
+      "rubrik": "En uppslagen bok på bordet",
+      "knapp": "Läs i boken",
+      "titel": "Tornboken",
+      "lista": "Låg uppslagen i Pärltornets bibliotek. Vakterna i tornet räknade ljusen varje natt.",
+      "stycken": [
+        "Boken är tung, och sidorna är tjocka som tyg. Många händer har skrivit här, den ena efter den andra, och på första sidan står det med stora, raka bokstäver:",
+        "Tornboken, förd av den som har vakten. Detta torn heter Pärltornet, ty på dess tak växer en klippa av pärlemor. Ingen har burit dit den. Tornet restes runt den, sten för sten, av folk som ville komma närmare himlen.",
+        "Tre ljus skall kretsa över taket, ett av kristall, ett av guld och ett av pärla. Så länge de gör det går ingen vilse i Glimmerdal, varken till lands eller på vattnet. Den som har vakten räknar dem vid midnatt och för in talet i boken.",
+        "Efter det följer siffran tre, natt efter natt, sida upp och sida ner. Sedan, på en sida där bläcket har bleknat till brunt, står det något annat: ”I natt räknade jag till noll. Ett ljus sjönk in i berget, och ett försvann ner under skogen. Det tredje gick in i klippan här ovanför mig och slocknade. Jag stänger porten till taket. Den skall öppna sig för den som kan den rätta visan.”",
+        "Resten av sidorna är tomma, utom den allra sista. Där har någon skrivit två siffror, och bläcket är alldeles färskt. Först en etta. Under den en tvåa."
+      ],
+      "rykte": "rykte:parlstjarnan"
+    },
+    "lapp_tornet": {
+      "rubrik": "En lapp sticker fram under filten",
+      "knapp": "Läs lappen",
+      "titel": "Lappen i klockrummet",
+      "lista": "Låg under en grå filt i Pärltornet. Ingen underskrift.",
+      "stycken": [
+        "Någon har sovit här. Filten är grå och noga hopvikt, och ljusstumpen bredvid är fortfarande mjuk. Under filten ligger en lapp, skriven med snabb och sned handstil:",
+        "Klockan får inte låta. Linda om kläppen, hårt. Hör hon den vet hon att någon är här.",
+        "Från gluggen ser jag hennes fönster. Där är det ljust hela nätterna. Hon räknar också.",
+        "Två av tre. Kommer pojken hit, låt honom gå upp. Den porten kan bara han öppna."
       ]
     },
     "ekbrevet": {
@@ -4323,7 +4494,10 @@
     "botten": "Grannen säger att något glimmar på botten av dammen på Ängen. Det föll nog ner med stjärnregnet.",
     "gruvbrevet": "Ett gammalt brev i Gamla gruvan berättar om tre rosa kristaller längst bort i gången. De sjunger samma toner om och om igen, som om de väntade på att någon skulle svara.",
     "lagret": "Stjärnväktarna har skickat Alva till Väktarlägret, på andra sidan forsen. Stigen dit går österut genom Höstskogen.",
-    "fiolen": "Alva säger att någon spelar fiol ute i forsen vid Väktarlägret om nätterna, samma melodi varje gång."
+    "fiolen": "Alva säger att någon spelar fiol ute i forsen vid Väktarlägret om nätterna, samma melodi varje gång.",
+    "fargen": "Murkel har sparat en burk färg i hundra år. Den väntar vid ringen i Skogsgläntan.",
+    "batfarg": "Fia säljer mossgrön båtfärg, samma färg som hennes mormor målade stenröret med.",
+    "parlstjarnan": "I Tornboken står det att den tredje stjärnan slocknade i klippan på Pärltornets tak. Porten dit öppnar sig för den som kan den rätta visan."
   },
   "personRykten": {
     "vira": [
@@ -4613,6 +4787,42 @@
       "klar": [
         "gjort:melodi"
       ]
+    },
+    "rykte:fargen": {
+      "pekar": "glanta",
+      "klar": [
+        "sak:magiskfarg|gjort:ror"
+      ]
+    },
+    "rykte:batfarg": {
+      "pekar": "fiske",
+      "klar": [
+        "sak:batfarg|gjort:ror"
+      ]
+    },
+    "rykte:parlstjarnan": {
+      "pekar": "parltornet",
+      "klar": [
+        "gjort:parlbrunnen"
+      ]
+    },
+    "sak:magiskfarg": {
+      "pekar": "sodrabron",
+      "klar": [
+        "gjort:ror"
+      ]
+    },
+    "sak:batfarg": {
+      "pekar": "sodrabron",
+      "klar": [
+        "gjort:ror"
+      ]
+    },
+    "sak:tornnyckel": {
+      "pekar": "parltornet",
+      "klar": [
+        "stopp:bana:parltornet:C"
+      ]
     }
   },
   "vakt": {
@@ -4706,7 +4916,17 @@
           "antal": 5
         }
       },
-      "agnTack": "Låt flugan vila på ytan, och dra försiktigt när fisken vänder."
+      "agnTack": "Låt flugan vila på ytan, och dra försiktigt när fisken vänder.",
+      "saljerNar": {
+        "batfarg": {
+          "pris": 3,
+          "villkor": [
+            "brev:fiabrevet",
+            "inte:gjort:ror"
+          ],
+          "tack": "Stryk på tjockt, hela vägen runt. Stigen har vuxit igen, men den börjar strax öster om bron."
+        }
+      }
     }
   },
   "stigar": {
@@ -4721,6 +4941,10 @@
     "forsen": {
       "namn": "Stigen till Väktarlägret",
       "hittade": "En hemlig stig genom Höstskogen syns nu på kartan."
+    },
+    "roret": {
+      "namn": "Stigen till stenröret",
+      "hittade": "En stig vid Södra bron syns nu på kartan. Den leder till ett gammalt stenrör."
     }
   },
   "bjallra": {
@@ -4802,11 +5026,52 @@
     ],
     "ingetAlla": "Nu har du båda dräkterna, kristall och guld. Ingen har burit dem hela på hundratals år. Bär dem väl.",
     "hejParla": [
-      "Jag såg den, pärlstjärnan. Den lyste vit som månsken på vatten och ställde sig bredvid de andra över Ruintornet.",
+      "Jag såg den, pärlstjärnan. Den steg rakt upp ur tornet, vit som månsken på vatten, och då vaknade de andra två. Nu kretsar de igen, alla tre, och Pärltornet har fått tillbaka sitt namn.",
       "Den sista dräkten är av pärlemor. Den är äldst av dem alla, och den har legat längst i mörkret.",
       "Du vet hur det går till. Betala med stjärnstoft, eller ge mig den pärla som hör till delen."
     ],
     "ingetParla": "Nu har du båda dräkterna, kristall och pärlemor. Ingen har burit dem hela på hundratals år. Bär dem väl.",
     "ingetTre": "Nu har du alla tre dräkterna, kristall, guld och pärlemor. Ingen har burit dem hela på hundratals år, och ingen har någonsin burit alla tre. Bär dem väl."
+  },
+  "ror": {
+    "plats": "roret",
+    "till": "parltornet",
+    "givare": {
+      "person": "murkel",
+      "tomt": "glanta",
+      "brev": "murkelbrevet",
+      "ger": "magiskfarg",
+      "rubrik": "Murkel väntar vid ringen med en burk",
+      "knapp": "Gå fram till Murkel",
+      "rader": [
+        "Du kom. Svamparna sa att du skulle göra det, men de har haft fel förut.",
+        "Här är färgen. Mossa, regnvatten och tre droppar månsken. Måla hela vägen runt, åt samma håll som solen går.",
+        "Stigen till röret har gräset gömt. Jag har bett det flytta på sig."
+      ]
+    },
+    "farg": {
+      "magiskfarg": {
+        "stoft": 0,
+        "text": "Du lyfter på locket. Färgen vrider sig långsamt i burken, som om den redan vet vart den ska.",
+        "knapp": "Måla röret"
+      },
+      "batfarg": {
+        "stoft": 5,
+        "text": "Du lyfter på locket. Färgen är mossgrön och tjock, men den ligger alldeles stilla. Fias mormor strödde alltid i en nypa stjärnstoft.",
+        "knapp": "Strö i stjärnstoft och måla"
+      }
+    },
+    "rubrikMala": "Stenröret är grått och kallt",
+    "knappMala": "Öppna färgburken",
+    "malat": "Penseln glider över stenen, varv efter varv. När det sista grå är borta drar röret ett djupt andetag. Längs kanten tänds små tecken, det ena efter det andra, som ingen har sett på mycket länge.",
+    "mullrar": "Marken börjar darra under dina fötter. Långt borta, på andra sidan vattnet, rör sig något i gräset vid tornets fot.",
+    "uppe": "Ett grönt rör har skjutit upp ur gräset, alldeles till vänster om tornet. Samma mossa, samma tecken, samma skimmer. Tvillingen är vaken.",
+    "rubrikOppet": "Ett grönt skimmer fyller röret",
+    "knappIn": "Kryp ner i röret",
+    "resa": "Röret tar tag i dig, och det suger till i magen. Du far fram genom grönt mörker, och någonstans ovanför ditt huvud dånar hela sjön.",
+    "framme": {
+      "parltornet": "Du kryper upp i gräset vid tornets fot.",
+      "roret": "Du kryper upp ur röret vid Södra bron."
+    }
   }
 }

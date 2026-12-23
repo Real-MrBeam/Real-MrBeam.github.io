@@ -983,6 +983,48 @@
       ".....ooooooo...."
     ]
   },
+  "spindel": {
+    "lyft": 0,
+    "farger": {"o":"#3f2631","b":"#a3b1cb","B":"#6b7a99","s":"#fff3b0","S":"#fee761","l":"#3a4466","k":"#181425","w":"#ffffff"},
+    "bilder": [
+      [
+        "................",
+        "................",
+        "................",
+        "......ooo.......",
+        ".ll..obsso...ll.",
+        "l..lobbssbo.l..l",
+        "l..obSSssSSo...l",
+        "l.lobbSssSbo.l.l",
+        ".l.lbbSbbSbol.l.",
+        ".l..oSbbbbS...l.",
+        "l.llobwbbwo.ll.l",
+        "ll..obkbbko...ll",
+        ".l.llobbbo.ll.l.",
+        ".l.l..ooo...l.l.",
+        "...l........l...",
+        "................"
+      ],
+      [
+        "................",
+        "................",
+        "................",
+        "......ooo.......",
+        ".....obsso...ll.",
+        ".ll.obbssbo.l..l",
+        "l..lbSSssSSo...l",
+        "l.lobbSssSbo...l",
+        "ll.lbbSbbSbo.l..",
+        ".l..oSbbbbS.l.l.",
+        "l.llobwbbwo...l.",
+        "ll..obkbbko.ll.l",
+        ".l.llobbbo....ll",
+        ".l.l..ooo..ll.l.",
+        "...l........l.l.",
+        "............l..."
+      ]
+    ]
+  },
   "brumma": {
     "lyft": 0,
     "farger": {"o":"#3f2631","b":"#8b5a3c","B":"#5d3a26","a":"#d77643","m":"#d9b38c","k":"#181425"},

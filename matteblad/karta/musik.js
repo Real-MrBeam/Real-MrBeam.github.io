@@ -517,6 +517,8 @@ const beginning = (M = TRAD) => M.mel.slice(0, M.vind).filter(tok => tok !== '-'
 const STJARNA = ['E6', 'G6', 'A6', 'C7', 'E7'];
 // Bjällra's bell up on the mountain behind the beach (Peter 2026-11-30): a few small, uneven clinks, as when a goat moves its head
 const BJALLRA = [['B6', 0], ['A6', .17], ['B6', .31], ['G#6', .74], ['A6', .9]];
+// the partials of the big bell: the deep hum, the strike note, the minor third, the fifth and the octave
+const STORKLOCKA = [['A2', .16, 4.6], ['A3', .13, 3.8], ['C4', .07, 2.8], ['E4', .05, 2.2], ['A4', .06, 1.6]];
 // tradPa(ctx, dest, t0, sort) schedules it on any AudioContext: 'flojt' (the flute with the guitar), 'fiol' (Näcken's fiddle
 // over a low drone), 'vind' (the beginning, whistled by the wind) or 'borjan' (the beginning on the flute, all he can play
 // before he has learnt it, Peter 2026-10-26). Returns its length in seconds.
@@ -527,6 +529,10 @@ function tradPa(ctx, dest, t0, sort, mel) {
   if (sort === 'stjarna') {   // the star's five points light up one at a time in Stjärnbrunnen, each with a bell, higher and higher
     STJARNA.forEach((n, i) => tone(ctx, dest, { f: freq(n), t: t0 + i * TRAD.spets, len: .6, vol: .1, kind: 'klocka' }));
     return STJARNA.length * TRAD.spets + 1.2;
+  }
+  if (sort === 'storklocka') {   // the big bell in Pärltornet, one deep stroke with a long tail (2026-12-23)
+    STORKLOCKA.forEach(([n, vol, len]) => tone(ctx, dest, { f: freq(n), t: t0 + .1, len, vol, kind: 'klocka' }));
+    return 5;
   }
   if (sort === 'bjallra') {
     BJALLRA.forEach(([n, at], i) => tone(ctx, dest, { f: freq(n), t: t0 + at, len: .35, vol: i === 3 ? .035 : .05, kind: 'klocka' }));
@@ -558,6 +564,7 @@ function tradToner(sort, mel) {
   const M = melOf(mel);
   if (sort === 'kristall') return beginning(M).map((tok, i) => i * M.kristall);
   if (sort === 'stjarna') return STJARNA.map((n, i) => i * TRAD.spets);
+  if (sort === 'storklocka') return [.1];
   if (sort === 'bjallra') return BJALLRA.map(([, at]) => at);
   const toks = sort === 'vind' || sort === 'borjan' || sort === 'eko' || sort === 'sang' ? M.mel.slice(0, M.vind) : M.mel;
   return toks.map((tok, i) => tok === '-' ? null : i * M.step).filter(t => t !== null);
